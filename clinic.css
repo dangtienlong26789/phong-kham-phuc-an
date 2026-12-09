@@ -1,1 +1,37 @@
 .clinic{padding-bottom:1.5rem}.clinic-hero{display:grid;grid-template-columns:minmax(260px,.75fr) minmax(0,1.25fr);gap:2rem;align-items:center;padding:2rem;background:linear-gradient(120deg,#e8f3ea,#f7faf7);border:1px solid var(--line);border-radius:24px;margin-top:1.5rem}.doctor-photo{overflow:hidden;border-radius:18px;max-width:430px;background:#f2f1ef;box-shadow:var(--shadow)}.doctor-photo img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}.doctor-intro h1{font-size:clamp(2.1rem,4vw,3.8rem);margin:.6rem 0 .45rem;line-height:1.08}.doctor-role{font-size:1.1rem;color:var(--teal);font-weight:700;margin:.25rem 0 .85rem}.doctor-intro>p:not(.kicker):not(.doctor-role){color:var(--muted)}.clinic-specialties{display:flex;flex-wrap:wrap;gap:.45rem;margin:1.1rem 0}.clinic-specialties span{padding:.4rem .65rem;background:white;border:1px solid var(--line);border-radius:9px;font-weight:600;font-size:.86rem;color:var(--teal)}.clinic-info-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}.clinic-detail{display:flex;flex-direction:column;gap:.7rem}.clinic-detail h3{font-size:1.25rem}.clinic-address{font-size:1.15rem;font-weight:700;color:var(--teal)}.clinic-detail .button{margin-top:auto;align-self:flex-start}.schedule-row{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.65rem 0;border-bottom:1px solid var(--line);flex-wrap:wrap}.schedule-row strong{color:var(--teal)}.clinic-photo-panel{display:grid;grid-template-columns:1.2fr 1fr;gap:1.2rem;align-items:center}.clinic-photo-panel img{display:block;width:100%;height:auto;border-radius:12px}.booking-banner{display:flex;align-items:center;justify-content:space-between;gap:1rem;background:#eef5f0;margin-bottom:1rem}.booking-banner>div{max-width:65ch}.booking-banner h3{margin-bottom:.4rem}.booking-banner .button{flex-shrink:0}.booking-notice h3{font-size:1.5rem;margin:.4rem 0 1rem}.booking-rules{padding:0;margin:0;list-style:none;counter-reset:rule;display:grid;gap:1rem}.booking-rules li{counter-increment:rule;display:flex;align-items:flex-start;gap:.85rem;padding-bottom:.8rem;border-bottom:1px solid var(--line)}.booking-rules li:before{content:counter(rule);display:grid;place-items:center;background:var(--soft);color:var(--teal);width:32px;height:32px;flex:none;border-radius:50%;font-weight:750}.booking-rules li p{color:var(--muted);margin:.25rem 0}.thanks{margin-top:1.4rem;background:var(--soft);padding:1rem;border-radius:12px}.clinic .urgent-strip{display:block;margin-top:1.3rem}.clinic .urgent-strip p{margin:.45rem 0 0}.clinic .urgent-strip a{color:inherit;text-decoration:underline}.home-clinic-card{display:grid;grid-template-columns:150px 1fr auto;gap:1rem;align-items:center;background:linear-gradient(115deg,#eaf5ed,#fff)}.home-clinic-card img{width:100%;height:auto;aspect-ratio:1;border-radius:14px;object-fit:cover}.home-clinic-card h3{margin:.3rem 0 .5rem}.home-clinic-card p{color:var(--muted)}.home-clinic-card .hero-actions{margin-top:.8rem}.header nav .nav-booking{background:var(--teal);color:white!important;padding:.5rem .75rem;border-radius:8px}.header nav .nav-booking:hover{background:var(--teal-dark)}@media(max-width:880px){.clinic-hero{grid-template-columns: minmax(180px,.65fr) 1fr;gap:1rem;padding:1.4rem}.clinic-info-grid{grid-template-columns:1fr}.clinic-photo-panel{grid-template-columns:1fr 1fr}.home-clinic-card{grid-template-columns:120px 1fr}.home-clinic-card>.button{grid-column:2;justify-self:start}}@media(max-width:620px){.clinic-hero,.clinic-photo-panel{grid-template-columns:1fr}.doctor-photo{max-width:260px;width:100%;margin:auto}.clinic-hero{padding:1rem}.doctor-intro h1{font-size:2.2rem}.booking-banner{display:block}.booking-banner .button{margin-top:.8rem;width:100%}.home-clinic-card{grid-template-columns:92px 1fr;padding:1rem}.home-clinic-card>.button{grid-column:1/-1;justify-self:stretch}.clinic-info-grid{gap:.65rem}}
+
+/* Doctor profile and real-photo galleries */
+.doctor-academic{display:block;font-size:clamp(1.1rem,2.2vw,1.65rem);font-weight:750;letter-spacing:0;color:var(--teal);margin-bottom:.35rem}
+.doctor-intro .doctor-workplace{font-size:.98rem;font-weight:650;margin:0 0 .65rem;color:var(--ink)}
+.profile-jump{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1rem;padding:.85rem;background:white;border:1px solid var(--line);border-radius:14px}
+.profile-jump a{display:inline-flex;align-items:center;min-height:42px;padding:.45rem .75rem;background:var(--soft);border-radius:8px;text-decoration:none;font-weight:650;font-size:.93rem}
+.profile-jump a:hover{background:#dceee5;text-decoration:underline}
+.profile-history{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.profile-history-card h3{margin-bottom:1rem;font-size:1.3rem}
+.credential-list{list-style:none;padding:0;display:grid;gap:.8rem}
+.credential-list li{display:grid;gap:.2rem;padding:.7rem 0 .7rem .9rem;border-left:3px solid #a6cdbc}
+.credential-list span,.career-timeline p,.career-current p{color:var(--muted)}
+.career-timeline{list-style:none;padding:0;margin:.4rem 0 1rem;border-left:2px solid #a6cdbc}
+.career-timeline li{position:relative;padding:0 0 1.2rem 1.1rem}
+.career-timeline li:before{content:"";position:absolute;left:-7px;top:.5rem;background:var(--teal);width:12px;height:12px;border:2px solid white;border-radius:50%}
+.career-period{display:inline-block;background:var(--soft);padding:.2rem .65rem;border-radius:6px;color:var(--teal);font-weight:750;margin-bottom:.55rem}
+.career-timeline h4{font-size:1.15rem;margin-bottom:.25rem}
+.career-current{padding:.9rem;background:var(--soft);border-radius:10px}
+.memory-grid,.review-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.memory-photo{margin:0;padding:0;overflow:hidden;display:flex;flex-direction:column}
+.memory-photo a{display:block;background:#e8efeb;overflow:hidden}
+.memory-photo img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;transition:transform .18s ease}
+.memory-photo a:hover img{transform:scale(1.025)}
+.memory-photo figcaption{padding:.9rem 1.05rem;flex:1}
+.memory-photo h3,.review-card h3{font-size:1.08rem;margin-bottom:.35rem}
+.memory-photo p,.review-card p{color:var(--muted);font-size:.94rem}
+.work-grid .memory-photo:first-child{grid-column:auto}
+.profile-caption{color:var(--muted);font-size:.9rem;margin-top:.75rem}
+.review-card{display:flex;flex-direction:column;align-items:flex-start;gap:.55rem}
+.review-mark{height:32px;font-family:Georgia,serif;font-size:3.6rem;line-height:1;color:#7dad99}
+.review-card blockquote{margin:0;line-height:1.6;color:var(--ink);font-size:1rem;flex:1}
+.review-card .review-source{font-size:.85rem;padding-top:.45rem;color:var(--muted)}
+.profile-thanks{margin-top:1rem;border:1px solid var(--line);padding:1.1rem 1.2rem;background:var(--soft);border-radius:13px}
+.profile-thanks p{margin-top:.35rem;color:var(--muted)}
+@media(max-width:880px){.memory-grid,.review-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.profile-history,.memory-grid,.review-grid{grid-template-columns:1fr}.profile-jump{gap:.4rem;padding:.7rem}.profile-jump a{font-size:.88rem;padding:.45rem .6rem}.memory-photo img{aspect-ratio:4/3}.profile-caption{font-size:.9rem}}
