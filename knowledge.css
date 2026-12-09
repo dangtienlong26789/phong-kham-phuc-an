@@ -13,3 +13,6 @@
 .guide-label{font-size:.85rem;font-weight:700;color:#356b59}
 .guide-row>div:first-child>span:last-child{font-weight:700}
 @media(max-width:650px){.preparation-grid,.guide-row{grid-template-columns:1fr}.guide-row{gap:.5rem}.guide-row>div+div{border-top:1px solid var(--line);padding-top:.45rem}}
+
+.guide-row-four{grid-template-columns:minmax(0,.7fr) repeat(3,minmax(0,1fr))}
+@media(max-width:800px){.guide-row-four{grid-template-columns:1fr}.guide-row-four>div+div{border-top:1px solid var(--line);padding-top:.45rem}}
