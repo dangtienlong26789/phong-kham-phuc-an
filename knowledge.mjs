@@ -3,7 +3,7 @@ const $=id=>document.getElementById(id);
 const all=[...document.querySelectorAll('.knowledge-article')].map(el=>({el,id:el.id,category:el.dataset.category,stages:el.dataset.stages.split(' '),search:el.dataset.search}));
 const controls=[...document.querySelectorAll('.knowledge-filter')];
 const validCategories=new Set(controls.map(x=>x.dataset.cat));
-const validStages=new Set(['all','pre','q1','q2','q3']);
+const validStages=new Set(['all','pre','post','q1','q2','q3']);
 const params=new URLSearchParams(location.search);
 let category=validCategories.has(params.get('chu-de'))?params.get('chu-de'):'all';
 $('stage-filter').value=validStages.has(params.get('giai-doan'))?params.get('giai-doan'):'all';
