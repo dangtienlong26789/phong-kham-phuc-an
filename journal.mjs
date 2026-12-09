@@ -1,0 +1,143 @@
+import {parseDate,localToday,iso,formDate} from './pregnancy-core.mjs';
+import {STORAGE_KEY,CHECKLIST,checkIds,emptyJournal,fmtAge,fmtNum,ageFromDue,validateRecord,validateAppointment,validateJournal,growthAssessment,rankText,bpLevel,sortRecords,upcoming,overdue,createCalendarEvent,makeId} from './journal-core.mjs';
+import {growthChart,measurementChart} from './journal-charts.mjs';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const dateLabel=v=>formDate(parseDate(v));
+const today=()=>localToday();
+const methods={unknown:'Chưa rõ công thức',hadlock3:'Hadlock HC, AC, FL',hadlock4:'Hadlock BPD, HC, AC, FL'};
+let state=emptyJournal(),persistent=false,editingRecord=null,editingAppointment=null,storageBlocked=false;
+try{const raw=localStorage.getItem(STORAGE_KEY);if(raw){const parsed=validateJournal(JSON.parse(raw));if(parsed){state=parsed;persistent=true;}else storageBlocked=true;}}catch{storageBlocked=true;}
+$('persist').checked=persistent;
+$('journal-due').value=state.due;
+function inform(msg){$('journal-status').textContent=msg;$('journal-status').hidden=false;}
+function showError(id,msg){$(id).textContent=msg??'';$(id).hidden=!msg;}
+function syncStorage(){
+ if(persistent){
+  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));storageBlocked=false;}
+  catch{persistent=false;$('persist').checked=false;storageBlocked=true;inform('Không thể ghi bộ nhớ trình duyệt. Sổ vẫn còn trong phiên hiện tại; hãy tải bản sao trước khi đóng trang.');}
+ }
+ $('storage-state').textContent=persistent?'Đang lưu trên trình duyệt này. Không đồng bộ sang thiết bị khác.':storageBlocked?'Không thể đọc/ghi dữ liệu lưu của trình duyệt. Hãy dùng bản sao JSON hoặc xóa bản lưu cũ nếu muốn.':'Chưa bật lưu lâu dài. Tải bản sao nếu muốn giữ dữ liệu sau khi đóng trang.';
+}
+function changed(){syncStorage();render();}
+function renderSummary(){
+ const age=state.due?ageFromDue(iso(today()),state.due):null;
+ $('summary-age').textContent=state.due?(age===null?'Ngoài phạm vi':fmtAge(age)):'Chưa nhập';
+ $('summary-due').textContent=state.due?'Dự sinh: '+dateLabel(state.due):'Ngày dự sinh chưa ghi';
+ $('summary-count').textContent=state.records.length;
+ const last=sortRecords(state.records).at(-1);$('summary-last').textContent=last?'Gần nhất: '+dateLabel(last.date):'Chưa có lần ghi nhận';
+ const next=upcoming(state.appointments)[0],late=overdue(state.appointments).length;
+ $('summary-appt').textContent=next?dateLabel(next.date):'Chưa có';
+ $('summary-appt-note').textContent=next?(next.time?next.time+' · ':'')+next.title:late?late+' lịch đã qua chưa đánh dấu':'Thêm ngày bác sĩ hẹn';
+}
+function displayRecord(r){
+ const values=[r.efw!==null?'EFW '+fmtNum(r.efw,0)+' g':null,r.sys!==null?r.sys+'/'+r.dia+' mmHg':null,r.weight!==null?fmtNum(r.weight)+' kg (mẹ)':null].filter(Boolean);
+ return '<article class="record-row"><div class="record-top"><span class="record-kind">'+esc(r.kind)+'</span><strong>'+esc(dateLabel(r.date))+'</strong></div><p class="record-age">'+(r.age!==null?esc(fmtAge(r.age)):'Chưa ghi tuổi thai')+'</p>'+(values.length?'<div class="value-pills">'+values.map(v=>'<span>'+esc(v)+'</span>').join('')+'</div>':'')+(bpLevel(r.sys,r.dia)==='urgent'?'<p class="bp-note red">Số đo cao nghiêm trọng. Nếu hiện tại, cần đánh giá ngay; nếu cũ chưa được đánh giá, báo bác sĩ.</p>':bpLevel(r.sys,r.dia)==='raised'?'<p class="bp-note amber">Số đo cao. Nếu hiện tại, liên hệ khoa sản trong ngày; nếu cũ, cần trao đổi với bác sĩ.</p>':'')+(r.note?'<p class="record-note"><strong>Ghi chú:</strong> '+esc(r.note)+'</p>':'')+(r.next?'<p class="record-note"><strong>Muốn trao đổi:</strong> '+esc(r.next)+'</p>':'')+'<div class="row-actions"><button type="button" data-edit-record="'+esc(r.id)+'">Chỉnh sửa</button><button type="button" data-delete-record="'+esc(r.id)+'" class="delete-action">Xóa lần này</button></div></article>';
+}
+function renderHistory(){
+ $('history-count').textContent=state.records.length+' lần ghi nhận';
+ $('record-list').innerHTML=state.records.length?sortRecords(state.records).reverse().map(displayRecord).join(''):'<div class="journal-empty">Chưa có nội dung. Thêm lần khám hoặc đo đầu tiên.</div>';
+}
+function renderCharts(){
+ const standard=$('growth-standard').value;const readings=sortRecords(state.records);const data=readings.filter(r=>r.efw!==null&&r.age!==null);
+ $('growth-chart').innerHTML=growthChart(readings,standard);
+ $('growth-table').innerHTML=data.length?'<table><caption>Các lần siêu âm đã ghi</caption><thead><tr><th>Ngày</th><th>Tuổi thai</th><th>EFW</th><th>Bách phân vị</th><th>Công thức / lưu ý</th></tr></thead><tbody>'+data.map(r=>{const a=growthAssessment(r,standard);return '<tr><td>'+esc(dateLabel(r.date))+'</td><td>'+esc(fmtAge(r.age))+'</td><td>'+fmtNum(r.efw,0)+' g</td><td>'+esc(rankText(a))+'</td><td>'+esc(methods[r.method]+(a.reason?' · '+a.reason:''))+'</td></tr>';}).join('')+'</tbody></table>':'';
+ $('bp-chart').innerHTML=measurementChart(readings,'bp');$('weight-chart').innerHTML=measurementChart(readings,'weight');
+ const latest=readings.filter(r=>r.sys!==null&&r.dia!==null).at(-1);
+ if(!latest){$('bp-attention').innerHTML='';return;}
+ const level=bpLevel(latest.sys,latest.dia),value=latest.sys+'/'+latest.dia+' mmHg · '+dateLabel(latest.date);
+ let advice='Ghi nhận số đo gần nhất. Kết quả này không loại trừ biến chứng thai kỳ.';
+ if(level==='urgent')advice='Nếu đây là số đo hiện tại, liên hệ ngay khoa sản hoặc đến cấp cứu sản khoa để đánh giá. Không chờ tới lịch hẹn. Nếu là số đo cũ chưa được đánh giá, liên hệ bác sĩ để được hướng dẫn.';
+ else if(level==='raised')advice='Nếu đây là số đo hiện tại, liên hệ đơn vị sản khoa trong ngày để được hướng dẫn. Nếu có triệu chứng cảnh báo, đi đánh giá ngay. Nếu là số đo cũ chưa trao đổi, báo bác sĩ.';
+ $('bp-attention').innerHTML='<div class="bp-note '+(level==='urgent'?'red':level==='raised'?'amber':'')+'"><strong>'+esc(value)+'</strong><p>'+esc(advice)+'</p></div>';
+}
+function renderAppointments(){
+ const sorted=[...state.appointments].sort((a,b)=>a.date.localeCompare(b.date)||a.time.localeCompare(b.time));
+ $('appointment-list').innerHTML=sorted.length?sorted.map(a=>{const past=!a.done&&parseDate(a.date)<today();return '<article class="record-row appointment-row"><div class="record-top"><strong>'+esc(dateLabel(a.date)+(a.time?' · '+a.time:''))+'</strong><span class="record-kind '+(past?'past-label':'')+'">'+(a.done?'Đã đánh dấu xong':past?'Đã qua ngày':'Lịch hẹn')+'</span></div><p class="record-note">'+esc(a.title)+'</p><label class="journal-check"><input type="checkbox" data-appointment-done="'+esc(a.id)+'" '+(a.done?'checked':'')+'> Đánh dấu đã thực hiện</label><div class="row-actions"><button type="button" data-ics="'+esc(a.id)+'">Tải tệp lịch (.ics)</button><button type="button" data-edit-appointment="'+esc(a.id)+'">Chỉnh sửa</button><button type="button" data-delete-appointment="'+esc(a.id)+'" class="delete-action">Xóa</button></div></article>';}).join(''):'<div class="journal-empty">Chưa có lịch hẹn. Ghi lại ngày thực tế bác sĩ đã hẹn.</div>';
+}
+function renderChecklist(){
+ const progress=Math.round(state.checks.length/checkIds.length*100);$('checklist-count').textContent=state.checks.length+' / '+checkIds.length;
+ $('check-progress-fill').style.width=progress+'%';$('check-progress-fill').parentElement.setAttribute('aria-valuenow',String(progress));
+ $('checklist-items').innerHTML=CHECKLIST.map(([key,title,items])=>'<div class="checklist-group"><h3>'+esc(title)+'</h3>'+items.map((t,i)=>{const id=key+'-'+i;return '<label class="journal-check"><input type="checkbox" data-bag="'+id+'" '+(state.checks.includes(id)?'checked':'')+'> <span>'+esc(t)+'</span></label>';}).join('')+'</div>').join('');
+}
+function render(){renderSummary();renderHistory();renderCharts();renderAppointments();renderChecklist();}
+$('persist').addEventListener('change',()=>{
+ if($('persist').checked){
+  if(!confirm('Lưu thông tin sức khỏe trên trình duyệt này? Dữ liệu không được ứng dụng mã hóa. Không bật trên thiết bị dùng chung.')){$('persist').checked=false;return;}
+  if(storageBlocked&&!confirm('Có thể đang có bản lưu cũ không hợp lệ. Ghi đè bản lưu đó bằng sổ hiện tại?')){$('persist').checked=false;return;}
+  persistent=true;syncStorage();
+ }else{
+  if(!confirm('Tắt lưu lâu dài và xóa bản lưu trên thiết bị? Sổ đang mở vẫn còn đến khi đóng/tải lại trang.')){$('persist').checked=true;return;}
+  persistent=false;try{localStorage.removeItem(STORAGE_KEY);storageBlocked=false;}catch{storageBlocked=true;inform('Không thể xóa bộ nhớ trình duyệt. Kiểm tra cài đặt dữ liệu trang web trên thiết bị.');}syncStorage();
+ }
+});
+$('due-form').addEventListener('submit',ev=>{ev.preventDefault();const v=$('journal-due').value;
+ if(!v||parseDate(v)===null){inform('Nhập ngày dự sinh hợp lệ. Nếu chưa biết, có thể để trống.');return;}
+ if(state.due&&state.due!==v&&!confirm('Cập nhật ngày dự sinh? Tuổi thai của các lần đã lưu sẽ không đổi.'))return;
+ state.due=v;changed();inform('Đã cập nhật ngày dự sinh.');
+});
+$('clear-due').addEventListener('click',()=>{state.due='';$('journal-due').value='';changed();inform('Đã bỏ ngày dự sinh; các lần ghi nhận vẫn được giữ.');});
+const recordKeys=['date','kind','weeks','days','efw','method','sys','dia','weight','note','next'];
+function resetRecord(){
+ editingRecord=null;$('record-form').reset();$('record-date').value=iso(today());$('record-title').textContent='Thêm lần ghi nhận';$('record-submit').textContent='Lưu lần ghi nhận';$('record-cancel').hidden=true;showError('record-error');
+}
+$('record-date').max=iso(today());
+$('suggest-age').addEventListener('click',()=>{
+ const age=state.due?ageFromDue($('record-date').value,state.due):null;
+ if(age===null){showError('record-error','Chưa có ngày dự sinh hoặc ngày ghi nhận nằm ngoài phạm vi thai kỳ.');return;}
+ $('record-weeks').value=Math.floor(age/7);$('record-days').value=age%7;showError('record-error');
+});
+$('record-form').addEventListener('submit',ev=>{
+ ev.preventDefault();showError('record-error');
+ const raw={id:editingRecord??makeId()};for(const k of recordKeys)raw[k]=$('record-'+k).value;
+ const result=validateRecord(raw);if(result.error){showError('record-error',result.error);return;}
+ if(!editingRecord&&state.records.length>=500){showError('record-error','Sổ đã đủ 500 lần ghi nhận. Hãy tải bản sao hoặc xóa mục không cần.');return;}
+ if(editingRecord)state.records=state.records.map(r=>r.id===editingRecord?result.record:r);else state.records.push(result.record);
+ const newRecord=result.record;resetRecord();changed();inform('Đã lưu lần ghi nhận ngày '+dateLabel(newRecord.date)+'.');
+});
+$('record-cancel').addEventListener('click',resetRecord);
+$('record-list').addEventListener('click',ev=>{
+ const edit=ev.target.closest('button[data-edit-record]'),del=ev.target.closest('button[data-delete-record]');
+ if(edit){const r=state.records.find(x=>x.id===edit.dataset.editRecord);if(!r)return;editingRecord=r.id;
+  const data={...r,weeks:r.age===null?'':Math.floor(r.age/7),days:r.age===null?0:r.age%7};
+  for(const k of recordKeys)$('record-'+k).value=data[k]??'';
+  $('record-title').textContent='Chỉnh sửa lần ghi nhận';$('record-submit').textContent='Lưu thay đổi';$('record-cancel').hidden=false;showError('record-error');$('record-form').scrollIntoView({block:'start'});$('record-date').focus({preventScroll:true});
+ }else if(del){const id=del.dataset.deleteRecord;if(confirm('Xóa lần ghi nhận này khỏi sổ?')){state.records=state.records.filter(x=>x.id!==id);if(editingRecord===id)resetRecord();changed();inform('Đã xóa lần ghi nhận.');}}
+});
+$('growth-standard').addEventListener('change',renderCharts);
+function resetAppointment(){editingAppointment=null;$('appointment-form').reset();$('appointment-date').value=iso(today());$('appointment-title').textContent='Thêm lịch tái khám';$('appointment-cancel').hidden=true;showError('appointment-error');}
+$('appointment-form').addEventListener('submit',ev=>{
+ ev.preventDefault();showError('appointment-error');
+ const old=state.appointments.find(a=>a.id===editingAppointment);
+ const res=validateAppointment({id:editingAppointment??makeId(),date:$('appointment-date').value,time:$('appointment-time').value,title:$('appointment-name').value,done:old?.done??false});
+ if(res.error){showError('appointment-error',res.error);return;}
+ if(!editingAppointment&&state.appointments.length>=300){showError('appointment-error','Sổ đã đủ 300 lịch hẹn. Tải bản sao hoặc xóa mục cũ.');return;}
+ if(editingAppointment)state.appointments=state.appointments.map(a=>a.id===editingAppointment?res.appointment:a);else state.appointments.push(res.appointment);
+ resetAppointment();changed();inform('Đã lưu lịch. Mẹ có thể tải tệp lịch để tự thêm vào điện thoại.');
+});
+$('appointment-cancel').addEventListener('click',resetAppointment);
+function download(content,name,mime){
+ const blob=new Blob([content],{type:mime});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);
+}
+$('appointment-list').addEventListener('click',ev=>{
+ const ics=ev.target.closest('button[data-ics]'),edit=ev.target.closest('button[data-edit-appointment]'),del=ev.target.closest('button[data-delete-appointment]');
+ if(ics){const a=state.appointments.find(x=>x.id===ics.dataset.ics);if(!a)return;download(createCalendarEvent(a),'lich-hen.ics','text/calendar;charset=utf-8');inform('Đã yêu cầu tải tệp lịch. Mở tệp trong ứng dụng lịch và kiểm tra nhắc lịch; tiêu đề tệp lịch là “Lịch hẹn cá nhân”.');}
+ else if(edit){const a=state.appointments.find(x=>x.id===edit.dataset.editAppointment);if(!a)return;editingAppointment=a.id;$('appointment-date').value=a.date;$('appointment-time').value=a.time;$('appointment-name').value=a.title;$('appointment-title').textContent='Chỉnh sửa lịch hẹn';$('appointment-cancel').hidden=false;$('appointment-form').scrollIntoView({block:'start'});$('appointment-date').focus({preventScroll:true});}
+ else if(del){const id=del.dataset.deleteAppointment;if(confirm('Xóa lịch này khỏi sổ? Nếu đã thêm vào lịch điện thoại, mẹ cần xóa riêng trong ứng dụng lịch.')){state.appointments=state.appointments.filter(x=>x.id!==id);if(editingAppointment===id)resetAppointment();changed();inform('Đã xóa lịch khỏi sổ.');}}
+});
+$('appointment-list').addEventListener('change',ev=>{const box=ev.target.closest('input[data-appointment-done]');if(!box)return;const a=state.appointments.find(x=>x.id===box.dataset.appointmentDone);if(a){a.done=box.checked;const id=a.id;changed();$('appointment-list').querySelector('[data-appointment-done="'+id+'"]')?.focus({preventScroll:true});}});
+$('checklist-items').addEventListener('change',ev=>{const box=ev.target.closest('input[data-bag]');if(!box)return;const id=box.dataset.bag;if(box.checked&&!state.checks.includes(id))state.checks.push(id);if(!box.checked)state.checks=state.checks.filter(x=>x!==id);syncStorage();renderChecklist();$('checklist-items').querySelector('[data-bag="'+id+'"]')?.focus({preventScroll:true});});
+$('export-data').addEventListener('click',()=>{if(confirm('Tệp JSON chứa dữ liệu sức khỏe của mẹ. Chỉ tải xuống thiết bị an toàn. Tiếp tục?')){download(JSON.stringify(state,null,2),'so-theo-doi-thai-ky.json','application/json');inform('Đã yêu cầu tải bản sao JSON. Hãy giữ riêng tư.');}});
+$('choose-import').addEventListener('click',()=>$('import-data').click());
+$('import-data').addEventListener('change',async ev=>{
+ const f=ev.target.files[0];if(!f)return;
+ try{if(f.size>1e6)throw new Error('Tệp quá lớn');const next=validateJournal(JSON.parse(await f.text()));if(!next)throw new Error('Không đúng định dạng sổ');
+  if(confirm('Nhập bản sao và thay thế toàn bộ nội dung sổ hiện tại? Hãy tải bản sao hiện tại trước nếu cần.')){state=next;$('journal-due').value=state.due;resetRecord();resetAppointment();changed();inform('Đã nhập bản sao trên thiết bị.');}
+ }catch{inform('Không đọc được bản sao. Hãy chọn tệp JSON hợp lệ được tải từ sổ này (tối đa 1 MB).');}finally{ev.target.value='';}
+});
+$('clear-data').addEventListener('click',()=>{
+ if(!confirm('Xóa toàn bộ lần khám, lịch hẹn, ngày dự sinh và checklist trên sổ này? Đây là thao tác không thể khôi phục nếu chưa có bản sao.'))return;
+ state=emptyJournal();persistent=false;$('persist').checked=false;$('journal-due').value='';try{localStorage.removeItem(STORAGE_KEY);storageBlocked=false;}catch{storageBlocked=true;}
+ resetRecord();resetAppointment();changed();inform(storageBlocked?'Đã xóa dữ liệu đang mở, nhưng không thể xác nhận xóa bản lưu trình duyệt. Kiểm tra cài đặt dữ liệu trang web.':'Đã xóa toàn bộ sổ và tắt lưu trên trình duyệt.');
+});
+resetRecord();resetAppointment();syncStorage();render();
