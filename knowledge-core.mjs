@@ -4,7 +4,7 @@ export function normalizeText(value) {
 export function articleMatches(article, filters) {
  const {category='all',stage='all',query=''}=filters;
  const categoriesOk=category==='all'||article.category===category;
- const stagesOk=stage==='all'||article.stages.includes(stage)||(stage!=='pre'&&article.stages.includes('all'));
+ const stagesOk=stage==='all'||article.stages.includes(stage)||(stage!=='pre'&&stage!=='post'&&article.stages.includes('all'));
  const haystack=normalizeText(article.search);
  const terms=normalizeText(query).split(' ').filter(Boolean);
  return categoriesOk&&stagesOk&&terms.every(term=>haystack.includes(term));
