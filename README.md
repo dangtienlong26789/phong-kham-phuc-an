@@ -27,4 +27,4 @@ Nhánh `main` chứa các trang HTML, CSS, MJS và ảnh phục vụ GitHub Page
 - Chạy thử bằng máy chủ HTTP cục bộ trước khi công khai. Đẩy bản đã kiểm tra lên nhánh phục vụ GitHub Pages.
 - Không đưa tên, hồ sơ hoặc dữ liệu định danh bệnh nhân vào kho công khai. Chỉ sử dụng ảnh mẹ và bé đã có sự đồng ý của gia đình, có lược bỏ vùng chứa thông tin định danh.
 
-Nguồn của bản này: Sites “Đồng hành cùng mẹ và bé”, phiên bản 11 (commit cbb9c0d8e08adff509af2d796fe70686f8c05131). Ảnh phòng siêu âm chuyển sang JPEG để giảm dung lượng tải; nội dung y khoa và công thức giữ nguyên.
+Nguồn của bản này: Sites “Đồng hành cùng mẹ và bé”, phiên bản 12 (commit 175de437628d4cb129d2545c9c48324fa2788bc9). Ảnh phòng siêu âm chuyển sang JPEG để giảm dung lượng tải; nội dung y khoa và công thức giữ nguyên.
