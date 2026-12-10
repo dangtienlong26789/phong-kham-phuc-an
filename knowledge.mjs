@@ -1,4 +1,4 @@
-import {articleMatches,textScore,normalizeText} from './knowledge-core.mjs?v=30';
+import {articleMatches,textScore,normalizeText} from './knowledge-core.mjs?v=31';
 const $=id=>document.getElementById(id);
 const all=[...document.querySelectorAll('.knowledge-article')].map(el=>({el,id:el.id,category:el.dataset.category,stages:el.dataset.stages.split(' '),title:el.querySelector('summary h2').textContent,summary:el.querySelector('summary p').textContent,search:el.dataset.search}));
 const controls=[...document.querySelectorAll('.knowledge-filter')];
@@ -10,9 +10,10 @@ $('stage-filter').value=validStages.has(params.get('giai-doan'))?params.get('gia
 function render(){
  const f={category,stage:$('stage-filter').value,query:$('knowledge-search').value};
  let count=0;
+ const strict=normalizeText(f.query)&&all.some(a=>articleMatches(a,f)&&textScore(a,f.query,{strict:true})>0);
  const sorted=normalizeText(f.query)?[...all].sort((a,b)=>textScore(b,f.query)-textScore(a,f.query)):all;
  for(const item of sorted)$('knowledge-articles').append(item.el);
- for(const item of all){const matched=articleMatches(item,f);item.el.hidden=!matched;if(matched)count++;}
+ for(const item of all){const matched=articleMatches(item,f)&&(!strict||textScore(item,f.query,{strict:true})>0);item.el.hidden=!matched;if(matched)count++;}
  for(const b of controls)b.setAttribute('aria-pressed',String(b.dataset.cat===category));
  $('knowledge-count').textContent='Hiển thị '+count+' / '+all.length+' bài viết';
  $('no-articles').hidden=count!==0;
