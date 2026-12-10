@@ -68,4 +68,6 @@ $('reset-age').addEventListener('click',()=>{$('age-form').reset();$('visit').va
 $('timeline').addEventListener('change',ev=>{const box=ev.target.closest('input[data-check]');if(!box)return;if(box.checked)checked.add(box.dataset.check);else checked.delete(box.dataset.check);renderDashboard();renderTimeline();});
 $('warnings').innerHTML=WARNINGS.map(m=>'<article class="warning-card"><span class="warning-icon">'+svg(m.icon)+'</span><div><h3>'+m.title+'</h3><p>'+m.desc+'</p></div></article>').join('');
 $('sources-list').innerHTML=Object.keys(SOURCES).map(key=>'<li>'+sourceLinks([key])+'</li>').join('');
+const publicWeek=new URLSearchParams(location.search).get('week');
+if(publicWeek!==null && /^\d{1,2}$/.test(publicWeek) && Number(publicWeek)<=42){previewAge=Number(publicWeek)*7;$('browse-week').value=publicWeek;}
 render();
