@@ -16,3 +16,8 @@
 
 .guide-row-four{grid-template-columns:minmax(0,.7fr) repeat(3,minmax(0,1fr))}
 @media(max-width:800px){.guide-row-four{grid-template-columns:1fr}.guide-row-four>div+div{border-top:1px solid var(--line);padding-top:.45rem}}
+/* Search results: explicit search action and reliable hidden state. */
+.knowledge-article[hidden],#no-articles[hidden]{display:none!important}
+.search-fields{grid-template-columns:minmax(0,1fr) auto minmax(160px,.28fr)}
+#knowledge-search-button{min-height:49px;white-space:nowrap}
+@media(max-width:620px){.search-fields{grid-template-columns:minmax(0,1fr) auto}.search-fields>label:last-child{grid-column:1/-1}#knowledge-search-button{padding-inline:.8rem}}
