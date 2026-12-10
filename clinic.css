@@ -50,3 +50,9 @@
 .review-archive{margin-bottom:1.2rem}
 @media(max-width:880px){.original-grid.operating-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.original-grid.poster-grid,.original-grid.operating-grid{grid-template-columns:1fr}}
+
+/* Bookings: account for the actual header height, including the search bar. */
+html.clinic-page{scroll-behavior:auto;scroll-padding-top:var(--clinic-anchor-offset,190px)}
+@media(max-width:880px){html.clinic-page{scroll-padding-top:12px}}
+#dat-lich .booking-banner{scroll-margin-top:0}
+@media(max-width:620px){#dat-lich .booking-banner{display:flex;flex-direction:column;align-items:stretch;gap:.6rem}#dat-lich .booking-banner .button{order:-1;margin-top:0}}
