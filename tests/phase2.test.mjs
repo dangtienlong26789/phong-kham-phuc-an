@@ -28,4 +28,4 @@ assert.equal((library.match(/class="cluster-card"/g)||[]).length,categories.leng
 const clinic=read('phong-kham-phuc-an.html');
 assert.ok(clinic.includes('id="dich-vu"'));
 assert.equal((clinic.match(/\.\/dich-vu\//g)||[]).length,4);
-console.log('PASS: 58 individual article URLs, 9 topic clusters, related content, booking CTAs and 4 clinic service pages.');
+console.log('PASS: '+articles.length+' individual article URLs, 9 topic clusters, related content, booking CTAs and 4 clinic service pages.');

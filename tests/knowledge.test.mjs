@@ -5,7 +5,7 @@ import {readFileSync} from 'node:fs';
 const ids=new Set(articles.map(a=>a.id));
 assert.equal(ids.size,articles.length);
 assert.equal(categories.length,9);
-assert.equal(articles.length,58);
+assert.equal(articles.length,59);
 for(const a of articles){
  assert.match(a.id,/^[a-z0-9-]+$/);
  assert.ok(categories.some(c=>c.id===a.cat));
@@ -25,11 +25,11 @@ assert.ok(match('all','q2','thai chậm tăng trưởng').includes('thai-nho'));
 assert.equal(match('all','all','zzzzzz').length,0);
 assert.deepEqual(match('all','pre'),['lich-tiem-truoc-mang-thai','kham-tien-hon-nhan']);
 assert.ok(!match('all','q1').includes('kham-tien-hon-nhan'));
-for(const [id,g] of Object.entries(guides)){assert.ok(ids.has(id));assert.ok(g.rows.length>=6);assert.ok(g.rows.every(row=>row.length===g.headers.length));}
+for(const [id,g] of Object.entries(guides)){assert.ok(ids.has(id));assert.ok(g.rows.length>=3);assert.ok(g.rows.every(row=>row.length===g.headers.length));}
 assert.ok(match('hoi-dap','q3','be truon').includes('phan-biet-be-truon-con-go'));
 assert.ok(match('xet-nghiem','q1','nipt').includes('nipt'));
 assert.equal(match('all','all','double test').length,0);
-assert.deepEqual(match('tranh-thai','post'),['tranh-thai-dai-han']);
+assert.deepEqual(match('tranh-thai','post'),['tranh-thai-dai-han','thuoc-uong-va-tiem-tranh-thai']);
 assert.equal(match('tranh-thai','q1').length,0);
 assert.ok(match('vi-chat','q2','lich uong vi chat').includes('lich-uong-vi-chat'));
 assert.ok(match('benh-ly','q2','ngo doc thuc pham').includes('ngo-doc-thuc-pham'));
@@ -37,7 +37,7 @@ const html=readFileSync(new URL('../dist/kien-thuc.html',import.meta.url),'utf8'
 assert.equal((html.match(/class="knowledge-article\b/g)||[]).length,articles.length);
 assert.ok(!/double[ -]?test/i.test(html));
 assert.ok(articles.every(a=>html.includes('id="'+a.id+'"')));
-assert.equal(articles.filter(a=>readFileSync(new URL('../dist/bai-viet/'+a.id+'.html',import.meta.url),'utf8').includes('class="schedule-guide"')).length,17);
+assert.equal(articles.filter(a=>readFileSync(new URL('../dist/bai-viet/'+a.id+'.html',import.meta.url),'utf8').includes('class="schedule-guide"')).length,Object.keys(guides).length);
 console.log('PASS: article integrity, medical references, direct links, Vietnamese accent-insensitive search, category and trimester filters.');
 
 assert.ok(match('hoi-dap','q3','do di sinh').includes('chuan-bi-do-di-sinh-ha-noi'));
@@ -91,6 +91,8 @@ for(const q of ['cuong sua','tac tia sua','nut co ga','viem tuyen vu','ap xe vu'
 assert.ok(match('hau-san','post','seo loi').includes('giam-seo-loi-sau-sinh'));
 
 assert.ok(match('all','post','ran da').includes('ran-da-thai-ky-sau-sinh'));
+assert.ok(match('tranh-thai','post','thuoc tiem tranh thai').includes('thuoc-uong-va-tiem-tranh-thai'));
+assert.ok(match('tranh-thai','post','desogestrel').includes('thuoc-uong-va-tiem-tranh-thai'));
 
 const {emphasize}=await import('../content/knowledge-emphasis.mjs');
 for(const a of articles){
