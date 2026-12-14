@@ -11,6 +11,7 @@ const writeConsent=value=>{try{localStorage.setItem(CONSENT_KEY,value)}catch{}};
 
 const classify=link=>{
  const href=link.href||'';
+ if(link.classList.contains('booking-cta')||/phong-kham-phuc-an(?:\.html)?#dat-lich/.test(href))return 'booking_click';
  if(/calendar\.(app\.)?google|calendar\.google\.com/.test(href))return 'booking_click';
  if(href.includes('zalo.me'))return 'zalo_click';
  if(href.startsWith('tel:'))return 'phone_click';

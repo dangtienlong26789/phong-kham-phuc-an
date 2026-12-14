@@ -1,6 +1,6 @@
 import {articleMatches,textScore,normalizeText} from './knowledge-core.mjs?v=31';
 const $=id=>document.getElementById(id);
-const all=[...document.querySelectorAll('.knowledge-article')].map(el=>({el,id:el.id,category:el.dataset.category,stages:el.dataset.stages.split(' '),title:el.querySelector('summary h2').textContent,summary:el.querySelector('summary p').textContent,search:el.dataset.search}));
+const all=[...document.querySelectorAll('.knowledge-article')].map(el=>({el,id:el.id,category:el.dataset.category,stages:el.dataset.stages.split(' '),title:el.querySelector('h2').textContent,summary:el.querySelector('p').textContent,search:el.dataset.search}));
 const controls=[...document.querySelectorAll('.knowledge-filter')];
 const validCategories=new Set(controls.map(x=>x.dataset.cat));
 const validStages=new Set(['all','pre','post','q1','q2','q3']);
@@ -23,7 +23,6 @@ function showHash(){
  let id;try{id=decodeURIComponent(location.hash.slice(1));}catch{return;}
  const article=all.find(x=>x.id===id);if(!article)return;
  if(article.el.hidden)reset();
- article.el.querySelector('details').open=true;
  article.el.scrollIntoView({block:'start'});
 }
 for(const b of controls)b.addEventListener('click',()=>{category=b.dataset.cat;render();});
