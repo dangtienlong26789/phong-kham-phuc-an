@@ -33,8 +33,9 @@ $('knowledge-search').addEventListener('compositionstart',()=>{composing=true;})
 $('knowledge-search').addEventListener('compositionend',()=>{composing=false;searchInput();});
 $('knowledge-search').addEventListener('input',searchInput);
 $('knowledge-search').addEventListener('search',searchInput);
-$('knowledge-search-button').addEventListener('click',()=>{searchInput();$('knowledge-count').scrollIntoView({block:'nearest'});});
-$('knowledge-search').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&!composing){e.preventDefault();searchInput();$('knowledge-count').scrollIntoView({block:'nearest'});}});
+function showResults(){const first=all.find(x=>!x.el.hidden);(first?.el||$('knowledge-count')).scrollIntoView({block:'start'});}
+$('knowledge-search-button').addEventListener('click',()=>{searchInput();showResults();});
+$('knowledge-search').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&!composing){e.preventDefault();searchInput();showResults();}});
 $('stage-filter').addEventListener('change',render);
 $('clear-filters').addEventListener('click',reset);
 $('empty-clear').addEventListener('click',()=>{reset();$('knowledge-search').focus();});
