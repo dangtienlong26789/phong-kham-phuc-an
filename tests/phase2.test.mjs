@@ -28,4 +28,7 @@ assert.equal((library.match(/class="cluster-card"/g)||[]).length,categories.leng
 const clinic=read('phong-kham-phuc-an.html');
 assert.ok(clinic.includes('id="dich-vu"'));
 assert.equal((clinic.match(/\.\/dich-vu\//g)||[]).length,4);
+const clinicCss=read('clinic.css');
+assert.match(clinicCss,/\.service-links\{display:grid;grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
+assert.match(clinicCss,/@media\(max-width:620px\)\{[^}]*\.service-links\{grid-template-columns:1fr\}/);
 console.log('PASS: '+articles.length+' individual article URLs, 9 topic clusters, related content, booking CTAs and 4 clinic service pages.');
