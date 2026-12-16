@@ -2,6 +2,7 @@ import {rankResults,excerpt} from './site-search-core.mjs';
 import {STAGES,MILESTONES,WARNINGS} from './pregnancy-data.mjs';
 import {CHECKLIST} from './journal-core.mjs';
 const pages=[
+ ['chinh-sach.html','Biên tập và quyền riêng tư'],
  ['kien-thuc.html','Thư viện kiến thức'],['index.html','Theo dõi thai kỳ'],['chuan-bi-sinh.html','Chuẩn bị đi sinh & sau sinh'],['dem-cu-dong-thai.html','Đếm cử động thai'],['duong-huyet-thai-ky.html','Đường huyết thai kỳ'],['so-theo-doi.html','Sổ theo dõi'],['bach-phan-vi.html','Công cụ bách phân vị thai'],['phong-kham-phuc-an.html','Phòng khám Phúc An']
 ];
 const query=(new URLSearchParams(location.search).get('q')||'').trim().slice(0,150);
