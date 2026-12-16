@@ -9,24 +9,42 @@ const safePath=()=>location.pathname||'/';
 const readConsent=()=>{try{return localStorage.getItem(CONSENT_KEY)}catch{return null}};
 const writeConsent=value=>{try{localStorage.setItem(CONSENT_KEY,value)}catch{}};
 
+// Only approved, non-patient campaign labels may enter Analytics.
+const labels={
+ source:['zalo','facebook','messenger','instagram','tiktok','youtube','google','qr','clinic','newsletter'],
+ medium:['social','organic','referral','chat','message','messaging','qr','offline','email','cpc','paid_social','sms'],
+ campaign:['dat_lich','dat-lich','booking','phong_kham','phuc_an','website','thu_vien','kien_thuc','gioi_thieu','clinic','homepage','clinic_booking'],
+ content:['bio','post','story','button','profile','poster','flyer','menu','signature','qr','link','banner']
+};
+const attribution=()=>{
+ const query=new URLSearchParams(location.search), params={};
+ for(const [key,allowed] of Object.entries(labels)){
+  const values=query.getAll('utm_'+key);
+  if(values.length!==1)continue;
+  const value=values[0].toLowerCase();
+  if(allowed.includes(value))params[key==='campaign'?'campaign_name':'campaign_'+key]=value;
+ }
+ return params.campaign_source?params:{};
+};
+const referrer=()=>{try{return new URL(document.referrer).origin}catch{return ''}};
 const classify=link=>{
- const href=link.href||'';
- if(link.classList.contains('booking-cta')||/phong-kham-phuc-an(?:\.html)?#dat-lich/.test(href))return 'booking_click';
- if(/calendar\.(app\.)?google|calendar\.google\.com/.test(href))return 'booking_click';
- if(href.includes('zalo.me'))return 'zalo_click';
- if(href.startsWith('tel:'))return 'phone_click';
- if(/maps|google\.com\/maps/.test(href))return 'directions_click';
+ const url=new URL(link.href||location.href,location.href);
+ if(url.protocol==='tel:')return /^tel:(0942396669|[+]84942396669)$/.test(url.href)?'phone_click':null;
+ if(['calendar.app.google','calendar.google.com'].includes(url.hostname))return 'calendar_click';
+ if(url.hostname==='zalo.me')return 'zalo_click';
+ if(url.hostname==='maps.app.goo.gl'||(url.hostname==='www.google.com'&&url.pathname.startsWith('/maps')))return 'directions_click';
+ if(url.origin!==location.origin)return null;
+ if(url.hash==='#dat-lich'||link.classList.contains('booking-cta'))return 'booking_click';
  if(link.classList.contains('permalink'))return 'article_permalink';
- if(link.closest('.knowledge-article'))return 'article_link';
+ if(url.pathname.includes('/bai-viet/')||link.closest('.knowledge-article'))return 'article_link';
  return null;
 };
 
-window.siteEventQueue=window.siteEventQueue||[];
 let analyticsReady=false;
 const sendEvent=detail=>{
  if(!analyticsReady||typeof window.gtag!=='function')return;
  const params={page_path:detail.path};
- if(detail.contentId)params.content_id=detail.contentId;
+
  window.gtag('event',detail.name,params);
 };
 
@@ -45,6 +63,8 @@ const loadAnalytics=()=>{
  window.gtag('config',MEASUREMENT_ID,{
   page_location:`${location.origin}${safePath()}`,
   page_title:document.title,
+  page_referrer:referrer(),
+  ...attribution(),
   allow_google_signals:false,
   allow_ad_personalization_signals:false
  });
@@ -53,7 +73,7 @@ const loadAnalytics=()=>{
  script.src=`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(MEASUREMENT_ID)}`;
  script.dataset.ga4='true';
  document.head.append(script);
- window.siteEventQueue.splice(0).forEach(sendEvent);
+
 };
 
 const ensureConsentStyles=()=>{
@@ -84,7 +104,7 @@ const showConsent=()=>{
   consentBox.className='analytics-consent';
   consentBox.setAttribute('role','dialog');
   consentBox.setAttribute('aria-label','Lựa chọn thống kê website');
-  consentBox.innerHTML='<strong>Quyền riêng tư và thống kê</strong><p>Website sử dụng Google Analytics để đo lượt xem và các thao tác như đặt lịch, Zalo hoặc gọi điện. Không gửi họ tên, số điện thoại, ngày sinh hay dữ liệu trong biểu mẫu đặt lịch.</p><div class="analytics-consent-actions"><button class="analytics-consent-accept" type="button">Cho phép thống kê</button><button class="analytics-consent-decline" type="button">Không đồng ý</button></div>';
+  consentBox.innerHTML='<strong>Quyền riêng tư và thống kê</strong><p>Nếu bạn đồng ý, Google Analytics sẽ ghi nhận trang đã xem, nguồn truy cập và lượt nhấn đặt lịch, Zalo, gọi điện hoặc chỉ đường. Không gửi họ tên, số điện thoại, ngày sinh hay dữ liệu trong biểu mẫu đặt lịch.</p><div class="analytics-consent-actions"><button class="analytics-consent-accept" type="button">Cho phép thống kê</button><button class="analytics-consent-decline" type="button">Không đồng ý</button></div>';
   document.body.append(consentBox);
   consentBox.querySelector('.analytics-consent-accept').addEventListener('click',()=>chooseConsent(CONSENT_GRANTED));
   consentBox.querySelector('.analytics-consent-decline').addEventListener('click',()=>chooseConsent(CONSENT_DENIED));
@@ -107,11 +127,10 @@ const addSettingsButton=()=>{
 };
 
 document.addEventListener('click',event=>{
- const link=event.target.closest?.('a'); if(!link)return;
+ if(!analyticsReady)return;
+ const link=event.target.closest?.('a[href]'); if(!link)return;
  const name=classify(link); if(!name)return;
- const hash=link.hash?.replace(/^#/,'').slice(0,80)||'';
- const detail={name,path:safePath(),contentId:hash};
- window.siteEventQueue.push(detail);
+ const detail={name,path:safePath()};
  sendEvent(detail);
  window.dispatchEvent(new CustomEvent('site:engagement',{detail}));
 });
