@@ -1,13 +1,11 @@
-import {normalizeText} from './knowledge-core.mjs';
+import {normalizeText,textScore} from './knowledge-core.mjs';
 export function rankResults(records,query){
- const q=normalizeText(query), terms=[...new Set(q.split(' ').filter(Boolean))];
- if(!terms.length)return [];
+ const q=normalizeText(query);
+ if(!q)return [];
  return records.map((record,index)=>{
-  const title=normalizeText(record.title), summary=normalizeText(record.summary), body=normalizeText(record.text);
-  const all=title+' '+summary+' '+body;
-  if(!terms.every(t=>all.includes(t)))return null;
-  const score=(title.includes(q)?100:0)+(summary.includes(q)?22:0)+(body.includes(q)?8:0)+terms.reduce((n,t)=>n+(title.split(' ').includes(t)?12:title.includes(t)?5:0)+(summary.includes(t)?2:0),0);
-  return {...record,score,index};
+  const score=textScore(record,q);
+  if(!score)return null;
+  return {...record,score:score+(normalizeText(record.title)===q?500:0),index};
  }).filter(Boolean).sort((a,b)=>b.score-a.score||a.index-b.index);
 }
 export function excerpt(record,query){

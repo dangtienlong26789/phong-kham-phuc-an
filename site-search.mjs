@@ -12,7 +12,7 @@ const clean=s=>String(s||'').replace(/\s+/g,' ').trim();
 function textOf(el){const walker=el.ownerDocument.createTreeWalker(el,4);const items=[];while(walker.nextNode())items.push(walker.currentNode.nodeValue);return clean(items.join(' '));}
 function staticRecords(doc,file,category){
  const main=doc.querySelector('main');if(!main)return [];
- if(file==='kien-thuc.html')return [...main.querySelectorAll('.knowledge-article[id]')].map(el=>({title:clean(el.querySelector('h2')?.textContent),summary:clean(el.querySelector('summary p')?.textContent),text:clean(el.dataset.search),category,url:'./'+file+'#'+encodeURIComponent(el.id)}));
+ if(file==='kien-thuc.html')return [...main.querySelectorAll('.knowledge-article[id]')].map(el=>({title:clean(el.querySelector('h2')?.textContent),summary:clean(el.querySelector('p')?.textContent),text:clean(el.dataset.search),category,url:el.querySelector('h2 a')?.getAttribute('href')||'./'+file+'#'+encodeURIComponent(el.id)}));
  // Do not index user-entered values, scripts, or hidden personal records. Only public HTML.
  main.querySelectorAll('script,style,svg,template,noscript').forEach(x=>x.remove());
  const sections=[...main.querySelectorAll('section[id],article[id]')].filter(x=>x.querySelector('h1,h2,h3')&&!x.closest('[hidden]'));
