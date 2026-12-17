@@ -5,7 +5,8 @@ export function rankResults(records,query){
  return records.map((record,index)=>{
   const score=textScore(record,q);
   if(!score)return null;
-  return {...record,score:score+(normalizeText(record.title)===q?500:0),index};
+  const slug=String(record.url||'').split('#')[0].split('/').pop().replace(/\.html$/,'');
+  return {...record,score:score+(normalizeText(record.title)===q?500:0)+(normalizeText(slug)===q?350:0),index};
  }).filter(Boolean).sort((a,b)=>b.score-a.score||a.index-b.index);
 }
 export function excerpt(record,query){
