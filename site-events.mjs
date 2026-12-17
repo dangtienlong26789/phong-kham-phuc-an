@@ -110,7 +110,7 @@ const showConsent=()=>{
   consentBox.querySelector('.analytics-consent-decline').addEventListener('click',()=>chooseConsent(CONSENT_DENIED));
  }
  consentBox.hidden=false;
- consentBox.querySelector('button')?.focus();
+ // Do not steal focus on page load; visitors can use the contact links independently.
 };
 
 const addSettingsButton=()=>{
