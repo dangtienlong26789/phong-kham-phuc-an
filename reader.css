@@ -35,15 +35,15 @@ body .section{margin-top:clamp(1.7rem,4vw,3rem)}
  body .header-in{display:flex;flex-direction:column;gap:.3rem;align-items:stretch}
  body .header nav{justify-content:flex-start;flex-wrap:wrap;gap:.15rem .95rem}
  body .header nav .nav-booking{display:none}
- html{scroll-padding-top:12px;scroll-padding-bottom:calc(84px + env(safe-area-inset-bottom))}
- body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
- .care-bar{display:flex;position:fixed;z-index:50;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #c6ded3;box-shadow:0 -5px 20px #173b3210;gap:9px;justify-content:center;padding:9px 12px calc(9px + env(safe-area-inset-bottom))}
+ html{scroll-padding-top:12px;scroll-padding-bottom:84px;scroll-padding-bottom:calc(84px + env(safe-area-inset-bottom, 0px))}
+ body{padding-bottom:78px;padding-bottom:calc(78px + env(safe-area-inset-bottom, 0px))}
+ .care-bar{display:flex;position:fixed;z-index:50;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #c6ded3;box-shadow:0 -5px 20px #173b3210;gap:9px;justify-content:center;padding:9px 12px;padding-bottom:calc(9px + env(safe-area-inset-bottom, 0px))}
  .care-bar a{display:flex;justify-content:center;align-items:center;gap:.48rem;font-size:1rem;line-height:1.25;font-weight:700;background:#e5f3ec;color:#13584e;text-decoration:none;border-radius:12px;min-height:46px;max-width:260px;flex:1}
  .care-bar a:last-child{background:#126657;color:white;flex:1.45}
  .care-bar svg{width:20px;height:20px;flex:none}
- /* Contact links remain available independently of the optional statistics prompt. */
- body:has(dialog[open],input:focus,textarea:focus,select:focus,[role="dialog"]:not([hidden]):not(.analytics-consent)) .care-bar{display:none}
- body .analytics-consent{box-sizing:border-box;bottom:calc(78px + env(safe-area-inset-bottom,0px));max-height:calc(100vh - 96px - env(safe-area-inset-bottom,0px));max-height:calc(100dvh - 96px - env(safe-area-inset-bottom,0px));overflow:auto}
+ /* Keep clinic actions visible even when a browser blocks the consent banner
+    cosmetically or restores focus to a form field. Place visible consent above it. */
+ body .analytics-consent{bottom:84px;bottom:calc(84px + env(safe-area-inset-bottom, 0px));max-height:calc(100vh - 100px);max-height:calc(100dvh - 100px - env(safe-area-inset-bottom, 0px));overflow:auto}
  .quick-tools{grid-template-columns:repeat(2,minmax(0,1fr))}
  body input,body select,body textarea{font-size:16px}
 }
