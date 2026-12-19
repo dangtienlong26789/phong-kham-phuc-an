@@ -63,6 +63,7 @@ function renderChecklist(){
  $('checklist-items').innerHTML=CHECKLIST.map(([key,title,items])=>'<div class="checklist-group"><h3>'+esc(title)+'</h3>'+items.map((t,i)=>{const id=key+'-'+i;return '<label class="journal-check"><input type="checkbox" data-bag="'+id+'" '+(state.checks.includes(id)?'checked':'')+'> <span>'+esc(t)+'</span></label>';}).join('')+'</div>').join('');
 }
 function renderCare(){
+ if(!$('care-stage'))return;
  const age=state.due?ageFromDue(iso(today()),state.due):null;
  const current=stageForAge(age);
  const selection=$('care-stage').value;
@@ -80,11 +81,11 @@ function renderCare(){
  $('care-items').innerHTML=stage.items.map(([id,task,article])=>'<div class="care-task"><label class="journal-check"><input type="checkbox" data-care-check="'+id+'" '+(state.careChecks.includes(id)?'checked':'')+'><span>'+esc(task)+'</span></label><a href="./bai-viet/'+article+'.html">Đọc hướng dẫn</a></div>').join('');
  if(focused)$('care-items').querySelector('[data-care-check="'+focused+'"]')?.focus({preventScroll:true});
 }
-$('care-stage').addEventListener('change',renderCare);
-$('care-stage-list').addEventListener('click',ev=>{const b=ev.target.closest('button[data-care-stage]');if(!b)return;$('care-stage').value=b.dataset.careStage;renderCare();$('care-stage-list').querySelector('[data-care-stage="'+b.dataset.careStage+'"]')?.focus({preventScroll:true});});
-$('care-items').addEventListener('change',ev=>{const b=ev.target.closest('input[data-care-check]');if(!b)return;state.careChecks=toggleCareCheck(state.careChecks,b.dataset.careCheck,b.checked);syncStorage();renderCare();});
+$('care-stage')?.addEventListener('change',renderCare);
+$('care-stage-list')?.addEventListener('click',ev=>{const b=ev.target.closest('button[data-care-stage]');if(!b)return;$('care-stage').value=b.dataset.careStage;renderCare();$('care-stage-list').querySelector('[data-care-stage="'+b.dataset.careStage+'"]')?.focus({preventScroll:true});});
+$('care-items')?.addEventListener('change',ev=>{const b=ev.target.closest('input[data-care-check]');if(!b)return;state.careChecks=toggleCareCheck(state.careChecks,b.dataset.careCheck,b.checked);syncStorage();renderCare();});
 function render(){renderSummary();renderCare();renderHistory();renderCharts();renderAppointments();renderChecklist();}
-const homeSaved=loadDue({getItem:k=>localStorage.getItem(k),removeItem:k=>localStorage.removeItem(k)},today());
+const homeSaved=$('use-home-due')?loadDue({getItem:k=>localStorage.getItem(k),removeItem:k=>localStorage.removeItem(k)},today()):{status:'empty'};
 if(homeSaved.status==='saved'){$('use-home-due').hidden=false;$('use-home-due').addEventListener('click',()=>{$('journal-due').value=iso(homeSaved.result.dueDay);inform('Đã điền ngày dự sinh từ trang chủ. Kiểm tra và bấm Cập nhật ngày dự sinh để áp dụng.');$('journal-due').focus();});}
 
 $('persist').addEventListener('change',()=>{
@@ -100,7 +101,7 @@ $('persist').addEventListener('change',()=>{
 $('due-form').addEventListener('submit',ev=>{ev.preventDefault();const v=$('journal-due').value;
  if(!v||parseDate(v)===null){inform('Nhập ngày dự sinh hợp lệ. Nếu chưa biết, có thể để trống.');return;}
  if(state.due&&state.due!==v&&!confirm('Cập nhật ngày dự sinh? Tuổi thai của các lần đã lưu sẽ không đổi.'))return;
- state.due=v;$('care-stage').value='auto';changed();inform('Đã cập nhật ngày dự sinh.');
+ state.due=v;if($('care-stage'))$('care-stage').value='auto';changed();inform('Đã cập nhật ngày dự sinh.');
 });
 $('clear-due').addEventListener('click',()=>{state.due='';$('journal-due').value='';changed();inform('Đã bỏ ngày dự sinh; các lần ghi nhận vẫn được giữ.');});
 const recordKeys=['date','kind','weeks','days','efw','method','sys','dia','weight','note','next'];
@@ -158,12 +159,12 @@ $('choose-import').addEventListener('click',()=>$('import-data').click());
 $('import-data').addEventListener('change',async ev=>{
  const f=ev.target.files[0];if(!f)return;
  try{if(f.size>1e6)throw new Error('Tệp quá lớn');const next=validateJournal(JSON.parse(await f.text()));if(!next)throw new Error('Không đúng định dạng sổ');
-  if(confirm('Nhập bản sao và thay thế toàn bộ nội dung sổ hiện tại? Hãy tải bản sao hiện tại trước nếu cần.')){state=next;$('care-stage').value='auto';$('journal-due').value=state.due;resetRecord();resetAppointment();changed();inform('Đã nhập bản sao trên thiết bị.');}
+  if(confirm('Nhập bản sao và thay thế toàn bộ nội dung sổ hiện tại? Hãy tải bản sao hiện tại trước nếu cần.')){state=next;if($('care-stage'))$('care-stage').value='auto';$('journal-due').value=state.due;resetRecord();resetAppointment();changed();inform('Đã nhập bản sao trên thiết bị.');}
  }catch{inform('Không đọc được bản sao. Hãy chọn tệp JSON hợp lệ được tải từ sổ này (tối đa 1 MB).');}finally{ev.target.value='';}
 });
 $('clear-data').addEventListener('click',()=>{
  if(!confirm('Xóa toàn bộ lần khám, lịch hẹn, ngày dự sinh và checklist trên sổ này? Đây là thao tác không thể khôi phục nếu chưa có bản sao.'))return;
- state=emptyJournal();$('care-stage').value='auto';persistent=false;$('persist').checked=false;$('journal-due').value='';try{localStorage.removeItem(STORAGE_KEY);storageBlocked=false;}catch{storageBlocked=true;}
+ state=emptyJournal();if($('care-stage'))$('care-stage').value='auto';persistent=false;$('persist').checked=false;$('journal-due').value='';try{localStorage.removeItem(STORAGE_KEY);storageBlocked=false;}catch{storageBlocked=true;}
  resetRecord();resetAppointment();changed();inform(storageBlocked?'Đã xóa dữ liệu đang mở, nhưng không thể xác nhận xóa bản lưu trình duyệt. Kiểm tra cài đặt dữ liệu trang web.':'Đã xóa toàn bộ sổ và tắt lưu trên trình duyệt.');
 });
 resetRecord();resetAppointment();syncStorage();render();

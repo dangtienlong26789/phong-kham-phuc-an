@@ -16,7 +16,7 @@ const svg=key=>'<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stro
 const sourceLinks=(ids)=>ids.map(id=>'<a target="_blank" rel="noopener" href="'+SOURCES[id].url+'">'+SOURCES[id].name+'</a>').join(' · ');
 let result=null, currentResult=null, previewAge=null, checked=new Set(), expanded=new Set();
 const storage={getItem:key=>localStorage.getItem(key),setItem:(key,value)=>localStorage.setItem(key,value),removeItem:key=>localStorage.removeItem(key)};
-const rememberStatus=message=>{$('remember-status').textContent=message;};
+const rememberStatus=message=>{if($('remember-status'))$('remember-status').textContent=message;};
 const getAge=()=> result?result.age:previewAge;
 const mode=()=>document.querySelector('input[name="ageMode"]:checked').value;
 function showMode(){const dueMode=mode()==='due';$('due-fields').hidden=!dueMode;$('visit-fields').hidden=dueMode;}
@@ -57,7 +57,7 @@ function renderTimeline(){
  if(focused?.startsWith('check-'))$(focused)?.focus({preventScroll:true});
 }
 function renderReading(){
- const age=getAge();const links=$('journey-links');links.replaceChildren();
+ const age=getAge();const links=$('journey-links');if(!links)return;links.replaceChildren();
  $('return-current').hidden=!(currentResult&&previewAge!==null);
  $('journey-reading-title').textContent=age===null?'Kiến thức dành cho mẹ':'Bài đọc phù hợp tuần '+Math.floor(age/7);
  $('journey-reading-note').textContent=age===null?'Nhập tuổi thai hoặc chọn tuần để xem bài viết phù hợp.':result?'Gợi ý từ thư viện theo tuổi thai hôm nay.':'Gợi ý cho tuần thai đang xem.';
@@ -66,13 +66,14 @@ function renderReading(){
 }
 function render(){renderDashboard();renderStage();renderTimeline();renderReading();}
 function setRemember(){
+ if(!$('remember-due'))return;
  if(!$('remember-due').checked){rememberStatus(forgetDue(storage)?'Không lưu ngày dự sinh trên thiết bị.':'Không thể xác minh đã xóa dữ liệu; hãy xóa dữ liệu trang web trong trình duyệt.');return;}
  if(!currentResult){rememberStatus('Ngày dự sinh sẽ được ghi nhớ sau khi tính thành công.');return;}
  if(saveDue(storage,currentResult))rememberStatus('Đã ghi nhớ ngày dự sinh trên thiết bị này.');
  else{$('remember-due').checked=false;rememberStatus('Trình duyệt không cho phép lưu. Mẹ vẫn có thể sử dụng công cụ.');}
 }
-$('remember-due').addEventListener('change',setRemember);
-$('return-current').addEventListener('click',()=>{
+$('remember-due')?.addEventListener('change',setRemember);
+$('return-current')?.addEventListener('click',()=>{
  if(!currentResult)return;
  const attempt=calculate({mode:'due',due:iso(currentResult.dueDay),today:localToday()});
  if(attempt.error){currentResult=null;result=null;previewAge=null;render();showError(attempt.error);return;}
@@ -93,7 +94,7 @@ $('timeline').addEventListener('change',ev=>{const box=ev.target.closest('input[
 $('warnings').innerHTML=WARNINGS.map(m=>'<article class="warning-card"><span class="warning-icon">'+svg(m.icon)+'</span><div><h3>'+m.title+'</h3><p>'+m.desc+'</p></div></article>').join('');
 $('sources-list').innerHTML=Object.keys(SOURCES).map(key=>'<li>'+sourceLinks([key])+'</li>').join('');
 const publicWeek=new URLSearchParams(location.search).get('week');
-const saved=loadDue(storage,localToday());
+const saved=$('remember-due')?loadDue(storage,localToday()):{status:'empty'};
 if(saved.status==='saved'){
  currentResult=result=saved.result;$('due').value=iso(result.dueDay);$('remember-due').checked=true;
  rememberStatus('Đã khôi phục ngày dự sinh lưu trên thiết bị.');
