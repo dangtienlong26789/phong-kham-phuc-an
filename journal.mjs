@@ -1,8 +1,8 @@
-import {parseDate,localToday,iso,formDate} from './pregnancy-core.mjs';
+import {parseDate,localToday,iso,formDate,calculate} from './pregnancy-core.mjs';
 import {STORAGE_KEY,CHECKLIST,checkIds,emptyJournal,fmtAge,fmtNum,ageFromDue,validateRecord,validateAppointment,validateJournal,growthAssessment,rankText,bpLevel,sortRecords,upcoming,overdue,createCalendarEvent,makeId} from './journal-core.mjs?v=4b';
 import {growthChart,measurementChart} from './journal-charts.mjs';
 import {CARE_STAGES,stageForAge,careProgress,toggleCareCheck} from './care-checklist.mjs';
-import {loadDue} from './pregnancy-journey.mjs';
+import {loadDue,saveDue,forgetDue,readingFor,journalDueDecision,hasJournalHistory,STORE_KEY} from './pregnancy-journey.mjs?v=4c';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const dateLabel=v=>formDate(parseDate(v));
@@ -84,9 +84,50 @@ function renderCare(){
 $('care-stage')?.addEventListener('change',renderCare);
 $('care-stage-list')?.addEventListener('click',ev=>{const b=ev.target.closest('button[data-care-stage]');if(!b)return;$('care-stage').value=b.dataset.careStage;renderCare();$('care-stage-list').querySelector('[data-care-stage="'+b.dataset.careStage+'"]')?.focus({preventScroll:true});});
 $('care-items')?.addEventListener('change',ev=>{const b=ev.target.closest('input[data-care-check]');if(!b)return;state.careChecks=toggleCareCheck(state.careChecks,b.dataset.careCheck,b.checked);syncStorage();renderCare();});
-function render(){renderSummary();renderCare();renderHistory();renderCharts();renderAppointments();renderChecklist();}
-const homeSaved=$('use-home-due')?loadDue({getItem:k=>localStorage.getItem(k),removeItem:k=>localStorage.removeItem(k)},today()):{status:'empty'};
-if(homeSaved.status==='saved'){$('use-home-due').hidden=false;$('use-home-due').addEventListener('click',()=>{$('journal-due').value=iso(homeSaved.result.dueDay);inform('Đã điền ngày dự sinh từ trang chủ. Kiểm tra và bấm Cập nhật ngày dự sinh để áp dụng.');$('journal-due').focus();});}
+function render(){renderSummary();renderCare();drawSharedReading();renderHistory();renderCharts();renderAppointments();renderChecklist();}
+const sharedStorage={getItem:k=>localStorage.getItem(k),setItem:(k,v)=>localStorage.setItem(k,v),removeItem:k=>localStorage.removeItem(k)};
+let sharedDue=loadDue(sharedStorage,today()), dueDirty=false, shareDirty=false, autoDue='';
+function drawSharedReading(){
+ const area=$('journal-reading');if(!area)return;
+ const age=state.due?ageFromDue(iso(today()),state.due):null;
+ area.hidden=age===null;const links=$('journal-reading-links');links.replaceChildren();
+ if(age===null)return;
+ $('journal-reading-title').textContent='Bài đọc phù hợp tuần '+Math.floor(age/7);
+ for(const item of readingFor(age)){const a=document.createElement('a');a.href='./bai-viet/'+item.id+'.html';a.textContent=item.title;links.append(a);}
+}
+function refreshJournalDue(){
+ sharedDue=loadDue(sharedStorage,today());
+ const decision=journalDueDecision(state,sharedDue),button=$('use-home-due'),hint=$('shared-due-status');
+ if(!dueDirty&&decision.kind==='adopt'){
+  state.due=decision.due;autoDue=decision.due;$('journal-due').value=state.due;syncStorage();
+ }else if(!dueDirty&&decision.kind==='none'&&autoDue&&state.due===autoDue&&!persistent&&!hasJournalHistory(state)){
+  state.due='';autoDue='';$('journal-due').value='';
+ }
+ const status=journalDueDecision(state,sharedDue);
+ button.hidden=status.kind!=='conflict';
+ if(!dueDirty&&!shareDirty)$('share-due').checked=sharedDue.status==='saved';
+ hint.textContent=sharedDue.status==='unavailable'?'Trình duyệt không cho phép truy cập ngày dùng chung.':status.kind==='conflict'?'Ngày dùng chung: '+dateLabel(status.due)+'. Sổ đang có ngày hoặc dữ liệu khác; chọn ngày dùng chung nếu đúng thai kỳ.':status.kind==='aligned'?'Đang dùng ngày dự sinh chung với Thai kỳ của tôi.':status.kind==='adopt'?'Có ngày dùng chung. Hoàn tất chỉnh sửa đang nhập để áp dụng.':'Chưa có ngày dự sinh dùng chung. Mẹ có thể bật dùng chung rồi cập nhật.';
+ render();
+}
+$('journal-due').addEventListener('input',()=>{dueDirty=true;});
+$('use-home-due').addEventListener('click',()=>{
+ const next=loadDue(sharedStorage,today());if(next.status!=='saved'){refreshJournalDue();return;}
+ const due=iso(next.result.dueDay);
+ if((state.due&&state.due!==due||hasJournalHistory(state))&&!confirm('Dùng ngày dự sinh '+dateLabel(due)+' cho sổ này? Chỉ chọn nếu đúng cùng thai kỳ. Các lần khám, lịch hẹn và checklist cũ không đổi. Nếu là thai kỳ mới, hãy sao lưu và bắt đầu sổ mới.'))return;
+ state.due=due;autoDue='';dueDirty=false;$('journal-due').value=due;$('care-stage').value='auto';changed();refreshJournalDue();inform('Đã áp dụng ngày dự sinh dùng chung.');
+});
+$('share-due').addEventListener('change',()=>{
+ shareDirty=true;
+ if($('share-due').checked){inform('Bấm Cập nhật ngày dự sinh để lưu dùng chung.');return;}
+ if(loadDue(sharedStorage,today()).status==='saved'){
+  if(!confirm('Tắt dùng chung và xóa ngày dự sinh đã ghi nhớ ở Thai kỳ của tôi? Ngày riêng và lịch sử sổ vẫn giữ.')){$('share-due').checked=true;return;}
+  if(!forgetDue(sharedStorage)){inform('Không thể xác minh đã xóa ngày dùng chung.');$('share-due').checked=true;return;}
+  autoDue='';shareDirty=false;refreshJournalDue();
+ }
+});
+window.addEventListener('pageshow',refreshJournalDue);
+window.addEventListener('storage',e=>{if(e.key===STORE_KEY||e.key===null)refreshJournalDue();});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshJournalDue();});
 
 $('persist').addEventListener('change',()=>{
  if($('persist').checked){
@@ -100,10 +141,23 @@ $('persist').addEventListener('change',()=>{
 });
 $('due-form').addEventListener('submit',ev=>{ev.preventDefault();const v=$('journal-due').value;
  if(!v||parseDate(v)===null){inform('Nhập ngày dự sinh hợp lệ. Nếu chưa biết, có thể để trống.');return;}
- if(state.due&&state.due!==v&&!confirm('Cập nhật ngày dự sinh? Tuổi thai của các lần đã lưu sẽ không đổi.'))return;
- state.due=v;if($('care-stage'))$('care-stage').value='auto';changed();inform('Đã cập nhật ngày dự sinh.');
+ const attempt=calculate({mode:'due',due:v,today:today()});
+ if($('share-due').checked&&attempt.error){inform(attempt.error+' Không thể dùng chung ngày ngoài phạm vi thai kỳ.');return;}
+ const saved=loadDue(sharedStorage,today());
+ if((state.due&&state.due!==v||$('share-due').checked&&saved.status==='saved'&&iso(saved.result.dueDay)!==v||!state.due&&hasJournalHistory(state))&&!confirm('Cập nhật ngày dự sinh cho cùng thai kỳ? Tuổi thai các lần đã lưu không đổi. Nếu là thai kỳ mới, hãy sao lưu và bắt đầu sổ mới.'))return;
+ state.due=v;autoDue='';dueDirty=false;if($('care-stage'))$('care-stage').value='auto';changed();
+ let message='Đã cập nhật ngày dự sinh của sổ.';
+ if($('share-due').checked)message=saveDue(sharedStorage,attempt)?'Đã cập nhật ngày dự sinh dùng chung.':'Đã cập nhật trong sổ, nhưng trình duyệt không cho phép lưu dùng chung.';
+ shareDirty=false;refreshJournalDue();inform(message);
 });
-$('clear-due').addEventListener('click',()=>{state.due='';$('journal-due').value='';changed();inform('Đã bỏ ngày dự sinh; các lần ghi nhận vẫn được giữ.');});
+$('clear-due').addEventListener('click',()=>{
+ const saved=loadDue(sharedStorage,today());
+ if(saved.status==='saved'){
+  if(!confirm('Bỏ ngày dự sinh trong sổ và ngày dùng chung với Thai kỳ của tôi? Các lần ghi nhận vẫn được giữ.'))return;
+  if(!forgetDue(sharedStorage)){inform('Không thể xóa ngày dùng chung; hãy kiểm tra cài đặt trình duyệt.');return;}
+ }
+ state.due='';autoDue='';dueDirty=false;shareDirty=false;$('journal-due').value='';changed();refreshJournalDue();inform('Đã bỏ ngày dự sinh; các lần ghi nhận vẫn được giữ.');
+});
 const recordKeys=['date','kind','weeks','days','efw','method','sys','dia','weight','note','next'];
 function resetRecord(){
  editingRecord=null;$('record-form').reset();$('record-date').value=iso(today());$('record-title').textContent='Thêm lần ghi nhận';$('record-submit').textContent='Lưu lần ghi nhận';$('record-cancel').hidden=true;showError('record-error');
@@ -159,12 +213,14 @@ $('choose-import').addEventListener('click',()=>$('import-data').click());
 $('import-data').addEventListener('change',async ev=>{
  const f=ev.target.files[0];if(!f)return;
  try{if(f.size>1e6)throw new Error('Tệp quá lớn');const next=validateJournal(JSON.parse(await f.text()));if(!next)throw new Error('Không đúng định dạng sổ');
-  if(confirm('Nhập bản sao và thay thế toàn bộ nội dung sổ hiện tại? Hãy tải bản sao hiện tại trước nếu cần.')){state=next;if($('care-stage'))$('care-stage').value='auto';$('journal-due').value=state.due;resetRecord();resetAppointment();changed();inform('Đã nhập bản sao trên thiết bị.');}
+  if(confirm('Nhập bản sao và thay thế toàn bộ nội dung sổ hiện tại? Hãy tải bản sao hiện tại trước nếu cần.')){state=next;autoDue='';dueDirty=false;if($('care-stage'))$('care-stage').value='auto';$('journal-due').value=state.due;resetRecord();resetAppointment();changed();refreshJournalDue();inform('Đã nhập bản sao. Kiểm tra ngày dự sinh dùng chung nếu có sự khác biệt.');}
  }catch{inform('Không đọc được bản sao. Hãy chọn tệp JSON hợp lệ được tải từ sổ này (tối đa 1 MB).');}finally{ev.target.value='';}
 });
 $('clear-data').addEventListener('click',()=>{
- if(!confirm('Xóa toàn bộ lần khám, lịch hẹn, ngày dự sinh và checklist trên sổ này? Đây là thao tác không thể khôi phục nếu chưa có bản sao.'))return;
+ if(!confirm('Bắt đầu thai kỳ mới hoặc xóa toàn bộ sổ? Sẽ xóa lần khám, lịch hẹn, checklist và ngày dự sinh dùng chung trên trình duyệt. Hãy tải bản sao trước nếu muốn giữ hồ sơ cũ. Không thể khôi phục nếu chưa có bản sao.'))return;
+ if(!forgetDue(sharedStorage)){inform('Không thể xóa ngày dự sinh dùng chung. Chưa xóa sổ; hãy kiểm tra bộ nhớ trình duyệt.');return;}
+ autoDue='';dueDirty=false;shareDirty=false;
  state=emptyJournal();if($('care-stage'))$('care-stage').value='auto';persistent=false;$('persist').checked=false;$('journal-due').value='';try{localStorage.removeItem(STORAGE_KEY);storageBlocked=false;}catch{storageBlocked=true;}
- resetRecord();resetAppointment();changed();inform(storageBlocked?'Đã xóa dữ liệu đang mở, nhưng không thể xác nhận xóa bản lưu trình duyệt. Kiểm tra cài đặt dữ liệu trang web.':'Đã xóa toàn bộ sổ và tắt lưu trên trình duyệt.');
+ resetRecord();resetAppointment();changed();refreshJournalDue();inform(storageBlocked?'Đã xóa dữ liệu đang mở, nhưng không thể xác nhận xóa bản lưu trình duyệt. Kiểm tra cài đặt dữ liệu trang web.':'Đã xóa toàn bộ sổ và tắt lưu trên trình duyệt.');
 });
-resetRecord();resetAppointment();syncStorage();render();
+resetRecord();resetAppointment();syncStorage();refreshJournalDue();

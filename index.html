@@ -47,7 +47,7 @@
       <div id="due-fields" class="fields"><label for="due">Ngày dự sinh trên phiếu khám</label><input type="date" id="due" aria-describedby="due-hint"><p id="due-hint" class="hint">Ưu tiên ngày dự sinh bác sĩ đã xác lập.</p></div>
       <div id="visit-fields" class="fields" hidden><label for="visit">Ngày khám hoặc siêu âm</label><input type="date" id="visit"><div class="split"><label for="week">Tuần tại lần khám<input type="number" id="week" min="0" max="42" step="1" placeholder="25" inputmode="numeric"></label><label for="day">Ngày (0–6)<input type="number" id="day" min="0" max="6" step="1" value="0" inputmode="numeric"></label></div></div>
       <p id="age-error" role="alert" class="error" hidden></p>
-      <label class="journey-remember"><input type="checkbox" id="remember-due" aria-describedby="remember-hint"> Ghi nhớ ngày dự sinh trên thiết bị này</label><p id="remember-hint" class="hint">Không bật trên thiết bị dùng chung. Không lưu tên, số điện thoại hay kết quả khám.</p><p id="remember-status" class="hint" role="status"></p>
+      <label class="journey-remember"><input type="checkbox" id="remember-due" aria-describedby="remember-hint"> Ghi nhớ và dùng chung ngày dự sinh</label><p id="remember-hint" class="hint">Dùng chung với Sổ theo dõi và Cẩm nang trên cùng trình duyệt, tên miền. Không bật trên thiết bị dùng chung. Không lưu tên, số điện thoại hay kết quả khám.</p><p id="remember-status" class="hint" role="status"></p>
       <button type="submit" class="button primary full">Xem hành trình thai kỳ</button>
       <button id="reset-age" type="button" class="text-button">Xóa thông tin đã nhập</button>
      </form>
@@ -111,6 +111,6 @@
  </main>
  <footer class="footer"><div class="shell footer-in"><div><strong>Đồng hành cùng mẹ và bé</strong><p>ThS. BSCKII Đặng Tiến Long</p></div><p>Thông tin giáo dục sức khỏe. Luôn ưu tiên lịch theo dõi của bác sĩ.</p><a href="#canh-bao">Dấu hiệu cảnh báo</a></div><nav class="policy-links shell" aria-label="Thông tin website"><a href="./chinh-sach.html#bien-tap">Biên tập y khoa</a><a href="./chinh-sach.html#bao-mat">Quyền riêng tư</a><a href="./chinh-sach.html#pham-vi">Giới hạn sử dụng</a></nav></footer><nav class="care-bar" aria-label="Liên hệ nhanh"><a href="https://zalo.me/0942396669" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v13H9l-6 4z M8 10h8 M8 13h5"/></svg>Zalo</a><a href="./phong-kham-phuc-an.html#dat-lich"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v16H4z M4 10h16 M8 3v4 M16 3v4 M9 15l2 2 4-4"/></svg>Đặt lịch khám</a></nav>
  <noscript><p class="noscript">Bạn cần bật JavaScript để tính tuổi thai, xem các mốc khám và danh sách dấu hiệu cảnh báo. Nếu có dấu hiệu nghiêm trọng, liên hệ cơ sở sản khoa ngay.</p></noscript>
- <script type="module" src="./pregnancy.mjs?v=4a"></script>
+ <script type="module" src="./pregnancy.mjs?v=4c"></script>
 <script type="module" src="./site-events.mjs?v=60" data-site-events></script></body>
 </html>

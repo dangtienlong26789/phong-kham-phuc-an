@@ -1,6 +1,6 @@
 import {SOURCES,STAGES,MILESTONES,WARNINGS} from './pregnancy-data.mjs';
 import {calculate,localToday,iso,formDate,trimester,milestoneStatus,windowDates} from './pregnancy-core.mjs';
-import {readingFor,loadDue,saveDue,forgetDue} from './pregnancy-journey.mjs';
+import {readingFor,loadDue,saveDue,forgetDue} from './pregnancy-journey.mjs?v=4c';
 const $=id=>document.getElementById(id);
 const statusText={reference:'Mốc tham khảo',upcoming:'Sắp tới',current:'Trong khoảng tham khảo',past:'Đã qua khoảng',done:'Đã thực hiện'};
 const symbols={
@@ -14,14 +14,14 @@ const symbols={
 };
 const svg=key=>'<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+symbols[key]+'</svg>';
 const sourceLinks=(ids)=>ids.map(id=>'<a target="_blank" rel="noopener" href="'+SOURCES[id].url+'">'+SOURCES[id].name+'</a>').join(' · ');
-let result=null, currentResult=null, previewAge=null, checked=new Set(), expanded=new Set();
+let result=null, currentResult=null, previewAge=null, checked=new Set(), expanded=new Set(), formEdited=false, lastShared=null;
 const storage={getItem:key=>localStorage.getItem(key),setItem:(key,value)=>localStorage.setItem(key,value),removeItem:key=>localStorage.removeItem(key)};
 const rememberStatus=message=>{if($('remember-status'))$('remember-status').textContent=message;};
 const getAge=()=> result?result.age:previewAge;
 const mode=()=>document.querySelector('input[name="ageMode"]:checked').value;
 function showMode(){const dueMode=mode()==='due';$('due-fields').hidden=!dueMode;$('visit-fields').hidden=dueMode;}
 function showError(msg){$('age-error').textContent=msg||'';$('age-error').hidden=!msg;}
-function formDirty(){if(!result&&!currentResult)return;result=null;currentResult=null;previewAge=null;$('browse-week').value='';checked.clear();render();$('age-caption').textContent='Thông tin đã thay đổi. Bấm Xem hành trình thai kỳ để cập nhật.';}
+function formDirty(){formEdited=true;if(!result&&!currentResult)return;result=null;currentResult=null;previewAge=null;$('browse-week').value='';checked.clear();render();$('age-caption').textContent='Thông tin đã thay đổi. Bấm Xem hành trình thai kỳ để cập nhật.';}
 function renderDashboard(){
  const age=getAge(), hasAge=age!==null;
  $('trimester').textContent=hasAge?trimester(age):'Chưa nhập tuổi thai';
@@ -65,14 +65,16 @@ function renderReading(){
  for(const item of readingFor(age)){const a=document.createElement('a');a.href='./bai-viet/'+item.id+'.html';a.textContent=item.title;const label=document.createElement('small');label.textContent='Đọc hướng dẫn';a.append(label);links.append(a);}
 }
 function render(){renderDashboard();renderStage();renderTimeline();renderReading();}
-function setRemember(){
+function setRemember(remove=false){
  if(!$('remember-due'))return;
- if(!$('remember-due').checked){rememberStatus(forgetDue(storage)?'Không lưu ngày dự sinh trên thiết bị.':'Không thể xác minh đã xóa dữ liệu; hãy xóa dữ liệu trang web trong trình duyệt.');return;}
+ if(!$('remember-due').checked){if(!remove){rememberStatus('Kết quả đang xem chưa được lưu dùng chung.');return;}if(forgetDue(storage)){lastShared=null;rememberStatus('Đã tắt dùng chung ngày dự sinh. Ngày riêng và lịch sử đã lưu trong sổ vẫn được giữ.');}else rememberStatus('Không thể xác minh đã xóa dữ liệu; hãy kiểm tra cài đặt trình duyệt.');return;}
  if(!currentResult){rememberStatus('Ngày dự sinh sẽ được ghi nhớ sau khi tính thành công.');return;}
- if(saveDue(storage,currentResult))rememberStatus('Đã ghi nhớ ngày dự sinh trên thiết bị này.');
+ const prior=loadDue(storage,localToday());
+ if(prior.status==='saved'&&prior.result.dueDay!==currentResult.dueDay&&!confirm('Ngày dự sinh dùng chung khác ngày vừa nhập. Cập nhật ngày dùng chung? Các lần khám đã lưu không bị sửa. Nếu là thai kỳ mới, hãy dùng chức năng bắt đầu thai kỳ mới trong Sổ theo dõi.')){rememberStatus('Chưa cập nhật ngày dùng chung. Kết quả đang xem chỉ là tạm thời.');return;}
+ if(saveDue(storage,currentResult)){lastShared=iso(currentResult.dueDay);rememberStatus('Đã ghi nhớ ngày dự sinh; Sổ theo dõi và Cẩm nang sẽ dùng chung trên trình duyệt này.');}
  else{$('remember-due').checked=false;rememberStatus('Trình duyệt không cho phép lưu. Mẹ vẫn có thể sử dụng công cụ.');}
 }
-$('remember-due')?.addEventListener('change',setRemember);
+$('remember-due')?.addEventListener('change',()=>setRemember(true));
 $('return-current')?.addEventListener('click',()=>{
  if(!currentResult)return;
  const attempt=calculate({mode:'due',due:iso(currentResult.dueDay),today:localToday()});
@@ -86,18 +88,40 @@ document.querySelectorAll('input[name="ageMode"]').forEach(r=>r.addEventListener
 $('age-form').addEventListener('submit',ev=>{ev.preventDefault();const t=localToday();$('visit').max=iso(t);
  const attempt=calculate({mode:mode(),due:$('due').value,visit:$('visit').value,weeks:$('week').value,days:$('day').value,today:t});
  if(attempt.error){showError(attempt.error);return;}
- showError('');if(!currentResult||currentResult.dueDay!==attempt.dueDay)checked.clear();result=currentResult=attempt;previewAge=null;$('browse-week').value='';setRemember();render();
+ showError('');if(!currentResult||currentResult.dueDay!==attempt.dueDay)checked.clear();result=currentResult=attempt;previewAge=null;formEdited=false;$('browse-week').value='';setRemember();render();
 });
 $('browse-week').addEventListener('change',ev=>{previewAge=ev.target.value===''?null:Number(ev.target.value)*7;result=previewAge===null?currentResult:null;showError('');render();});
-$('reset-age').addEventListener('click',()=>{$('age-form').reset();$('visit').value=iso(localToday());$('browse-week').value='';checked.clear();expanded.clear();result=null;currentResult=null;previewAge=null;showMode();showError('');setRemember();render();});
+$('reset-age').addEventListener('click',()=>{if(loadDue(storage,localToday()).status==='saved'&&!confirm('Xóa ngày dự sinh dùng chung trên trình duyệt? Lịch sử sổ và ngày dự sinh lưu riêng trong sổ không bị xóa.'))return;formEdited=false;$('age-form').reset();$('visit').value=iso(localToday());$('browse-week').value='';checked.clear();expanded.clear();result=null;currentResult=null;previewAge=null;showMode();showError('');setRemember(true);render();});
 $('timeline').addEventListener('change',ev=>{const box=ev.target.closest('input[data-check]');if(!box||box.disabled)return;if(box.checked)checked.add(box.dataset.check);else checked.delete(box.dataset.check);renderDashboard();renderTimeline();});
 $('warnings').innerHTML=WARNINGS.map(m=>'<article class="warning-card"><span class="warning-icon">'+svg(m.icon)+'</span><div><h3>'+m.title+'</h3><p>'+m.desc+'</p></div></article>').join('');
 $('sources-list').innerHTML=Object.keys(SOURCES).map(key=>'<li>'+sourceLinks([key])+'</li>').join('');
 const publicWeek=new URLSearchParams(location.search).get('week');
 const saved=$('remember-due')?loadDue(storage,localToday()):{status:'empty'};
 if(saved.status==='saved'){
- currentResult=result=saved.result;$('due').value=iso(result.dueDay);$('remember-due').checked=true;
+ currentResult=result=saved.result;lastShared=iso(result.dueDay);$('due').value=lastShared;$('remember-due').checked=true;
  rememberStatus('Đã khôi phục ngày dự sinh lưu trên thiết bị.');
 }else if(saved.status==='expired'){rememberStatus('Ngày dự sinh đã lưu không còn trong phạm vi công cụ; mẹ có thể nhập lại nếu phù hợp.');}
 if(publicWeek!==null && /^\d{1,2}$/.test(publicWeek) && Number(publicWeek)<=42){result=null;previewAge=Number(publicWeek)*7;$('browse-week').value=String(Number(publicWeek));}
 render();
+
+// Re-read the browser's shared date when returning from the journal or at a new day.
+function refreshSharedDue(){
+ if(formEdited)return;
+ const next=loadDue(storage,localToday());
+ if(next.status==='saved'){
+  const due=iso(next.result.dueDay);
+  if(lastShared!==due){checked.clear();expanded.clear();previewAge=null;$('browse-week').value='';}
+  if(lastShared!==due||currentResult?.dueDay===next.result.dueDay){
+   lastShared=due;currentResult=next.result;if(previewAge===null)result=next.result;
+   $('due').value=due;$('remember-due').checked=true;rememberStatus('Đang dùng ngày dự sinh chung trên trình duyệt này.');render();
+  }
+ }else if(lastShared&&next.status!=='unavailable'){
+  lastShared=null;currentResult=result=null;previewAge=null;checked.clear();$('due').value='';$('browse-week').value='';$('remember-due').checked=false;rememberStatus('Ngày dự sinh dùng chung đã được bỏ. Mẹ có thể nhập lại.');render();
+ }else if(currentResult){
+  const attempt=calculate({mode:'due',due:iso(currentResult.dueDay),today:localToday()});
+  if(!attempt.error){currentResult=attempt;if(previewAge===null)result=attempt;render();}
+ }
+}
+window.addEventListener('pageshow',refreshSharedDue);
+window.addEventListener('storage',e=>{if(e.key===null||e.key==='phuc-an:pregnancy-due:v1')refreshSharedDue();});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshSharedDue();});

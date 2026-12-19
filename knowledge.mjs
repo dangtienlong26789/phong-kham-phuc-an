@@ -1,3 +1,5 @@
+import {loadDue,readingFor,STORE_KEY} from './pregnancy-journey.mjs?v=4c';
+import {localToday} from './pregnancy-core.mjs';
 import {articleMatches,textScore,normalizeText} from './knowledge-core.mjs?v=32';
 const $=id=>document.getElementById(id);
 const all=[...document.querySelectorAll('.knowledge-article')].map(el=>({el,id:el.id,category:el.dataset.category,stages:el.dataset.stages.split(' '),title:el.querySelector('h2').textContent,summary:el.querySelector('p').textContent,search:el.dataset.search}));
@@ -106,3 +108,26 @@ document.querySelectorAll('a[href^="#"]').forEach(l=>l.addEventListener('click',
 render();
 renderReading();
 showHash();
+
+// Personal reading suggestions are computed locally from the one shared due date.
+const personalReading=document.createElement('section');
+personalReading.id='personal-week-reading';personalReading.className='section';personalReading.hidden=true;
+const personalHeading=document.createElement('h2');personalHeading.id='personal-week-title';
+const personalBody=document.createElement('div');personalBody.className='card';
+const personalNote=document.createElement('p');personalNote.className='hint';personalNote.textContent='Gợi ý theo ngày dự sinh đã ghi nhớ trên trình duyệt. Không thay thế lịch theo dõi riêng.';
+const personalLinks=document.createElement('div');personalLinks.className='journey-links';
+const settingsLink=document.createElement('a');settingsLink.href='./index.html#thai-ky';settingsLink.textContent='Xem hoặc cập nhật thai kỳ của tôi';
+personalBody.append(personalHeading,personalNote,personalLinks,settingsLink);
+personalReading.append(personalBody);
+$('goi-y-giai-doan')?.before(personalReading);
+function renderPersonalWeek(){
+ const saved=loadDue({getItem:k=>localStorage.getItem(k),removeItem:k=>localStorage.removeItem(k)},localToday());
+ personalReading.hidden=saved.status!=='saved';personalLinks.replaceChildren();
+ if(saved.status!=='saved')return;
+ personalHeading.textContent='Bài đọc phù hợp tuần '+saved.result.week;
+ for(const item of readingFor(saved.result.age)){const a=document.createElement('a');a.href='./bai-viet/'+item.id+'.html';a.textContent=item.title;personalLinks.append(a);}
+}
+renderPersonalWeek();
+window.addEventListener('pageshow',renderPersonalWeek);
+window.addEventListener('storage',e=>{if(e.key===STORE_KEY||e.key===null)renderPersonalWeek();});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)renderPersonalWeek();});

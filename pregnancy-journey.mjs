@@ -34,3 +34,13 @@ export function saveDue(storage,result){
 export function forgetDue(storage){
  try{storage.removeItem(STORE_KEY);return true;}catch{return false;}
 }
+
+// A saved journal with a different due date or existing history must never be silently re-dated.
+export const hasJournalHistory=state=>['records','appointments','checks','careChecks'].some(k=>Array.isArray(state[k])&&state[k].length>0);
+export function journalDueDecision(state,saved){
+ if(saved.status!=='saved')return {kind:'none'};
+ const due=iso(saved.result.dueDay);
+ if(state.due===due)return {kind:'aligned',due};
+ if(!state.due&&!hasJournalHistory(state))return {kind:'adopt',due};
+ return {kind:'conflict',due};
+}
