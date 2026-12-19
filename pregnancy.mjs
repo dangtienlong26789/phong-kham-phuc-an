@@ -1,5 +1,6 @@
 import {SOURCES,STAGES,MILESTONES,WARNINGS} from './pregnancy-data.mjs';
 import {calculate,localToday,iso,formDate,trimester,milestoneStatus,windowDates} from './pregnancy-core.mjs';
+import {readingFor,loadDue,saveDue,forgetDue} from './pregnancy-journey.mjs';
 const $=id=>document.getElementById(id);
 const statusText={reference:'Mốc tham khảo',upcoming:'Sắp tới',current:'Trong khoảng tham khảo',past:'Đã qua khoảng',done:'Đã thực hiện'};
 const symbols={
@@ -13,12 +14,14 @@ const symbols={
 };
 const svg=key=>'<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+symbols[key]+'</svg>';
 const sourceLinks=(ids)=>ids.map(id=>'<a target="_blank" rel="noopener" href="'+SOURCES[id].url+'">'+SOURCES[id].name+'</a>').join(' · ');
-let result=null, previewAge=null, checked=new Set(), expanded=new Set();
+let result=null, currentResult=null, previewAge=null, checked=new Set(), expanded=new Set();
+const storage={getItem:key=>localStorage.getItem(key),setItem:(key,value)=>localStorage.setItem(key,value),removeItem:key=>localStorage.removeItem(key)};
+const rememberStatus=message=>{$('remember-status').textContent=message;};
 const getAge=()=> result?result.age:previewAge;
 const mode=()=>document.querySelector('input[name="ageMode"]:checked').value;
 function showMode(){const dueMode=mode()==='due';$('due-fields').hidden=!dueMode;$('visit-fields').hidden=dueMode;}
 function showError(msg){$('age-error').textContent=msg||'';$('age-error').hidden=!msg;}
-function formDirty(){if(!result)return;result=null;previewAge=null;checked.clear();render();$('age-caption').textContent='Thông tin đã thay đổi. Bấm Tính tuổi thai và lịch khám để cập nhật.';}
+function formDirty(){if(!result&&!currentResult)return;result=null;currentResult=null;previewAge=null;$('browse-week').value='';checked.clear();render();$('age-caption').textContent='Thông tin đã thay đổi. Bấm Xem hành trình thai kỳ để cập nhật.';}
 function renderDashboard(){
  const age=getAge(), hasAge=age!==null;
  $('trimester').textContent=hasAge?trimester(age):'Chưa nhập tuổi thai';
@@ -30,7 +33,7 @@ function renderDashboard(){
  $('progress-fill').style.width=pct+'%';$('age-progress').querySelector('[role=progressbar]').setAttribute('aria-valuenow',String(pct));
  $('result-dates').hidden=!result;
  if(result){$('result-due').textContent=formDate(result.dueDay);$('remaining').textContent=result.remaining>0?'Còn '+result.remaining+' ngày':result.remaining===0?'Hôm nay':'Đã qua '+(-result.remaining)+' ngày';}
- let candidate=hasAge?MILESTONES.filter(m=>!checked.has(m.id)&&m.end>=age).sort((a,b)=>a.start-b.start)[0]:null;
+ let candidate=hasAge?MILESTONES.filter(m=>(previewAge!==null||!checked.has(m.id))&&m.end>=age).sort((a,b)=>a.start-b.start)[0]:null;
  if(result&&age>=280){$('next-title').textContent='Theo dõi cuối thai kỳ';$('next-desc').textContent='Nếu đã đến hoặc qua ngày dự sinh mà chưa có kế hoạch theo dõi, hãy liên hệ cơ sở sản khoa. Thai máy giảm cần đánh giá ngay.';}
  else if(candidate){$('next-title').textContent=candidate.title;$('next-desc').textContent=candidate.range+' · '+candidate.desc;}
  else{$('next-title').textContent='Lịch khám theo giai đoạn';$('next-desc').textContent=hasAge?'Xem lịch đã đánh dấu và tiếp tục theo dõi theo hẹn của bác sĩ.':'Xem lịch tham khảo từ lần khám đầu đến chuẩn bị sinh.';}
@@ -43,17 +46,38 @@ function renderStage(){
 }
 const milestoneReading={initial:'xet-nghiem-ban-dau',screen:'nipt','first-scan':'nipt',anatomy:'sieu-am-hinh-thai',gdm:'nghiem-phap-duong-huyet',growth:'hieu-sieu-am',birth:'ri-oi',term:'thai-may'};
 function renderTimeline(){
- const age=getAge();$('completed-count').textContent=checked.size+' / '+MILESTONES.length;
- $('calendar-info').textContent=result?'Các khoảng ngày được tính từ ngày dự sinh '+formDate(result.dueDay)+'. Đây là mốc tham khảo, không phải lịch hẹn.':previewAge!==null?'Đang xem lịch tham khảo cho tuần '+Math.floor(age/7)+'. Nhập ngày dự sinh để hiện khoảng ngày cụ thể.':'Nhập tuổi thai để xem ngày dự kiến và mốc liên quan. Có thể đánh dấu hoàn thành trong phiên này.';
+ const age=getAge();$('completed-count').textContent=(previewAge!==null?0:checked.size)+' / '+MILESTONES.length;
+ $('calendar-info').textContent=result?'Các khoảng ngày được tính từ ngày dự sinh '+formDate(result.dueDay)+'. Đây là mốc tham khảo, không phải lịch hẹn.':previewAge!==null?'Đang xem lịch tham khảo cho tuần '+Math.floor(age/7)+'. Nhập ngày dự sinh để hiện khoảng ngày cụ thể. Không đánh dấu trong chế độ xem mẫu.':'Nhập tuổi thai để xem ngày dự kiến và mốc liên quan. Có thể đánh dấu hoàn thành trong phiên này.';
  const focused=document.activeElement?.id;
  $('timeline').innerHTML=MILESTONES.map(m=>{
-  const status=milestoneStatus(m,age,checked.has(m.id));const dates=result&&m.id!=='initial'?windowDates(m,result.dueDay):null;
-  return '<article class="timeline-row '+status+'"><div><span class="range">'+m.range+'</span>'+(dates?'<span class="date-window">'+formDate(dates[0])+' – '+formDate(dates[1])+'</span>':'')+'<span class="timeline-status">'+statusText[status]+'</span></div><div class="timeline-copy"><h3>'+m.title+'</h3><p>'+m.desc+'</p><details data-detail="'+m.id+'" '+(expanded.has(m.id)?'open':'')+'><summary>Chuẩn bị và lưu ý</summary><p>'+m.action+'</p>'+(milestoneReading[m.id]?'<p><a href="./kien-thuc.html#'+milestoneReading[m.id]+'">Đọc thêm trong cẩm nang</a></p>':'')+'<p class="source-mini">Nguồn: '+sourceLinks(m.sources)+'</p></details><label class="check-row" for="check-'+m.id+'"><input type="checkbox" id="check-'+m.id+'" data-check="'+m.id+'" '+(checked.has(m.id)?'checked':'')+'> Đánh dấu đã thực hiện / đã trao đổi với bác sĩ</label></div></article>';
+  const status=milestoneStatus(m,age,previewAge===null&&checked.has(m.id));const dates=result&&m.id!=='initial'?windowDates(m,result.dueDay):null;
+  return '<article class="timeline-row '+status+'"><div><span class="range">'+m.range+'</span>'+(dates?'<span class="date-window">'+formDate(dates[0])+' – '+formDate(dates[1])+'</span>':'')+'<span class="timeline-status">'+statusText[status]+'</span></div><div class="timeline-copy"><h3>'+m.title+'</h3><p>'+m.desc+'</p><details data-detail="'+m.id+'" '+(expanded.has(m.id)?'open':'')+'><summary>Chuẩn bị và lưu ý</summary><p>'+m.action+'</p>'+(milestoneReading[m.id]?'<p><a href="./bai-viet/'+milestoneReading[m.id]+'.html">Đọc thêm trong cẩm nang</a></p>':'')+'<p class="source-mini">Nguồn: '+sourceLinks(m.sources)+'</p></details><label class="check-row" for="check-'+m.id+'"><input type="checkbox" id="check-'+m.id+'" data-check="'+m.id+'" '+(previewAge===null&&checked.has(m.id)?'checked':'')+(previewAge!==null?' disabled':'')+'> Đánh dấu đã thực hiện / đã trao đổi với bác sĩ</label></div></article>';
  }).join('');
  $('timeline').querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)expanded.add(d.dataset.detail);else expanded.delete(d.dataset.detail);}));
  if(focused?.startsWith('check-'))$(focused)?.focus({preventScroll:true});
 }
-function render(){renderDashboard();renderStage();renderTimeline();}
+function renderReading(){
+ const age=getAge();const links=$('journey-links');links.replaceChildren();
+ $('return-current').hidden=!(currentResult&&previewAge!==null);
+ $('journey-reading-title').textContent=age===null?'Kiến thức dành cho mẹ':'Bài đọc phù hợp tuần '+Math.floor(age/7);
+ $('journey-reading-note').textContent=age===null?'Nhập tuổi thai hoặc chọn tuần để xem bài viết phù hợp.':result?'Gợi ý từ thư viện theo tuổi thai hôm nay.':'Gợi ý cho tuần thai đang xem.';
+ if(age===null){const a=document.createElement('a');a.href='./kien-thuc.html#goi-y-giai-doan';a.textContent='Khám phá theo giai đoạn';links.append(a);return;}
+ for(const item of readingFor(age)){const a=document.createElement('a');a.href='./bai-viet/'+item.id+'.html';a.textContent=item.title;const label=document.createElement('small');label.textContent='Đọc hướng dẫn';a.append(label);links.append(a);}
+}
+function render(){renderDashboard();renderStage();renderTimeline();renderReading();}
+function setRemember(){
+ if(!$('remember-due').checked){rememberStatus(forgetDue(storage)?'Không lưu ngày dự sinh trên thiết bị.':'Không thể xác minh đã xóa dữ liệu; hãy xóa dữ liệu trang web trong trình duyệt.');return;}
+ if(!currentResult){rememberStatus('Ngày dự sinh sẽ được ghi nhớ sau khi tính thành công.');return;}
+ if(saveDue(storage,currentResult))rememberStatus('Đã ghi nhớ ngày dự sinh trên thiết bị này.');
+ else{$('remember-due').checked=false;rememberStatus('Trình duyệt không cho phép lưu. Mẹ vẫn có thể sử dụng công cụ.');}
+}
+$('remember-due').addEventListener('change',setRemember);
+$('return-current').addEventListener('click',()=>{
+ if(!currentResult)return;
+ const attempt=calculate({mode:'due',due:iso(currentResult.dueDay),today:localToday()});
+ if(attempt.error){currentResult=null;result=null;previewAge=null;render();showError(attempt.error);return;}
+ result=currentResult=attempt;previewAge=null;$('browse-week').value='';render();
+});
 const today=localToday();$('visit').max=iso(today);$('visit').value=iso(today);
 for(let i=0;i<=42;i++)$('browse-week').add(new Option('Tuần '+i,String(i)));
 document.querySelectorAll('input[name="ageMode"]').forEach(r=>r.addEventListener('change',()=>{showMode();showError('');formDirty();}));
@@ -61,13 +85,18 @@ document.querySelectorAll('input[name="ageMode"]').forEach(r=>r.addEventListener
 $('age-form').addEventListener('submit',ev=>{ev.preventDefault();const t=localToday();$('visit').max=iso(t);
  const attempt=calculate({mode:mode(),due:$('due').value,visit:$('visit').value,weeks:$('week').value,days:$('day').value,today:t});
  if(attempt.error){showError(attempt.error);return;}
- showError('');if(result&&result.dueDay!==attempt.dueDay)checked.clear();result=attempt;previewAge=null;$('browse-week').value='';render();
+ showError('');if(!currentResult||currentResult.dueDay!==attempt.dueDay)checked.clear();result=currentResult=attempt;previewAge=null;$('browse-week').value='';setRemember();render();
 });
-$('browse-week').addEventListener('change',ev=>{result=null;previewAge=ev.target.value===''?null:Number(ev.target.value)*7;checked.clear();showError('');render();});
-$('reset-age').addEventListener('click',()=>{$('age-form').reset();$('visit').value=iso(localToday());$('browse-week').value='';checked.clear();expanded.clear();result=null;previewAge=null;showMode();showError('');render();});
-$('timeline').addEventListener('change',ev=>{const box=ev.target.closest('input[data-check]');if(!box)return;if(box.checked)checked.add(box.dataset.check);else checked.delete(box.dataset.check);renderDashboard();renderTimeline();});
+$('browse-week').addEventListener('change',ev=>{previewAge=ev.target.value===''?null:Number(ev.target.value)*7;result=previewAge===null?currentResult:null;showError('');render();});
+$('reset-age').addEventListener('click',()=>{$('age-form').reset();$('visit').value=iso(localToday());$('browse-week').value='';checked.clear();expanded.clear();result=null;currentResult=null;previewAge=null;showMode();showError('');setRemember();render();});
+$('timeline').addEventListener('change',ev=>{const box=ev.target.closest('input[data-check]');if(!box||box.disabled)return;if(box.checked)checked.add(box.dataset.check);else checked.delete(box.dataset.check);renderDashboard();renderTimeline();});
 $('warnings').innerHTML=WARNINGS.map(m=>'<article class="warning-card"><span class="warning-icon">'+svg(m.icon)+'</span><div><h3>'+m.title+'</h3><p>'+m.desc+'</p></div></article>').join('');
 $('sources-list').innerHTML=Object.keys(SOURCES).map(key=>'<li>'+sourceLinks([key])+'</li>').join('');
 const publicWeek=new URLSearchParams(location.search).get('week');
-if(publicWeek!==null && /^\d{1,2}$/.test(publicWeek) && Number(publicWeek)<=42){previewAge=Number(publicWeek)*7;$('browse-week').value=publicWeek;}
+const saved=loadDue(storage,localToday());
+if(saved.status==='saved'){
+ currentResult=result=saved.result;$('due').value=iso(result.dueDay);$('remember-due').checked=true;
+ rememberStatus('Đã khôi phục ngày dự sinh lưu trên thiết bị.');
+}else if(saved.status==='expired'){rememberStatus('Ngày dự sinh đã lưu không còn trong phạm vi công cụ; mẹ có thể nhập lại nếu phù hợp.');}
+if(publicWeek!==null && /^\d{1,2}$/.test(publicWeek) && Number(publicWeek)<=42){result=null;previewAge=Number(publicWeek)*7;$('browse-week').value=String(Number(publicWeek));}
 render();
