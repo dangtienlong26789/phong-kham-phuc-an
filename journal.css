@@ -27,3 +27,15 @@
 .care-quick{display:flex;flex-wrap:wrap;gap:.55rem;margin:1rem 0}
 @media(max-width:760px){.care-stage-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.care-task{align-items:flex-start;flex-direction:column;gap:.35rem}.care-task a{margin-left:1.7rem}.care-quick{display:grid;grid-template-columns:1fr}.care-stage-chip{min-height:65px}}
+
+/* 4D: actual appointments and educational windows remain visually separate. */
+.visit-plan-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:1rem;align-items:start}
+.visit-plan-grid .card{min-width:0}
+.visit-date{font-size:1.35rem;font-weight:750;color:var(--teal-dark);overflow-wrap:anywhere;margin:.6rem 0}
+.visit-actions{display:flex;flex-wrap:wrap;gap:.55rem;margin:.85rem 0}
+.visit-actions .button{white-space:normal}
+.visit-milestones h4{font-size:1rem;color:var(--teal-dark);margin:1rem 0 .4rem}
+.visit-milestone{padding:.75rem 0;border-bottom:1px solid var(--line)}
+.visit-milestone p{margin:.3rem 0;overflow-wrap:anywhere}
+.visit-milestone a{font-weight:650}
+@media(max-width:760px){.visit-plan-grid{grid-template-columns:1fr}.visit-actions .button{flex:1 1 100%;text-align:center}}

@@ -3,6 +3,7 @@ import {STORAGE_KEY,CHECKLIST,checkIds,emptyJournal,fmtAge,fmtNum,ageFromDue,val
 import {growthChart,measurementChart} from './journal-charts.mjs';
 import {CARE_STAGES,stageForAge,careProgress,toggleCareCheck} from './care-checklist.mjs';
 import {loadDue,saveDue,forgetDue,readingFor,journalDueDecision,hasJournalHistory,STORE_KEY} from './pregnancy-journey.mjs?v=4c';
+import {visitPlan} from './visit-plan.mjs?v=4d';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const dateLabel=v=>formDate(parseDate(v));
@@ -84,7 +85,38 @@ function renderCare(){
 $('care-stage')?.addEventListener('change',renderCare);
 $('care-stage-list')?.addEventListener('click',ev=>{const b=ev.target.closest('button[data-care-stage]');if(!b)return;$('care-stage').value=b.dataset.careStage;renderCare();$('care-stage-list').querySelector('[data-care-stage="'+b.dataset.careStage+'"]')?.focus({preventScroll:true});});
 $('care-items')?.addEventListener('change',ev=>{const b=ev.target.closest('input[data-care-check]');if(!b)return;state.careChecks=toggleCareCheck(state.careChecks,b.dataset.careCheck,b.checked);syncStorage();renderCare();});
-function render(){renderSummary();renderCare();drawSharedReading();renderHistory();renderCharts();renderAppointments();renderChecklist();}
+let currentVisitId=null;
+function renderVisitPlan(){
+ if(!$('visit-plan-title'))return;
+ const plan=visitPlan(state,today()), next=plan.next;
+ currentVisitId=next?.id??null;
+ $('visit-next-date').textContent=next?dateLabel(next.date)+(next.time?' · '+next.time:''):'Chưa có lịch hẹn';
+ $('visit-next-detail').textContent=next?[next.title,plan.daysUntil===0?'Hôm nay':'Còn '+plan.daysUntil+' ngày',plan.nextAge===null?'':'Tuổi thai ngày hẹn: '+fmtAge(plan.nextAge)].filter(Boolean).join(' · '):'Mẹ ghi lại ngày và giờ bác sĩ đã hẹn.';
+ $('visit-last-record').textContent=plan.last?'Lần ghi nhận gần nhất: '+dateLabel(plan.last.date)+' · '+plan.last.kind:'Chưa có lần khám được ghi trong sổ.';
+ $('visit-past').hidden=!plan.overdue;
+ $('visit-past').textContent=plan.overdue?plan.overdue+' lịch đã qua chưa đánh dấu. Kiểm tra lại trong sổ; nếu cần, liên hệ cơ sở khám để xác nhận lịch.':'';
+ $('visit-calendar').hidden=!next;
+ $('visit-open-appointments').textContent=next?'Xem hoặc cập nhật lịch hẹn':'Ghi lịch bác sĩ đã hẹn';
+ const body=$('visit-milestones');body.replaceChildren();
+ $('visit-milestones-status').textContent=plan.age===null?'Nhập ngày dự sinh hợp lệ để xem mốc phù hợp.':plan.pastDue?'Đã đến hoặc qua ngày dự sinh. Thực hiện kế hoạch theo dõi riêng của bác sĩ; nếu chưa có, liên hệ cơ sở sản khoa.':'Các khoảng dưới đây để trao đổi với bác sĩ, không phải lịch hẹn hay chỉ định bắt buộc.';
+ for(const [label,items] of [['Đang trong khoảng tham khảo',plan.current],['Mốc sắp tới',plan.future]]){
+  if(!items.length)continue;
+  const heading=document.createElement('h4');heading.textContent=label;body.append(heading);
+  for(const m of items){
+   const card=document.createElement('article');card.className='visit-milestone';
+   const title=document.createElement('strong');title.textContent=m.title;
+   const range=document.createElement('p');range.className='hint';range.textContent=m.range+(m.dates?' · '+dateLabel(m.dates[0])+' – '+dateLabel(m.dates[1]):'');
+   const action=document.createElement('p');action.textContent=m.action;
+   const link=document.createElement('a');link.href='./bai-viet/'+m.article+'.html';link.textContent='Đọc hướng dẫn';
+   card.append(title,range,action,link);body.append(card);
+  }
+ }
+}
+$('visit-calendar')?.addEventListener('click',()=>{
+ const a=state.appointments.find(a=>a.id===currentVisitId&&!a.done);
+ if(a){download(createCalendarEvent(a),'lich-hen.ics','text/calendar;charset=utf-8');inform('Đã yêu cầu tải tệp lịch. Mẹ mở tệp trong ứng dụng lịch và kiểm tra nhắc lịch.');}
+});
+function render(){renderSummary();renderVisitPlan();renderCare();drawSharedReading();renderHistory();renderCharts();renderAppointments();renderChecklist();}
 const sharedStorage={getItem:k=>localStorage.getItem(k),setItem:(k,v)=>localStorage.setItem(k,v),removeItem:k=>localStorage.removeItem(k)};
 let sharedDue=loadDue(sharedStorage,today()), dueDirty=false, shareDirty=false, autoDue='';
 function drawSharedReading(){
