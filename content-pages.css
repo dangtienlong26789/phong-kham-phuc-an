@@ -4,3 +4,15 @@
 
 /* Keep the reading indicator pinned in engines without CSS inset. */
 .article-page .pilot progress{left:0;top:0}
+
+/* Three automatic next-reading cards, ranked by topic, stage and content. */
+.article-related h2{margin:.2rem 0 1rem}
+.article-related .related-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.related-grid a{gap:.45rem}
+.related-grid a:hover{border-color:var(--teal);background:#edf7f2}
+.related-grid .related-stage{color:var(--teal);font-size:.82rem;font-weight:720}
+.related-grid .related-read{color:var(--teal);font-weight:750;margin-top:auto;padding-top:.35rem}
+@media(max-width:760px){.article-related .related-grid{grid-template-columns:1fr}}
+
+.article-share{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:1rem;margin-top:2rem;padding:1.2rem 1.3rem;border:1px solid #c9e1d5;border-radius:16px;background:#eef8f3}.article-share h2{font-size:1.3rem;margin:.2rem 0}.article-share p:not(.kicker):not(.share-status){color:var(--muted);font-size:.93rem}.article-share-actions{display:flex;gap:.65rem;flex-wrap:wrap;justify-content:flex-end}.article-share-actions .button{font-size:.92rem;white-space:nowrap}.article-share .share-status{grid-column:1/-1;min-height:1.25rem;color:var(--teal);font-size:.88rem;font-weight:650}
+@media(max-width:760px){.article-share{grid-template-columns:1fr}.article-share-actions{justify-content:stretch}.article-share-actions .button{flex:1}.article-share .share-status{grid-column:auto}}

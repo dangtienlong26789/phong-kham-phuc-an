@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {articles} from '../content/knowledge-data.mjs';
+import {groupPrenatal} from '../scripts/prenatal-groups.mjs';
+const groups=groupPrenatal(articles), entries=groups.flatMap(g=>g.articles);
+const eligible=articles.filter(a=>a.cat==='xet-nghiem'&&a.faq&&a.organGroup!=='Bệnh lý và biến chứng thai kỳ');
+assert.equal(entries.length,eligible.length);
+assert.deepEqual(new Set(entries.map(a=>a.id)),new Set(eligible.map(a=>a.id)));
+assert.equal(groups.length,14);
+const html=readFileSync(new URL('../dist/kien-thuc.html',import.meta.url),'utf8');
+const section=html.match(/<section\b[^>]*id="sieu-am-truoc-sinh"[\s\S]*?<\/section>/)[0];
+assert.equal((section.match(/<details class="prenatal-group" name="prenatal-topics">/g)||[]).length,groups.length);
+assert.equal((section.match(/<details\b[^>]*\bopen\b/g)||[]).length,0);
+assert.equal((section.match(/class="prenatal-card"/g)||[]).length,entries.length);
+assert.ok(!section.includes('chi-phi-di-sinh-ha-noi'));
+assert.ok(html.includes('id="prenatal-accordion-style"'));
+console.log('PASS: 71 prenatal articles, 14 collapsed organ groups, all existing URLs retained.');

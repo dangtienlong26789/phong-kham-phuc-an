@@ -4,8 +4,8 @@ import {normalizeText,articleMatches} from '../dist/knowledge-core.mjs';
 import {readFileSync} from 'node:fs';
 const ids=new Set(articles.map(a=>a.id));
 assert.equal(ids.size,articles.length);
-assert.equal(categories.length,9);
-assert.equal(articles.length,59);
+assert.equal(categories.length,14);
+assert.equal(articles.length,287);
 for(const a of articles){
  assert.match(a.id,/^[a-z0-9-]+$/);
  assert.ok(categories.some(c=>c.id===a.cat));
@@ -23,17 +23,25 @@ assert.deepEqual(match('tiem-chung','q3','tdap'),['lich-tiem-thai-ky','vaccine-t
 assert.ok(match('all','q2','dai thao duong').includes('nghiem-phap-duong-huyet'));
 assert.ok(match('all','q2','thai chậm tăng trưởng').includes('thai-nho'));
 assert.equal(match('all','all','zzzzzz').length,0);
-assert.deepEqual(match('all','pre'),['lich-tiem-truoc-mang-thai','kham-tien-hon-nhan']);
+assert.deepEqual(match('all','pre'),['lich-tiem-truoc-mang-thai','kham-tien-hon-nhan',...articles.filter(a=>['preconception8','infertility8','art8','followup8'].includes(a.batch)).map(a=>a.id)]);
+assert.equal(match('tien-hon-nhan','pre').length,9);
+assert.ok(match('tien-hon-nhan','pre','amh').includes('amh-du-tru-buong-trung'));
+assert.ok(match('tien-hon-nhan','pre','que thu rung trung').includes('que-thu-rung-trung'));
 assert.ok(!match('all','q1').includes('kham-tien-hon-nhan'));
 for(const [id,g] of Object.entries(guides)){assert.ok(ids.has(id));assert.ok(g.rows.length>=3);assert.ok(g.rows.every(row=>row.length===g.headers.length));}
 assert.ok(match('hoi-dap','q3','be truon').includes('phan-biet-be-truon-con-go'));
 assert.ok(match('xet-nghiem','q1','nipt').includes('nipt'));
 assert.equal(match('all','all','double test').length,0);
-assert.deepEqual(match('tranh-thai','post'),['tranh-thai-dai-han','thuoc-uong-va-tiem-tranh-thai']);
+assert.deepEqual(match('tranh-thai','post'),['tranh-thai-dai-han','thuoc-uong-va-tiem-tranh-thai','tranh-thai-khan-cap']);
 assert.equal(match('tranh-thai','q1').length,0);
 assert.ok(match('vi-chat','q2','lich uong vi chat').includes('lich-uong-vi-chat'));
 assert.ok(match('benh-ly','q2','ngo doc thuc pham').includes('ngo-doc-thuc-pham'));
 const html=readFileSync(new URL('../dist/kien-thuc.html',import.meta.url),'utf8');
+assert.ok(html.includes('data-cat="saved"')&&html.includes('id="saved-count"')&&html.includes('Bài đã lưu'));
+assert.ok(html.includes('id="continue-reading"')&&html.includes('id="continue-link"')&&html.includes('Xóa lịch sử đọc'));
+const knowledgeJs=readFileSync(new URL('../dist/knowledge.mjs',import.meta.url),'utf8');
+assert.ok(knowledgeJs.includes('dong-hanh-bookmarks-v1')&&knowledgeJs.includes("category==='saved'"));
+assert.ok(knowledgeJs.includes('dong-hanh-reading-v1')&&knowledgeJs.includes('renderReading'));
 assert.equal((html.match(/class="knowledge-article\b/g)||[]).length,articles.length);
 assert.ok(!/double[ -]?test/i.test(html));
 assert.ok(articles.every(a=>html.includes('id="'+a.id+'"')));
@@ -69,7 +77,7 @@ assert.equal(indexed.sort((a,b)=>textScore(b,'trao nguoc')-textScore(a,'trao ngu
 assert.equal(textScore({title:'Tiểu buốt',summary:'Đường tiết niệu',search:'Tiểu buốt và đường tiết niệu'},'tieu duong',{strict:true}),0);
 assert.ok(textScore(indexed.find(a=>a.id==='dai-thao-duong'),'tieu duong',{strict:true})>0);
 
-assert.deepEqual(match('hau-san','post'),['tram-cam-sau-sinh','ran-da-thai-ky-sau-sinh','giam-seo-loi-sau-sinh','cuong-sua-tac-tia-sua-viem-vu','cham-soc-ron-tre-so-sinh','tre-so-sinh-nhieu-ri-mat','tach-co-thang-bung-sau-sinh','cham-soc-sau-sinh-thuong','cham-soc-sau-sinh-mo']);
+assert.deepEqual(match('hau-san','post'),['tram-cam-sau-sinh','ran-da-thai-ky-sau-sinh','giam-seo-loi-sau-sinh','cuong-sua-tac-tia-sua-viem-vu','tach-co-thang-bung-sau-sinh','cham-soc-sau-sinh-thuong','cham-soc-sau-sinh-mo','san-dich-sau-sinh','dau-vet-khau-tang-sinh-mon','tao-bon-tri-sau-sinh','rung-toc-sau-sinh','kinh-nguyet-tro-lai-sau-sinh','bi-tieu-sau-sinh','dau-dau-tang-huyet-ap-sau-sinh','sot-sau-sinh']);
 assert.deepEqual(match('hau-san','q3'),['ran-da-thai-ky-sau-sinh']);
 assert.ok(match('all','all','cham soc sau sinh mo').includes('cham-soc-sau-sinh-mo'));
 
@@ -83,8 +91,8 @@ assert.ok(html.includes('href="./bai-viet/phu-chan-cuoi-thai-ky.html"'));
 assert.ok(match('hau-san','post','xo bung').includes('tach-co-thang-bung-sau-sinh'));
 assert.ok(html.includes('href="./bai-viet/tach-co-thang-bung-sau-sinh.html"'));
 
-assert.ok(match('hau-san','post','cham soc ron').includes('cham-soc-ron-tre-so-sinh'));
-assert.ok(match('hau-san','post','tac le dao').includes('tre-so-sinh-nhieu-ri-mat'));
+assert.ok(match('so-sinh','post','cham soc ron').includes('cham-soc-ron-tre-so-sinh'));
+assert.ok(match('so-sinh','post','tac le dao').includes('tre-so-sinh-nhieu-ri-mat'));
 
 for(const q of ['cuong sua','tac tia sua','nut co ga','viem tuyen vu','ap xe vu']) assert.ok(match('hau-san','post',q).includes('cuong-sua-tac-tia-sua-viem-vu'));
 
@@ -115,3 +123,75 @@ assert.ok(match('hau-san','post','tram cam sau sinh').includes('tram-cam-sau-sin
 assert.ok(match('benh-ly','q1','sang loc tien san giat').includes('sang-loc-du-phong-tien-san-giat'));
 assert.ok(match('xet-nghiem','q2','nang dam roi mach mac').includes('nang-dam-roi-mach-mac'));
 assert.ok(match('xet-nghiem','q2','gian nao that ben').includes('gian-nao-that-ben-thai-nhi'));
+
+for(const [i,q] of ['do mo da gay','xuong mui','EIF','ruot tang am','UTD','CPC'].entries()){
+ const a=articles.filter(a=>a.faq)[i];
+ assert.ok(match('xet-nghiem','all',q).includes(a.id));
+ const html=readFileSync('dist/bai-viet/'+a.id+'.html','utf8');
+ assert.ok(html.includes('#sieu-am-truoc-sinh')&&html.includes(a.faq[0][0]));
+}
+for(const a of articles.filter(x=>x.extra)){
+ const html=readFileSync('dist/bai-viet/'+a.id+'.html','utf8');
+ for(const token of ['Mẹ đọc nhanh trong 30 giây',a.extra.url,a.extra.myth,...a.extra.questions.flat()])assert.ok(html.includes(token),a.id+' '+token);
+ assert.equal(html.match(/<summary>/g).length,1+a.faq.length+a.extra.questions.length);
+ for(const id of ['buoc-tiep','doc-phieu','hoi-dap','ghi-nho'])assert.ok(html.includes('href="#'+id+'"')&&html.includes('id="'+id+'"'));
+ assert.equal(html.split('Mẹ đọc nhanh trong 30 giây').length,2);
+ assert.ok(html.includes(a.extra.caption));
+}
+
+const infertility=articles.filter(a=>a.batch==='infertility8');
+assert.equal(infertility.length,8);
+const art=articles.filter(a=>a.batch==='art8');
+assert.equal(art.length,8);
+assert.deepEqual(match('hiem-muon','pre'),[...infertility,...art,...articles.filter(a=>a.batch==='followup8')].map(a=>a.id));
+for(const [query,id] of [['tinh dich do','doc-tinh-dich-do'],['PCOS','buong-trung-da-nang-va-hiem-muon'],['HSG','tac-voi-tu-cung-va-chup-hsg'],['lac noi mac','lac-noi-mac-tu-cung-va-hiem-muon'],['say thai lien tiep','say-thai-thai-luu-lien-tiep'],['IUI','hiem-muon-chua-ro-nguyen-nhan']])assert.ok(match('hiem-muon','pre',query).includes(id),query);
+for(const [query,id] of [['kich trung','kich-thich-rung-trung-theo-doi-nang'],['bom tinh trung','bom-tinh-trung-iui'],['IVF','thu-tinh-trong-ong-nghiem-ivf'],['ICSI','ivf-va-icsi-khac-nhau'],['phoi ngay 5','phoi-ngay-3-va-phoi-nang-ngay-5'],['chuyen phoi dong lanh','chuyen-phoi-tuoi-va-dong-lanh'],['PGT-A','xet-nghiem-di-truyen-tien-lam-to-pgt'],['dong lanh trung','dong-lanh-trung-bao-ton-sinh-san']])assert.ok(match('hiem-muon','pre',query).includes(id),query);
+
+const followup=articles.filter(a=>a.batch==='followup8');
+assert.equal(followup.length,8);
+for(const a of followup)assert.ok(match('hiem-muon','pre',a.title).includes(a.id),a.id);
+
+const gyn=articles.filter(a=>a.batch==='gyn8');
+assert.equal(gyn.length,8);
+assert.deepEqual(match('phu-khoa','post'),articles.filter(a=>a.cat==='phu-khoa').map(a=>a.id));
+for(const a of gyn)assert.ok(match('phu-khoa','post',a.title).includes(a.id),a.id);
+
+const gynFollowup=articles.filter(a=>a.batch==='gynFollowup8');
+assert.equal(gynFollowup.length,8);
+for(const a of gynFollowup)assert.ok(match('phu-khoa','post',a.title).includes(a.id),a.id);
+for(const [q,id] of [['adenomyosis','lac-noi-mac-trong-co-tu-cung'],['tien man kinh','tien-man-kinh-va-man-kinh'],['ra mau sau man kinh','ra-mau-sau-man-kinh'],['son tieu','tieu-khong-tu-chu-o-phu-nu'],['sa tu cung','sa-tang-co-quan-vung-chau'],['Bartholin','nang-va-ap-xe-tuyen-bartholin'],['lichen','lichen-xo-hoa-am-ho'],['khoi vu','phat-hien-khoi-o-vu']])assert.ok(match('phu-khoa','post',q).includes(id),q);
+
+const gynCancer=articles.filter(a=>a.batch==='gynCancer8');
+assert.equal(gynCancer.length,8);
+for(const a of gynCancer)assert.ok(match('phu-khoa','post',a.title).includes(a.id),a.id);
+for(const [q,id] of [['soi co tu cung','soi-va-sinh-thiet-co-tu-cung'],['CIN 3','cin-ton-thuong-tien-ung-thu-co-tu-cung'],['LEEP','cham-soc-sau-leep-khoet-chop'],['CA125','ung-thu-buong-trung-dau-hieu'],['ung thu noi mac','ung-thu-noi-mac-tu-cung'],['ung thu am ho','ung-thu-am-ho-am-dao'],['nhu anh','sang-loc-ung-thu-vu'],['BRCA','brca-nguy-co-ung-thu-di-truyen']])assert.ok(match('phu-khoa','post',q).includes(id),q);
+
+const common=articles.filter(a=>a.batch==='common8');
+assert.equal(common.length,8);
+for(const a of common)assert.ok(match(a.cat,a.stages[0],a.title).includes(a.id),a.id);
+for(const [q,id] of [['dau bung lam ram','dau-bung-lam-ram-khi-mang-thai'],['dau xuong mu','dau-lung-dau-khung-chau-thai-ky'],['tao bon','tao-bon-va-tri-khi-mang-thai'],['dau dau','dau-dau-khi-mang-thai'],['chuot rut','chuot-rut-bap-chan-khi-mang-thai'],['nghet mui','nghet-mui-viem-mui-khi-mang-thai'],['cham kinh','cham-kinh-mat-kinh-que-thu-am-tinh'],['tranh thai khan cap','tranh-thai-khan-cap']])assert.ok(match('all','all',q).includes(id),q);
+
+const lifestyle=articles.filter(a=>a.batch==='commonLifestyle8');
+assert.equal(lifestyle.length,8);
+for(const a of lifestyle)assert.ok(match('hoi-dap',a.stages[0],a.title).includes(a.id),a.id);
+for(const [q,id] of [['nam nghieng phai','tu-the-ngu-khi-mang-thai'],['mat ngu','mat-ngu-khi-mang-thai'],['kho tho','kho-tho-khi-mang-thai'],['tim dap nhanh','hoi-hop-tim-dap-nhanh-khi-mang-thai'],['chong mat','chong-mat-choang-khi-mang-thai'],['di may bay','di-may-bay-khi-mang-thai'],['that day an toan','di-o-to-thai-ky'],['dau rang','cham-soc-rang-mieng-khi-mang-thai']])assert.ok(match('all','all',q).includes(id),q);
+
+const personalCare=articles.filter(a=>a.batch==='commonPersonalCare8');
+assert.equal(personalCare.length,8);
+for(const a of personalCare)assert.ok(match('hoi-dap',a.stages[0],a.title).includes(a.id),a.id);
+for(const [q,id] of [['retinol','my-pham-cham-soc-da-thai-ky'],['mun trung ca','mun-trung-ca-thai-ky'],['nam da','nam-da-sam-da-thai-ky'],['nhuom toc','nhuom-toc-uon-toc-thai-ky'],['son mong tay','lam-mong-tay-thai-ky'],['xong hoi','tam-nuoc-nong-xong-hoi-thai-ky'],['chong muoi','chong-muoi-khi-mang-thai'],['hoa chat tay rua','hoa-chat-tay-rua-thai-ky']])assert.ok(match('all','all',q).includes(id),q);
+
+const postRecovery=articles.filter(a=>a.batch==='postRecovery8');
+assert.equal(postRecovery.length,8);
+for(const a of postRecovery)assert.ok(match('hau-san','post',a.title).includes(a.id),a.id);
+for(const [q,id] of [['san dich','san-dich-sau-sinh'],['vet khau tang sinh mon','dau-vet-khau-tang-sinh-mon'],['tao bon tri sau sinh','tao-bon-tri-sau-sinh'],['rung toc','rung-toc-sau-sinh'],['kinh nguyet tro lai','kinh-nguyet-tro-lai-sau-sinh'],['bi tieu','bi-tieu-sau-sinh'],['tang huyet ap sau sinh','dau-dau-tang-huyet-ap-sau-sinh'],['sot hau san','sot-sau-sinh']])assert.ok(match('all','all',q).includes(id),q);
+
+const foodDrink=articles.filter(a=>a.batch==='foodDrink8');
+assert.equal(foodDrink.length,8);
+for(const a of foodDrink)assert.ok(match('dinh-duong','q1',a.title).includes(a.id),a.id);
+for(const [q,id] of [['ca phe','ca-phe-tra-caffeine-thai-ky'],['tra sua','tra-sua-thai-ky'],['nuoc dua','nuoc-dua-thai-ky'],['nuoc mia','nuoc-mia-nuoc-ep-thai-ky'],['an cay','an-cay-thai-ky'],['hai san','hai-san-thai-ky'],['dua muoi','do-len-men-thai-ky'],['tra thao duoc','tra-thao-duoc-thai-ky']])assert.ok(match('all','all',q).includes(id),q);
+
+const pregInfection=articles.filter(a=>a.batch==='pregInfection8');
+assert.equal(pregInfection.length,8);
+for(const a of pregInfection)assert.ok(match('benh-ly','q1',a.title).includes(a.id),a.id);
+for(const [q,id] of [['sot xuat huyet','sot-xuat-huyet-thai-ky'],['thuy dau','thuy-dau-thai-ky'],['rubella','rubella-thai-ky'],['herpes sinh duc','herpes-sinh-duc-thai-ky'],['giang mai','giang-mai-thai-ky'],['HIV','hiv-thai-ky'],['viem gan c','viem-gan-c-thai-ky'],['covid-19','covid-19-thai-ky']])assert.ok(match('all','all',q).includes(id),q);

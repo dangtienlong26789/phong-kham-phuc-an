@@ -1,6 +1,4 @@
-import {rankResults,excerpt} from './site-search-core.mjs';
-import {STAGES,MILESTONES,WARNINGS} from './pregnancy-data.mjs';
-import {CHECKLIST} from './journal-core.mjs';
+import {rankResults,excerpt} from './site-search-core.mjs?v=2';
 const pages=[
  ['chinh-sach.html','Biên tập và quyền riêng tư'],
  ['kien-thuc.html','Thư viện kiến thức'],['index.html','Theo dõi thai kỳ'],['chuan-bi-sinh.html','Chuẩn bị đi sinh & sau sinh'],['dem-cu-dong-thai.html','Đếm cử động thai'],['duong-huyet-thai-ky.html','Đường huyết thai kỳ'],['so-theo-doi.html','Sổ theo dõi'],['bach-phan-vi.html','Công cụ bách phân vị thai'],['phong-kham-phuc-an.html','Phòng khám Phúc An']
@@ -21,29 +19,57 @@ function staticRecords(doc,file,category){
  records.push({title:category,summary:clean(main.querySelector('h1')?.textContent),text:textOf(copy),category,url:'./'+file});
  return records;
 }
-const dynamic=[
+async function fallbackDynamic(){
+ const [{STAGES,MILESTONES,WARNINGS},{CHECKLIST}]=await Promise.all([import('./pregnancy-data.mjs'),import('./journal-core.mjs')]);
+ return [
  ...MILESTONES.map(m=>({title:m.title+' · '+m.range,summary:m.desc,text:m.action,category:'Lịch khám thai',url:'./index.html#lich-kham'})),
  ...STAGES.map(s=>({title:'Tuần '+s.from+'–'+s.to+' · '+s.title,summary:s.mother,text:[s.baby,s.mother,...s.tasks,s.common,s.watch].join(' '),category:'Thai kỳ theo tuần',url:'./index.html?week='+s.from+'#thai-ky'})),
  ...WARNINGS.map(w=>({title:w.title,summary:w.desc,text:w.desc,category:'Dấu hiệu cảnh báo',url:'./index.html#canh-bao'})),
  {title:'Checklist chuẩn bị đồ đi sinh',summary:'Danh sách đồ dùng của mẹ và bé',text:JSON.stringify(CHECKLIST),category:'Sổ theo dõi',url:'./so-theo-doi.html#do-di-sinh'}
 ];
+}
 function render(records,failed){
  const ranked=rankResults(records,query);
  status.textContent=ranked.length?'Tìm thấy '+ranked.length+' kết quả cho “'+query+'”.':'Không tìm thấy kết quả cho “'+query+'”. Hãy thử từ khóa ngắn hơn hoặc cách viết khác.';
  if(failed)status.textContent+=' Một số trang chưa tải được; kết quả có thể chưa đầy đủ.';
- for(const item of ranked){
-  const a=document.createElement('a');a.className='search-result';a.href=item.url;
-  const label=document.createElement('small');label.textContent=item.category;
-  const title=document.createElement('h2');title.textContent=item.title;
-  const p=document.createElement('p');p.textContent=excerpt(item,query)||item.summary;
-  a.append(label,title,p);results.append(a);
+ let cursor=0;
+ const more=document.createElement('button');more.type='button';more.className='button secondary';more.style.cssText='display:block;margin:1rem auto';
+ function appendBatch(){
+  const end=Math.min(cursor+24,ranked.length),frag=document.createDocumentFragment();
+  for(const item of ranked.slice(cursor,end)){
+   const a=document.createElement('a');a.className='search-result';a.href=item.url;
+   const label=document.createElement('small');label.textContent=item.category;
+   const title=document.createElement('h2');title.textContent=item.title;
+   const p=document.createElement('p');p.textContent=excerpt(item,query)||item.summary;
+   a.append(label,title,p);frag.append(a);
+  }
+  const first=frag.firstElementChild;results.append(frag);const previous=cursor;cursor=end;
+  more.hidden=cursor>=ranked.length;more.style.display=more.hidden?'none':'block';more.textContent='Xem thêm '+Math.min(24,ranked.length-cursor)+' kết quả';
+  if(previous&&first){first.focus({preventScroll:true});first.scrollIntoView({block:'center'});}
  }
+ results.after(more);more.addEventListener('click',appendBatch);appendBatch();
 }
 if(!query){status.textContent='Nhập từ khóa vào thanh tìm kiếm để tìm bài viết, công cụ hoặc thông tin cần thiết.';}
 else{
  status.textContent='Đang tìm kiếm trong toàn bộ website…';
- Promise.allSettled(pages.map(async ([file,category])=>{
-  const response=await fetch('./'+file,{cache:'no-cache'});if(!response.ok)throw Error('Không tải được trang');
+ const versions=new URL(import.meta.url).searchParams;
+ const getIndex=async(file,version)=>{
+  const response=await fetch('./'+file+'?v='+encodeURIComponent(version||'1'));if(!response.ok)throw Error('Index unavailable');
+  const data=await response.json();if(!Array.isArray(data))throw Error('Invalid index');return data;
+ };
+ const oldPage=async([file,category])=>{
+  const response=await fetch('./'+file);if(!response.ok)throw Error('Không tải được trang');
   return staticRecords(new DOMParser().parseFromString(await response.text(),'text/html'),file,category);
- })).then(values=>render([...values.flatMap(v=>v.status==='fulfilled'?v.value:[]),...dynamic],values.some(v=>v.status==='rejected')));
+ };
+ const articles=getIndex('article-search-index.json',versions.get('v')).then(records=>({records,failed:false})).catch(async()=>{
+  try{return {records:await oldPage(pages.find(x=>x[0]==='kien-thuc.html')),failed:true};}catch{return {records:[],failed:true};}
+ });
+ const tools=getIndex('page-search-index.json',versions.get('p')).then(records=>({records,failed:false})).catch(async()=>{
+  const settled=await Promise.allSettled([...pages.filter(x=>x[0]!=='kien-thuc.html').map(oldPage),fallbackDynamic()]);
+  return {records:settled.flatMap(v=>v.status==='fulfilled'?v.value:[]),failed:settled.some(v=>v.status==='rejected')};
+ });
+ Promise.all([articles,tools]).then(([a,t])=>{
+  const policy=r=>r.category==='Biên tập và quyền riêng tư';
+  render([...t.records.filter(policy),...a.records,...t.records.filter(r=>!policy(r))],a.failed||t.failed);
+ });
 }

@@ -1,10 +1,28 @@
+import {commonArticles} from '../content/common-questions.mjs';
+import {gynArticles} from '../content/gynecology.mjs';
+import {followupArticles} from '../content/art-followup.mjs';
+import {breastfeedingArticles} from '../content/breastfeeding.mjs';
+import {artArticles} from '../content/art.mjs';
+import {infertilityArticles} from '../content/infertility.mjs';
+import {preconceptionArticles} from '../content/preconception.mjs';
+import {newbornArticles} from '../content/newborn.mjs';
+import {buildPageSearchIndex} from './search-pages.mjs';
+import {applySeoPerformance} from './seo-performance.mjs';
+import {applyMobileLibrary} from './library-mobile.mjs';
+import {applyStageGuide} from './stage-guide.mjs';
+import {prenatal} from '../content/prenatal.mjs';
+import {early} from '../content/early.mjs';
+import {laborBirthArticles} from '../content/labor-birth.mjs';
+import {improveArticle} from './article-experience.mjs';
+import {enhance,policy} from './reader.mjs';
 import {readFileSync,writeFileSync,existsSync,readdirSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 
 const root=new URL('../',import.meta.url);
-const origin='https://dong-hanh-cung-me-va-be.frozengrape33.chatgpt.site';
+const origin='https://dangtienlong.vn';
 const ogImage=origin+'/images/bs-dang-tien-long.jpeg';
 const pages={
+ 'chinh-sach.html':{path:'/chinh-sach',type:'website',index:true},
  'index.html':{path:'/',type:'website',index:true},
  'kien-thuc.html':{path:'/kien-thuc',type:'website',index:true},
  'phong-kham-phuc-an.html':{path:'/phong-kham-phuc-an',type:'website',index:true},
@@ -36,13 +54,19 @@ const clean=s=>s.replace(/<link rel="canonical"[^>]*>\s*/g,'')
 const attr=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 const json=s=>JSON.stringify(s).replace(/</g,'\\u003c');
 
+const articleDate=file=>[...gynArticles,...commonArticles].some(a=>file==='bai-viet/'+a.id+'.html')?'2026-12-19':[...laborBirthArticles,...newbornArticles,...breastfeedingArticles,...preconceptionArticles,...infertilityArticles,...artArticles,...followupArticles].some(a=>file==='bai-viet/'+a.id+'.html')?'2026-12-18':['organs12','thoraco10','placenta12','diagnostics8','faq10','pregnancy13'].includes(prenatal.find(a=>file==='bai-viet/'+a.id+'.html')?.batch)||['bai-viet/thieu-mau.html','bai-viet/sinh-non.html'].includes(file)?'2026-12-18':prenatal.some(a=>a.batch&&file==='bai-viet/'+a.id+'.html')?'2026-12-17':'2026-12-16';
 function schemaFor(file,title,description,url){
+ if([...early,...prenatal,...laborBirthArticles,...newbornArticles,...breastfeedingArticles,...preconceptionArticles,...infertilityArticles,...artArticles,...followupArticles,...gynArticles,...commonArticles].some(a=>file==='bai-viet/'+a.id+'.html'))return {'@context':'https://schema.org','@type':'MedicalWebPage',name:title,url,description,inLanguage:'vi-VN',datePublished:articleDate(file),dateModified:articleDate(file),isPartOf:{'@type':'WebSite',name:'Đồng hành cùng mẹ và bé',url:origin+'/'}};
+ if(file==='chinh-sach.html')return {'@context':'https://schema.org','@type':'WebPage',name:title,url,description,inLanguage:'vi-VN',dateModified:'2026-12-16'};
  if(file==='index.html')return {'@context':'https://schema.org','@type':'WebSite',name:'Đồng hành cùng mẹ và bé',url:origin+'/',description,inLanguage:'vi-VN',publisher:{'@type':'Person',name:'ThS. BSCKII Đặng Tiến Long'}};
  if(file==='phong-kham-phuc-an.html')return {'@context':'https://schema.org','@type':'MedicalClinic',name:'Phòng khám Sản phụ khoa Phúc An',url,address:{'@type':'PostalAddress',streetAddress:'293 Quang Trung',addressLocality:'Hà Đông',addressRegion:'Hà Nội',addressCountry:'VN'},telephone:'+84942396669',medicalSpecialty:'Obstetric',founder:{'@type':'Physician',name:'ThS. BSCKII Đặng Tiến Long'}};
- return {'@context':'https://schema.org','@type':file==='kien-thuc.html'||file.startsWith('chu-de/')?'CollectionPage':file==='bach-phan-vi.html'?'WebApplication':file.startsWith('dich-vu/')?'MedicalWebPage':'MedicalWebPage',name:title,url,description,inLanguage:'vi-VN',author:{'@type':'Physician',name:'ThS. BSCKII Đặng Tiến Long'},dateModified:'2026-12-14'};
+ return {'@context':'https://schema.org','@type':file==='kien-thuc.html'||file.startsWith('chu-de/')?'CollectionPage':file==='bach-phan-vi.html'?'WebApplication':file.startsWith('dich-vu/')?'MedicalWebPage':'MedicalWebPage',name:title,url,description,inLanguage:'vi-VN',author:{'@type':'Physician',name:'ThS. BSCKII Đặng Tiến Long'},dateModified:['kien-thuc.html','chu-de/phu-khoa.html'].includes(file)?'2026-12-19':file==='chu-de/hiem-muon.html'?'2026-12-18':'2026-12-16'};
 }
 
 export function applySiteFoundation(){
+ policy();
+ applyStageGuide();
+ if(readFileSync(new URL("dist/kien-thuc.html",root),"utf8").includes('class="knowledge-article content-card"'))applyMobileLibrary();
  const indexed=[];
  const allPages=discoverPages();
  for(const [file,cfg] of Object.entries(allPages)){
@@ -51,9 +75,11 @@ export function applySiteFoundation(){
   html=html.replace(/<img\b(?![^>]*\bdecoding=)([^>]*)>/g,'<img decoding="async"$1>');
   const title=html.match(/<title>([\s\S]*?)<\/title>/)?.[1]?.replace(/<[^>]+>/g,'').trim()||'Đồng hành cùng mẹ và bé';
   const description=html.match(/<meta name="description" content="([^"]*)"/)?.[1]||'Kiến thức và công cụ đồng hành cùng mẹ và bé trong thai kỳ.';
-  const url=origin+cfg.path;
+  const url=origin+(file==="index.html"?"/":"/"+file);
   html=html.replace(/<meta name="robots" content="[^"]*">/,'<meta name="robots" content="'+(cfg.index?'index, follow, max-image-preview:large':'noindex, follow')+'">');
   const prefix=file.includes('/')?'../':'./';
+  html=enhance(html,file,prefix);
+  html=improveArticle(html,file);
   const social='<link rel="canonical" href="'+url+'">'+
    '<link rel="sitemap" type="application/xml" href="'+prefix+'sitemap.xml">'+
    '<meta property="og:locale" content="vi_VN"><meta property="og:type" content="'+cfg.type+'">'+
@@ -64,12 +90,14 @@ export function applySiteFoundation(){
    '<meta name="twitter:description" content="'+attr(description)+'"><meta name="twitter:image" content="'+ogImage+'">'+
    '<script type="application/ld+json" data-site-seo>'+json(schemaFor(file,title,description,url))+'</script>';
   html=html.replace('</head>',social+'</head>');
-  if(cfg.index){html=html.replace('</body>','<script type="module" src="'+prefix+'site-events.mjs?v=55" data-site-events></script></body>');indexed.push({url,lastmod:'2026-12-14'});}
+  if(cfg.index){html=html.replace('</body>','<script type="module" src="'+prefix+'site-events.mjs?v=60" data-site-events></script></body>');indexed.push({url,lastmod:['kien-thuc.html','chu-de/phu-khoa.html','chu-de/hoi-dap.html','chu-de/tranh-thai.html','index.html'].includes(file)?'2026-12-19':['chu-de/xet-nghiem.html','chu-de/benh-ly.html','chu-de/chuyen-da.html','chu-de/tien-hon-nhan.html','chu-de/hiem-muon.html','index.html'].includes(file)?'2026-12-18':articleDate(file)});}
   writeFileSync(path,html);
  }
  const sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+indexed.map(x=>'  <url><loc>'+x.url+'</loc><lastmod>'+x.lastmod+'</lastmod></url>').join('\n')+'\n</urlset>\n';
  writeFileSync(new URL('dist/sitemap.xml',root),sitemap);
  writeFileSync(new URL('dist/robots.txt',root),'User-agent: *\nAllow: /\nSitemap: '+origin+'/sitemap.xml\n');
+ applySeoPerformance();
+ buildPageSearchIndex();
  console.log('Applied SEO, sharing metadata and sitemap to '+Object.keys(allPages).length+' pages.');
 }
 

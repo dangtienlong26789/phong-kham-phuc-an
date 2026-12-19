@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
-import {parseDate} from '../pregnancy-core.mjs';
-import {emptyJournal,ageFromDue,validateRecord,validateJournal,validateAppointment,growthAssessment,rankText,bpLevel,upcoming,overdue,createCalendarEvent,checkIds} from '../journal-core.mjs';
-import {growthChart,measurementChart} from '../journal-charts.mjs';
+import {parseDate} from '../dist/pregnancy-core.mjs';
+import {emptyJournal,ageFromDue,validateRecord,validateJournal,validateAppointment,growthAssessment,rankText,bpLevel,upcoming,overdue,createCalendarEvent,checkIds} from '../dist/journal-core.mjs';
+import {growthChart,measurementChart} from '../dist/journal-charts.mjs';
 const day=parseDate('2026-12-09');
 const base={id:'r1',date:'2026-12-09',kind:'Siêu âm',weeks:32,days:0,efw:1600,method:'hadlock3',sys:120,dia:80,weight:'62,5',note:'test',next:''};
 const {record:r}=validateRecord(base,day);assert.equal(r.age,224);assert.equal(r.weight,62.5);assert.equal(ageFromDue('2026-12-09','2027-02-03'),224);

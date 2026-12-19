@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
-import {parseDate,localToday,iso,calculate,trimester,milestoneStatus,windowDates,MAX_AGE} from '../pregnancy-core.mjs';
-import {MILESTONES,STAGES,SOURCES} from '../pregnancy-data.mjs';
+import {parseDate,localToday,iso,calculate,trimester,milestoneStatus,windowDates,MAX_AGE} from '../dist/pregnancy-core.mjs';
+import {MILESTONES,STAGES,SOURCES} from '../dist/pregnancy-data.mjs';
 const today=parseDate('2026-12-09');
 const c=(due)=>calculate({mode:'due',due,today});
 assert.equal(parseDate('2026-02-29'),null);

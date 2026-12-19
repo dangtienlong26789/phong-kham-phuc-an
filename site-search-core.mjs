@@ -1,4 +1,4 @@
-import {normalizeText,textScore} from './knowledge-core.mjs';
+import {normalizeText,textScore} from './knowledge-core.mjs?v=32';
 export function rankResults(records,query){
  const q=normalizeText(query);
  if(!q)return [];

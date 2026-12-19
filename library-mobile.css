@@ -1,0 +1,56 @@
+/* Compact, accessible library navigation. Keep the existing clinic palette. */
+.library-compact-hero{grid-template-columns:1fr;padding:1.35rem 1.6rem;margin-top:1rem;background:#eaf5ee;border-radius:18px;gap:0}
+.library-compact-hero h1{font-size:clamp(1.65rem,4vw,2.6rem);line-height:1.2;margin:0 0 .35rem}
+.library-compact-hero p:not(.kicker){margin:0;font-size:1rem}
+.knowledge .section{margin-top:1.65rem}
+.knowledge-search-top .section-head{margin-bottom:.65rem}
+.knowledge-search-top .discovery{padding:1rem;margin:0}
+.library-quick-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;margin-top:.85rem}
+.library-jump{display:inline-flex;align-items:center;min-height:44px;font-weight:650;font-size:.95rem}
+.library-filter-panel{margin:.65rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.library-filter-panel summary,.library-collection>summary,.library-topic-group>summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:.8rem;list-style:none;min-height:48px;font-weight:650;color:var(--ink)}
+.library-filter-panel summary::-webkit-details-marker,.library-collection>summary::-webkit-details-marker,.library-topic-group>summary::-webkit-details-marker{display:none}
+.library-filter-panel summary::after,.library-collection>summary::after,.library-topic-group>summary::after{content:"+";font-size:1.4rem;font-weight:400;line-height:1;flex:0 0 auto;color:var(--teal)}
+.library-filter-panel[open] summary::after,.library-collection[open]>summary::after,.library-topic-group[open]>summary::after{content:"−"}
+.library-filter-panel .filter-group{margin:.5rem 0 1rem}
+.library-filter-panel summary:focus-visible,.library-collection>summary:focus-visible,.library-topic-group>summary:focus-visible{outline-offset:3px}
+.symptom-grid,.topic-group-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;align-items:start}
+.symptom-grid a{display:flex;align-items:center;min-height:48px;padding:.65rem .9rem;border:1px solid #cfe0d7;border-radius:12px;background:white;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.library-topic-group,.library-collection{border:1px solid #cfe0d7;border-radius:13px;background:white;min-width:0}
+.library-topic-group>summary,.library-collection>summary{padding:.85rem 1rem}
+.library-topic-group>summary strong{display:block;line-height:1.35}
+.library-topic-group>summary small{display:block;font-size:.88rem;color:var(--muted);margin-top:.2rem}
+.topic-links{padding:0 1rem .5rem}
+.topic-links a{display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:.72rem 0;min-height:44px;border-top:1px solid var(--line);font-weight:600;line-height:1.35}
+.topic-links small{flex:0 0 auto;color:var(--muted);font-size:.87rem;font-weight:400}
+.library-guide-title{margin:1.75rem 0 .7rem;font-size:1.35rem}
+.library-collection{margin:.65rem 0}
+.library-collection>.section{margin:0;padding:.8rem 1rem 1rem;min-width:0}
+.library-collection>.section>.section-head>h2,.library-collection>.section>.section-head>.kicker{display:none}
+.library-collection>.section>.section-head>p:not(.kicker){margin-top:0}
+.library-all{margin-top:1rem}
+.library-all[hidden]{display:none!important}
+#thu-vien-ket-qua{scroll-margin-top:1rem}
+@media(max-width:650px){
+ .library-compact-hero{padding:1rem;margin-top:.65rem;border-radius:14px}
+ .library-compact-hero h1{font-size:1.55rem}
+ .library-compact-hero p:not(.kicker){font-size:.94rem}
+ .knowledge .urgent-strip{margin-top:.7rem;padding:.7rem;font-size:.9rem;line-height:1.45}
+ .knowledge .section{margin-top:1.2rem}
+ .knowledge-search-top .discovery{padding:.8rem}
+ .knowledge-search-top .search-fields{gap:.55rem}
+ .knowledge-search-top .search-fields input{font-size:16px}
+ .knowledge .stage-guide-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+ .knowledge .stage-guide-card summary{padding:.7rem;min-height:76px;gap:.35rem}
+ .knowledge .stage-guide-card summary strong{font-size:.97rem}
+ .knowledge .stage-guide-card summary::after{width:1.3rem;height:1.3rem;font-size:1.1rem}
+ .knowledge .stage-guide-sub{display:none}
+ .knowledge .stage-guide-card[open]{grid-column:1/-1}
+ .knowledge .stage-guide-card[open] .stage-guide-sub{display:block}
+ .symptom-grid{gap:.45rem}
+ .symptom-grid a{padding:.6rem;font-size:.95rem}
+ .topic-group-grid{grid-template-columns:1fr;gap:.5rem}
+ .library-collection>.section{padding:.5rem .6rem .8rem}
+}
+.knowledge-search-top .continue-reading{margin: .75rem 0 0}
+@media(min-width:881px){.knowledge [id],.knowledge-article{scroll-margin-top:11rem!important}}

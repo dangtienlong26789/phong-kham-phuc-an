@@ -1,18 +1,35 @@
+import {commonArticles,commonSources} from './common-questions.mjs';
+import {gynArticles,gynSources} from './gynecology.mjs';
+import {followupArticles,followupSources} from './art-followup.mjs';
+import {breastfeedingArticles,breastfeedingSources,breastfeedingGuides} from './breastfeeding.mjs';
+import {artArticles,artSources} from './art.mjs';
+import {infertilityArticles,infertilitySources} from './infertility.mjs';
+import {preconceptionArticles,preconceptionSources} from './preconception.mjs';
+import {newbornArticles,newbornSources} from './newborn.mjs';
+import {prenatal,prenatalSources} from './prenatal.mjs';
+import {early,earlySources} from './early.mjs';
+import {laborBirthArticles,laborBirthSources} from './labor-birth.mjs';
 // Patient education, independently worded from the linked primary or public health sources.
 // "stage" is a discovery label, not a medical eligibility condition.
 export const REVIEW_DATE='10/12/2026';
 export const categories=[
+ {id:"sua-me",name:"Nuôi con bằng sữa mẹ",icon:"heart",desc:"Khớp ngậm, nguồn sữa, hút trữ sữa và chăm sóc mẹ khi cho bú"},
+ {id:"so-sinh",name:"Chăm sóc trẻ sơ sinh",icon:"heart",desc:"Bú sữa, chăm sóc 28 ngày đầu, sàng lọc và dấu hiệu nguy hiểm"},
  {id:"hau-san",name:"Chăm sóc sau sinh",icon:"heart",desc:"Phục hồi sau sinh thường và sinh mổ"},
  {id:'tranh-thai',name:'Tránh thai & kế hoạch hóa gia đình',icon:'shield',desc:'Thuốc uống, thuốc tiêm, que cấy và dụng cụ tử cung'},
  {id:'tien-hon-nhan',name:'Tiền hôn nhân & chuẩn bị mang thai',icon:'heart',desc:'Khám sức khỏe cặp đôi và chuẩn bị đón con'},
+ {id:'phu-khoa',name:'Sức khỏe phụ khoa',icon:'heart',desc:'Kinh nguyệt, bệnh phụ khoa, mãn kinh, sàn chậu và dự phòng ung thư'},
+ {id:'hiem-muon',name:'Vô sinh hiếm muộn',icon:'heart',desc:'Khám hiếm muộn, tinh dịch đồ, rụng trứng, vòi tử cung và lựa chọn hỗ trợ sinh sản'},
  {id:'dinh-duong',name:'Dinh dưỡng & sinh hoạt',icon:'leaf',desc:'Ăn uống, vận động và lựa chọn an toàn'},
  {id:'vi-chat',name:'Vitamin & vi chất',icon:'pill',desc:'Acid folic, sắt, canxi, vitamin D và DHA'},
  {id:'tiem-chung',name:'Tiêm chủng',icon:'shield',desc:'Vaccine bảo vệ mẹ và em bé'},
  {id:'xet-nghiem',name:'Xét nghiệm & siêu âm',icon:'scan',desc:'Mục đích, cách hiểu kết quả và mốc kiểm tra'},
  {id:'hoi-dap',name:'Câu hỏi thường gặp',icon:'chat',desc:'Những băn khoăn từ đầu thai kỳ đến lúc sinh'},
- {id:'benh-ly',name:'Bệnh lý thai kỳ',icon:'heart',desc:'Hiểu bệnh, theo dõi và nhận biết cảnh báo'}
+ {id:'benh-ly',name:'Bệnh lý thai kỳ',icon:'heart',desc:'Hiểu bệnh, theo dõi và nhận biết cảnh báo'},
+ {id:'chuyen-da',name:'Chuyển dạ và sinh con',icon:'heart',desc:'Chuẩn bị vào viện, giảm đau và hiểu các lựa chọn khi sinh'}
 ];
 export const sources={
+ ...earlySources,...prenatalSources,...laborBirthSources,...newbornSources,...breastfeedingSources,...preconceptionSources,...infertilitySources,...artSources,...followupSources,...gynSources,...commonSources,
  vmISUOG:{title:'ISUOG · Thông tin cho thai phụ về giãn não thất thai nhi',url:'https://www.isuog.org/clinical-resources/patient-information-series/patient-information-pregnancy-conditions/brain/ventriculomegaly.html'},
  vmSMFM:{title:'SMFM Consult Series #45 · Chẩn đoán và xử trí giãn não thất nhẹ',url:'https://publications.smfm.org/publications/256-society-for-maternal-fetal-medicine-consult-series-45/'},
  vmISUOGGuideline:{title:'ISUOG · Hướng dẫn siêu âm hệ thần kinh trung ương thai nhi',url:'https://isuog.org/static/c5e79c3a-248e-4bf4-8c195701279b6c05/ISUOG-Practice-Guidelines-CNS-part-1-targeted-neurosonography.pdf'},
@@ -208,36 +225,8 @@ export const sources={
 };
 const A=(id,cat,stages,title,summary,know,actions,attention,refs,keywords='',urgent=false,related=[])=>({id,cat,stages,title,summary,know,actions,attention,refs,keywords,urgent,related});
 export const articles=[
- A('gian-nao-that-ben-thai-nhi','xet-nghiem',['q2','q3'],'Giãn não thất bên thai nhi: những điều mẹ bầu cần biết','Hiểu đúng ngưỡng đo, mức độ nhẹ–vừa–nặng, các khảo sát cần làm, cách theo dõi diễn biến và tiên lượng khi giãn não thất đơn độc.',
- ['Não thất là các khoang chứa dịch não tủy trong não. Trên siêu âm, bác sĩ đo bề rộng vùng ngã ba (atrium) của não thất bên ở mặt cắt chuẩn. Số đo dưới 10 mm được xem là bình thường; chênh lệch nhẹ giữa hai bên vẫn có thể bình thường nếu cả hai đều dưới 10 mm.',
- 'Giãn não thất bên được xác định khi số đo từ 10 mm trở lên và được phân loại: nhẹ 10–12 mm, vừa 13–15 mm và nặng trên 15 mm. Đây là mô tả hình ảnh chứ chưa phải một chẩn đoán nguyên nhân. Kết quả sát ngưỡng cần được đo lại đúng mặt cắt bởi người có kinh nghiệm vì góc đo và vị trí đặt thước có thể làm thay đổi vài phần mười milimét.',
- 'Giãn có thể ở một bên hoặc hai bên, ổn định, giảm dần hoặc tăng lên theo thời gian. Điều quan trọng nhất đối với tiên lượng là mức độ giãn, diễn biến qua các lần siêu âm, có bất thường não hoặc cơ quan khác đi kèm hay không và kết quả khảo sát nhiễm trùng, di truyền.',
- 'Nguyên nhân có thể gồm bất thường lưu thông dịch não tủy, bất thường phát triển não hoặc cột sống, xuất huyết, nhiễm trùng bào thai như CMV hoặc toxoplasma và bất thường nhiễm sắc thể hay gen. Nhiều trường hợp nhẹ không tìm thấy nguyên nhân và sau đánh giá đầy đủ được gọi là giãn não thất đơn độc.',
- 'Khi phát hiện từ 10 mm, mẹ thường được tư vấn siêu âm hình thái chi tiết và siêu âm chuyên sâu hệ thần kinh thai nhi. Bác sĩ có thể đề nghị chọc ối để xét nghiệm nhiễm sắc thể và microarray, đồng thời xét nghiệm CMV và toxoplasma dù mẹ không có triệu chứng rõ. NIPT là xét nghiệm sàng lọc và không thay thế hoàn toàn xét nghiệm chẩn đoán bằng chọc ối trong tình huống này.',
- 'MRI não thai có thể được cân nhắc, nhất là khi cần tìm thêm bất thường vỏ não hoặc cấu trúc khó quan sát trên siêu âm; giá trị bổ sung có thể ít hơn nếu đã được siêu âm thần kinh thai chuyên sâu bởi người có kinh nghiệm. Không phải trường hợp nào cũng cần MRI và thời điểm thực hiện sẽ do đơn vị chẩn đoán trước sinh lựa chọn.',
- 'Siêu âm theo dõi giúp xác định não thất giảm, ổn định hay tiến triển. Khoảng cách tái khám được cá thể hóa theo tuổi thai, mức độ và các dấu hiệu kèm theo; mẹ không nên tự chờ đến lịch khám thai thường quy nếu bác sĩ đã hẹn kiểm tra chuyên sâu.',
- 'Sau khi đánh giá đầy đủ, giãn nhẹ đơn độc 10–12 mm có tiên lượng thuận lợi: khả năng sống với phát triển thần kinh bình thường trên 90%. Với giãn vừa đơn độc 13–15 mm, phần lớn trẻ vẫn có kết quả thuận lợi nhưng nguy cơ khó khăn phát triển thần kinh cao hơn; SMFM ước tính khả năng phát triển bình thường khoảng 75–93%. Giãn nặng, tiến triển hoặc kèm bất thường khác có tiên lượng rất khác nhau và cần tư vấn cá thể hóa.',
- 'Giãn não thất đơn thuần không tự động là chỉ định sinh mổ hoặc sinh sớm. Thời điểm và phương pháp sinh chủ yếu dựa trên chỉ định sản khoa, mức độ đầu to nếu có và kế hoạch chăm sóc trẻ sau sinh. Trẻ có thể cần được bác sĩ nhi khoa, thần kinh hoặc chẩn đoán hình ảnh đánh giá sau sinh tùy nguyên nhân và diễn biến trước sinh.'],
- ['Mang theo toàn bộ hình ảnh, phiếu siêu âm và kết quả sàng lọc đã làm khi đến đơn vị chẩn đoán trước sinh. Hỏi rõ số đo từng bên, mặt cắt đo có đạt chuẩn không, mức độ giãn, có tiến triển không và có bất thường phối hợp nào không.',
- 'Hoàn tất siêu âm chuyên sâu hệ thần kinh và khảo sát toàn bộ thai. Trao đổi cụ thể về lợi ích, giới hạn và nguy cơ của chọc ối kèm microarray; không nên coi NIPT nguy cơ thấp là đã loại trừ mọi nguyên nhân di truyền.',
- 'Thực hiện xét nghiệm nhiễm trùng và MRI não thai khi có chỉ định. Không tự dùng kháng sinh, thuốc kháng virus, thực phẩm bổ sung hoặc thay đổi chế độ ăn với mục đích làm nhỏ não thất vì không có biện pháp tại nhà nào đã được chứng minh có tác dụng.',
- 'Tái khám đúng mốc để so sánh trên cùng kỹ thuật nếu có thể. Một lần đo không đủ dự đoán toàn bộ kết quả; xu hướng ổn định, giảm hay tăng và việc xuất hiện thêm dấu hiệu mới quan trọng hơn một chênh lệch rất nhỏ giữa hai lần đo.',
- 'Trao đổi trước sinh về nơi sinh và kế hoạch khám trẻ sau sinh nếu giãn mức vừa–nặng, tiến triển hoặc có bất thường phối hợp. Sau sinh, gia đình nên theo dõi vòng đầu, vận động, trương lực, thị giác, thính giác và các mốc phát triển theo hướng dẫn của bác sĩ.'],
- 'Giãn não thất không gây triệu chứng đặc hiệu để mẹ tự nhận biết và bản thân số đo này không phải tình trạng cần cấp cứu tức thì. Tuy nhiên, cần liên hệ sớm đơn vị theo dõi nếu bỏ lỡ lịch siêu âm chuyên sâu hoặc chưa được tư vấn đầy đủ về xét nghiệm. Đi viện ngay theo các dấu hiệu sản khoa chung như ra máu, rỉ ối, đau bụng tăng dần, sốt, đau đầu nhiều, nhìn mờ hoặc thai máy giảm; các triệu chứng này không dùng để đánh giá mức độ giãn não thất.',['vmISUOG','vmSMFM','vmISUOGGuideline'],'giãn não thất bên thai nhi ventriculomegaly não úng thủy hydrocephalus siêu âm thần kinh thai atrium 10 mm 12 mm 15 mm MRI não thai CMV toxoplasma chọc ối microarray tiên lượng',false,['sieu-am-hinh-thai','nipt','nang-dam-roi-mach-mac']),
 
- A('nang-dam-roi-mach-mac','xet-nghiem',['q2'],'Nang đám rối mạch mạc trong siêu âm thai: mẹ bầu cần biết','Hiểu đúng đây thường là một dấu chỉ điểm siêu âm thoáng qua, không phải nang trong mô não; biết khi nào chỉ cần yên tâm và khi nào cần đánh giá thêm.',
- ['Đám rối mạch mạc nằm trong não thất và tạo ra dịch não tủy. Nang đám rối mạch mạc là một túi dịch nhỏ hình thành trong cấu trúc này, thường được phát hiện khi siêu âm hình thái ở quý II. Đây không phải là khối u, không phải nang trong mô não và không làm tổn thương não của em bé.',
- 'Nang gặp ở khoảng 1–2% thai nhi và thường tự biến mất, đa số trước khoảng 28 tuần. Nang có thể ở một bên hoặc hai bên, một nang hoặc nhiều nang. Khi thai có nhiễm sắc thể bình thường, các nghiên cứu không ghi nhận ảnh hưởng đến trí tuệ, vận động hay hành vi của trẻ sau sinh.',
- 'Điều quan trọng nhất không phải là kích thước hay số lượng nang, mà là nang có thực sự đơn độc hay không. “Đơn độc” nghĩa là siêu âm khảo sát chi tiết không thấy dị tật cấu trúc, thai chậm tăng trưởng hoặc dấu chỉ điểm bất thường khác. Bác sĩ cũng cần xem lại kết quả sàng lọc bất thường nhiễm sắc thể đã thực hiện.',
- 'Nang đám rối mạch mạc có liên quan với trisomy 18 (hội chứng Edwards), nhưng thai mắc trisomy 18 thường có thêm nhiều bất thường có thể thấy trên siêu âm, chẳng hạn bất thường tim, bàn tay hoặc chi, hình thái đầu mặt hay tăng trưởng. Vì vậy, chỉ nhìn thấy một nang đơn độc không đồng nghĩa em bé mắc trisomy 18.',
- 'Nếu siêu âm hình thái bình thường và kết quả NIPT hoặc sàng lọc huyết thanh trước đó nguy cơ thấp, SMFM xem nang đám rối mạch mạc đơn độc là biến thể bình thường, không có ý nghĩa lâm sàng. Không cần chọc ối chỉ vì dấu hiệu này, không cần siêu âm lại chỉ để chờ nang biến mất và không cần kiểm tra não sau sinh.',
- 'Nếu mẹ chưa từng sàng lọc bất thường nhiễm sắc thể, bác sĩ sẽ tư vấn nguy cơ trisomy 18 và lựa chọn sàng lọc không xâm lấn, ưu tiên NIPT; xét nghiệm huyết thanh có thể là lựa chọn tùy tuổi thai và điều kiện. NIPT là xét nghiệm sàng lọc chứ không phải chẩn đoán. Nếu có thêm bất thường trên siêu âm hoặc kết quả sàng lọc nguy cơ cao, mẹ nên được tư vấn di truyền và thảo luận xét nghiệm chẩn đoán như chọc ối.'],
- ['Mang theo kết quả NIPT hoặc các xét nghiệm sàng lọc đã làm để bác sĩ đánh giá trong cùng một bối cảnh. Hỏi rõ: nang có đơn độc không, siêu âm hình thái đã khảo sát đầy đủ chưa và còn dấu hiệu nào khác cần theo dõi không.',
- 'Nếu nang đơn độc và sàng lọc nguy cơ thấp, mẹ tiếp tục khám thai theo lịch thường quy. Nang không cần thuốc điều trị, không liên quan chế độ ăn hay sinh hoạt và không làm thay đổi thời điểm hoặc phương pháp sinh.',
- 'Không nên tự suy luận nguy cơ từ kích thước, một bên hay hai bên, một nang hay nhiều nang. Việc nang còn thấy ở lần siêu âm sau cũng không tự nó chứng minh não thai bất thường; quyết định theo dõi dựa vào toàn bộ hình thái thai và kết quả sàng lọc.',
- 'Nếu chưa sàng lọc, hãy trao đổi với bác sĩ về NIPT hoặc lựa chọn phù hợp. Nếu có bất thường phối hợp hay kết quả nguy cơ cao, bác sĩ có thể giới thiệu đơn vị chẩn đoán trước sinh để tư vấn lợi ích, giới hạn và nguy cơ của chọc ối trước khi gia đình quyết định.'],
- 'Nang đám rối mạch mạc đơn độc không phải tình trạng cấp cứu. Tuy nhiên, mẹ nên tái khám đúng hẹn để hoàn tất siêu âm hình thái và đánh giá kết quả sàng lọc. Cần được tư vấn chuyên sâu nếu báo cáo siêu âm ghi thêm dị tật cấu trúc, thai chậm tăng trưởng, nhiều dấu chỉ điểm hoặc xét nghiệm sàng lọc nguy cơ cao; không tự kết luận chỉ từ một dòng trong phiếu siêu âm.',['cpcISUOG','cpcSMFM'],'nang đám rối mạch mạc choroid plexus cyst CPC siêu âm hình thái quý II trisomy 18 hội chứng Edwards NIPT chọc ối nang não dấu chỉ điểm mềm',false,['nipt','sieu-am-hinh-thai','hieu-sieu-am']),
-
+ ...prenatal,
  A('sang-loc-du-phong-tien-san-giat','benh-ly',['q1','q2','q3'],'Sàng lọc và dự phòng tiền sản giật: mẹ bầu cần biết','Đánh giá nguy cơ từ đầu thai kỳ, sàng lọc kết hợp tuần 11–13+6, sử dụng aspirin đúng chỉ định và nhận biết dấu hiệu cần đi viện.',
  ['Tiền sản giật là biến chứng thai kỳ liên quan đến tăng huyết áp và tổn thương cơ quan của mẹ hoặc bánh rau, thường xuất hiện sau 20 tuần. Bệnh có thể tiến triển khi mẹ chưa thấy triệu chứng rõ, vì vậy khám thai, đo huyết áp đúng kỹ thuật và xét nghiệm theo chỉ định rất quan trọng. Sàng lọc chỉ ước tính nguy cơ, không khẳng định mẹ chắc chắn sẽ hoặc sẽ không mắc bệnh.',
  'Đánh giá nguy cơ ngay lần khám thai đầu: bác sĩ hỏi tiền sử tiền sản giật hoặc tăng huyết áp thai kỳ, tăng huyết áp mạn, bệnh thận, đái tháo đường, lupus hoặc hội chứng kháng phospholipid; đồng thời xem xét thai lần đầu, đa thai, tuổi mẹ, BMI, khoảng cách giữa hai lần mang thai và tiền sử gia đình. Theo NICE, chỉ cần một yếu tố nguy cơ cao hoặc có từ hai yếu tố nguy cơ vừa là căn cứ để bác sĩ cân nhắc aspirin dự phòng.',
@@ -348,7 +337,7 @@ export const articles=[
  'Có thể tiếp tục cho bú trong phần lớn trường hợp viêm vú hoặc sau dẫn lưu áp-xe, miễn miệng bé không tiếp xúc dịch mủ hay vết thương hở; được hướng dẫn cách che vết thương và tư thế bú. Nếu vị trí dẫn lưu cản trở hoặc quá đau, vắt sữa phù hợp theo hướng dẫn bác sĩ. Không tự cai sữa đột ngột. Theo dõi bé bú đủ, tã ướt và cân nặng; bé sơ sinh bú kém hoặc ít tiểu cần đánh giá sớm.'],
  'Đi khám trong ngày khi sốt từ 38°C, rét run, vùng đỏ lan, đau tăng, núm vú nhiễm trùng hoặc có khối vú dai dẳng. Đến cấp cứu ngay nếu mẹ lơ mơ, ngất, khó thở, tim đập rất nhanh, kiệt sức hoặc có dấu hiệu nhiễm trùng nặng. Khối vú không hết sau điều trị hoặc viêm tái phát cùng vị trí cần khám chuyên khoa và hình ảnh học để loại trừ nguyên nhân khác. Không trì hoãn khám vì cố thông tắc tại nhà.',['mastitisABM','mastitisNHS','abscessNHS','nippleNHS','latchNHS','milkNHS'],'cương sữa sinh lý căng sữa sữa về tắc tia sữa nứt cổ gà nứt núm vú đau đầu ti khớp ngậm viêm tuyến vú viêm vú áp xe áp-xe vú cho con bú hút sữa',true,['cham-soc-sau-sinh-thuong','cham-soc-sau-sinh-mo']),
 
- A('cham-soc-ron-tre-so-sinh','hau-san',['post'],'Chăm sóc rốn trẻ sơ sinh: vệ sinh, rụng rốn và dấu hiệu nhiễm trùng','Giữ rốn sạch, khô, thoáng; nhận biết rốn đang lành bình thường và dấu hiệu viêm rốn cần đi viện.',
+ A('cham-soc-ron-tre-so-sinh','so-sinh',['post'],'Chăm sóc rốn trẻ sơ sinh: vệ sinh, rụng rốn và dấu hiệu nhiễm trùng','Giữ rốn sạch, khô, thoáng; nhận biết rốn đang lành bình thường và dấu hiệu viêm rốn cần đi viện.',
  ['Sau sinh, phần cuống rốn còn lại dần khô, teo, chuyển từ vàng nâu sang nâu sẫm hoặc đen rồi tự rụng, thường trong 1–3 tuần. Không cần kéo hoặc cắt cuống rốn, kể cả khi chỉ còn dính một ít.',
  'Khi rốn vừa rụng có thể thấy một vài giọt máu hoặc ít dịch trong/hồng, rồi khô dần. Da quanh rốn không đỏ lan, không sưng nóng; bé vẫn bú và sinh hoạt bình thường.',
  'Viêm rốn có thể tiến triển nhanh thành nhiễm trùng toàn thân ở trẻ sơ sinh. Dấu hiệu đáng lo là da quanh rốn đỏ lan, nóng, sưng, đau, dịch mủ hoặc mùi hôi rõ, bé bú kém hay lừ đừ. Không cần đợi bé sốt mới đưa đi khám.',
@@ -360,7 +349,7 @@ export const articles=[
  'Không tự bôi cồn, oxy già, povidone iodine, kháng sinh, bột, dầu, lá hoặc thuốc dân gian. Không băng kín rốn. WHO ưu tiên chăm sóc rốn sạch và khô; chỉ dùng dung dịch sát khuẩn đặc biệt khi nhân viên y tế chỉ định.',
  'Nếu cuống rốn chưa rụng sau 3 tuần, hoặc rốn rỉ dịch kéo dài, có nốt thịt ẩm, hãy hẹn khám nhi khoa. Nếu chỉ có vài giọt máu lúc rụng, đặt gạc sạch ép nhẹ; nếu máu không ngừng hoặc chảy nhiều, đi viện ngay.'],
  'Đưa bé đi khám ngay nếu rốn đỏ lan ra da bụng, sưng nóng, đau, có mủ/mùi hôi, chảy máu dai dẳng hoặc bé có bất kỳ dấu hiệu bất thường. Trẻ dưới 3 tháng sốt từ 38°C, bé bú kém, lừ đừ, thở bất thường, lạnh bất thường hoặc khó đánh thức cần tới bệnh viện ngay; gọi 115 nếu bé tím tái, ngừng thở hoặc không đáp ứng. Không tự điều trị viêm rốn tại nhà.',['newbornCordWHO','newbornCordAAP','newbornCordGuide'],'chăm sóc rốn trẻ sơ sinh cuống rốn rụng rốn viêm rốn u hạt rốn rốn lồi tắm bé vệ sinh rốn',true,['cham-soc-sau-sinh-thuong','cham-soc-sau-sinh-mo','tre-so-sinh-nhieu-ri-mat']),
- A('tre-so-sinh-nhieu-ri-mat','hau-san',['post'],'Trẻ sơ sinh nhiều rỉ mắt (ghèn mắt): chăm sóc và khi nào cần khám?','Mắt bé có ghèn, chảy nước mắt có thể do tắc lệ đạo, nhưng cũng có thể là viêm kết mạc cần điều trị sớm.',
+ A('tre-so-sinh-nhieu-ri-mat','so-sinh',['post'],'Trẻ sơ sinh nhiều rỉ mắt (ghèn mắt): chăm sóc và khi nào cần khám?','Mắt bé có ghèn, chảy nước mắt có thể do tắc lệ đạo, nhưng cũng có thể là viêm kết mạc cần điều trị sớm.',
  ['Tắc lệ đạo bẩm sinh xảy ra khi đường dẫn nước mắt xuống mũi chưa thông hoàn toàn. Bé thường chảy nước mắt, có ghèn trắng hoặc vàng, dính mi sau ngủ; lòng trắng mắt vẫn trắng, bé không khó chịu rõ. Có thể gặp một hoặc cả hai bên.',
  'Viêm kết mạc sơ sinh có thể gây đỏ lòng trắng, mi mắt sưng, nhiều dịch vàng/xanh hoặc mủ, bé khó mở mắt. Một số tác nhân như lậu cầu, Chlamydia hoặc herpes có thể gây biến chứng nghiêm trọng và cần điều trị toàn thân. Không thể chẩn đoán chắc chắn chỉ dựa vào màu ghèn.',
  'Vì trẻ sơ sinh rất nhỏ, nếu bé dưới 28 ngày tuổi có ghèn mắt mới xuất hiện, nhiều hoặc kéo dài, hãy liên hệ bác sĩ trong ngày để được đánh giá, kể cả chưa đỏ mắt. Nếu đỏ mắt, sưng mi, mủ nhiều hoặc bé không khỏe thì đến bệnh viện ngay.',
@@ -548,7 +537,7 @@ export const articles=[
  A('an-uong','dinh-duong',['all'],'Mẹ bầu nên ăn uống như thế nào?','Ăn đa dạng, đủ chất và đều đặn để hỗ trợ sức khỏe của mẹ và sự phát triển của bé.',
  ['Mỗi ngày nên có nhiều nhóm thực phẩm: tinh bột, đạm, rau củ, trái cây, nguồn canxi và chất béo phù hợp. Không cần ăn gấp đôi khẩu phần chỉ vì mang thai.'],
  ['Ưu tiên bữa ăn đủ chất, nấu chín. Chọn thực phẩm phù hợp khẩu vị và điều kiện gia đình.','Uống nước đều trong ngày; điều chỉnh lượng nước nếu bác sĩ có chỉ định riêng.'],
- 'Nếu có bệnh lý như đái tháo đường thai kỳ, bệnh thận, dị ứng thực phẩm hoặc nôn nghén nặng, hãy trao đổi để được hướng dẫn dinh dưỡng riêng.',['diet','moh'],'ăn gì ăn uống dinh dưỡng nước uống thực đơn'),
+ 'Nếu có bệnh lý như đái tháo đường thai kỳ, bệnh thận, dị ứng thực phẩm hoặc nôn nghén nặng, hãy trao đổi để được hướng dẫn dinh dưỡng riêng.',['diet','moh','maternalWarnings'],'ăn gì ăn uống dinh dưỡng nước uống thực đơn'),
  A('ngo-doc-thuc-pham','benh-ly',['all'],'Mẹ bầu bị ngộ độc thực phẩm: cần làm gì?','Buồn nôn, nôn, tiêu chảy hoặc đau bụng sau ăn: ưu tiên bù nước, nhận biết dấu hiệu nguy hiểm và liên hệ cơ sở sản khoa khi cần.',
  ['Ngộ độc thực phẩm có thể do vi khuẩn, virus hoặc độc tố. Triệu chứng thường là nôn, tiêu chảy, đau quặn bụng và đôi khi sốt; xuất hiện từ vài giờ đến nhiều ngày sau ăn tùy nguyên nhân. Không phải mọi cơn đau bụng hoặc nôn trong thai kỳ đều do thức ăn.',
  'Mất nước và điện giải là nguy cơ quan trọng. Nếu mẹ vẫn tỉnh táo, uống được, tiểu bình thường, không sốt, không có máu trong phân và không có dấu hiệu sản khoa bất thường, có thể chăm sóc ban đầu tại nhà, theo dõi sát và liên hệ bác sĩ nếu không cải thiện. Bệnh nhẹ thường tự khỏi nhưng cần thận trọng hơn khi đang mang thai.',
@@ -562,15 +551,15 @@ export const articles=[
  A('thuc-pham-an-toan','dinh-duong',['all'],'Những thực phẩm và đồ uống cần lưu ý','Giảm nguy cơ nhiễm khuẩn và phơi nhiễm chất có hại trong thai kỳ.',
  ['Thịt, trứng, hải sản sống hoặc chưa chín kỹ và sữa chưa thanh trùng có thể mang mầm bệnh. Một số loài cá lớn chứa nhiều thủy ngân.'],
  ['Nấu chín thức ăn, rửa sạch rau quả, tách riêng đồ sống và chín. Chọn sữa thanh trùng.','Tránh rượu bia. Giới hạn tổng caffeine từ mọi nguồn không quá 200 mg/ngày theo NHS. Hàm lượng trong một ly cà phê rất thay đổi.','Không tự dùng thảo dược hoặc chế phẩm không rõ thành phần.'],
- 'Nếu sốt, đau bụng nhiều, tiêu chảy nặng hoặc mất nước sau khi ăn, liên hệ cơ sở y tế.',['food','medicines'],'cà phê trà rượu bia sushi thịt sống cafein caffeine'),
+ 'Nếu sốt, đau bụng nhiều, tiêu chảy nặng hoặc mất nước sau khi ăn, liên hệ cơ sở y tế.',['food','medicines','maternalWarnings'],'cà phê trà rượu bia sushi thịt sống cafein caffeine'),
  A('ca-va-dha','dinh-duong',['all'],'Ăn cá và bổ sung DHA','Cá cung cấp protein, omega-3 và các dưỡng chất quan trọng; ưu tiên cá ít thủy ngân.',
  ['FDA/EPA khuyên thai phụ ăn 2–3 khẩu phần cá ít thủy ngân mỗi tuần (khoảng 225–340 g/tuần tính theo hướng dẫn Hoa Kỳ). Chọn cá đa dạng như cá hồi, cá mòi và cá rô phi; chế biến chín.'],
  ['Tránh loài cá có hàm lượng thủy ngân cao, chẳng hạn cá mập và cá kiếm.','Nếu ít ăn cá hoặc muốn dùng DHA bổ sung, hỏi bác sĩ xem chế phẩm có phù hợp với chế độ ăn và các vitamin đang dùng.'],
- 'Không dùng dầu gan cá hoặc sản phẩm chứa retinol (vitamin A) liều cao trong thai kỳ nếu chưa được chỉ định.',['fish','vit'],'omega 3 dha cá hồi dầu cá thủy ngân'),
+ 'Không dùng dầu gan cá hoặc sản phẩm chứa retinol (vitamin A) liều cao trong thai kỳ nếu chưa được chỉ định.',['fish','vit','omegaMeal'],'omega 3 dha cá hồi dầu cá thủy ngân'),
  A('van-dong','dinh-duong',['all'],'Vận động và tập luyện an toàn','Đi bộ, bơi hoặc vận động nhẹ nhàng có thể hỗ trợ sức khỏe thai kỳ thông thường.',
  ['Nếu thai kỳ không có chống chỉ định, hướng dẫn NHS gợi ý khoảng 150 phút vận động mức vừa mỗi tuần, bắt đầu từ từ theo khả năng của mẹ.'],
  ['Chọn hoạt động giúp mẹ vẫn nói chuyện được, nghỉ khi mệt và uống đủ nước.','Hỏi bác sĩ trước khi tập nếu có bệnh tim phổi, nguy cơ sinh non, chảy máu hoặc thai kỳ nguy cơ cao. Tránh hoạt động dễ té ngã hoặc va chạm.'],
- 'Dừng tập và đi đánh giá ngay nếu ra máu, nghi rỉ ối, đau ngực, khó thở rõ, chóng mặt hoặc cơn co đau đều.',['exercise','symptoms'],'tập thể dục đi bộ yoga thể thao'),
+ 'Dừng tập và đi đánh giá ngay nếu ra máu, nghi rỉ ối, đau ngực, khó thở rõ, chóng mặt hoặc cơn co đau đều.',['exercise','symptoms','movement'],'tập thể dục đi bộ yoga thể thao'),
  A('thuoc','dinh-duong',['all'],'Dùng thuốc, thảo dược khi mang thai','Thuốc kê đơn, thuốc không cần đơn và thực phẩm bổ sung đều cần được xem xét theo tuổi thai.',
  ['Một số thuốc cần thiết để kiểm soát bệnh của mẹ. Việc dừng đột ngột cũng có thể gây hại. Không phải sản phẩm có nguồn gốc tự nhiên đều an toàn.'],
  ['Cho bác sĩ, dược sĩ và nha sĩ biết mẹ đang mang thai hoặc có khả năng mang thai.','Mang danh sách thuốc, liều và thời điểm đã dùng. Hỏi ý kiến trước khi bắt đầu, đổi liều hoặc dừng thuốc.'],
@@ -590,19 +579,19 @@ export const articles=[
  A('folic','vi-chat',['q1','q2','q3'],'Acid folic: bổ sung từ khi nào?','Giúp giảm nguy cơ dị tật ống thần kinh, đặc biệt khi được bổ sung từ trước khi có thai.',
  ['NHS khuyến cáo 400 microgam (0,4 mg) mỗi ngày từ khi chuẩn bị mang thai đến hết 12 tuần cho phụ nữ nguy cơ thông thường. WHO khuyến cáo phối hợp sắt và 400 microgam acid folic mỗi ngày trong thai kỳ.'],
  ['Nếu chưa bổ sung, trao đổi với bác sĩ ngay khi biết có thai. Kiểm tra hàm lượng trong vitamin tổng hợp để tránh trùng lặp.','Người có tiền sử thai dị tật ống thần kinh hoặc một số bệnh/thuốc có thể cần liều khác do bác sĩ chỉ định.'],
- 'Không tự tăng lên liều cao hoặc dùng đồng thời nhiều chế phẩm chứa folic acid.',['vit','iron','moh'],'folate acid folic axit folic b9 dị tật ống thần kinh'),
+ 'Không tự tăng lên liều cao hoặc dùng đồng thời nhiều chế phẩm chứa folic acid.',['vit','iron','moh','folicNHS'],'folate acid folic axit folic b9 dị tật ống thần kinh'),
  A('sat','vi-chat',['all'],'Sắt: vì sao cần và uống ra sao?','Sắt tham gia tạo hemoglobin, giúp máu vận chuyển oxy đến mô và thai nhi.',
  ['WHO khuyến cáo dự phòng ở thai phụ 30–60 mg sắt nguyên tố mỗi ngày kết hợp acid folic. Hàm lượng sắt nguyên tố khác khối lượng toàn bộ viên sắt; liều điều trị thiếu máu là vấn đề riêng.'],
  ['Đọc nhãn và mang viên bổ sung đi khám. Trao đổi nếu có táo bón, khó chịu dạ dày hoặc đang dùng canxi; sắt và canxi có thể cần uống cách nhau vài giờ.','Ăn đa dạng thực phẩm giàu sắt như thịt đã nấu chín, đậu và rau xanh.'],
- 'Nếu xét nghiệm thiếu máu, hãy tìm nguyên nhân cùng bác sĩ trước khi tự tăng liều; thiếu máu không luôn đồng nghĩa thiếu sắt.',['iron','ca','anaemia'],'ferrous ferritin thiếu sắt viên sắt hemoglobin hb',false,['thieu-mau']),
+ 'Nếu xét nghiệm thiếu máu, hãy tìm nguyên nhân cùng bác sĩ trước khi tự tăng liều; thiếu máu không luôn đồng nghĩa thiếu sắt.',['iron','ca','anaemia','ironNHS'],'ferrous ferritin thiếu sắt viên sắt hemoglobin hb',false,['thieu-mau']),
  A('canxi','vi-chat',['all'],'Canxi cho mẹ và bé','Canxi hỗ trợ hoạt động cơ, thần kinh và sự phát triển xương.',
  ['Ưu tiên nguồn canxi trong chế độ ăn. WHO khuyến cáo bổ sung canxi để giảm nguy cơ tiền sản giật ở quần thể có khẩu phần canxi thấp; liều bổ sung tùy hoàn cảnh, không phải một liều chung cho mọi mẹ.'],
  ['Dùng sữa đã thanh trùng, sữa chua, đậu phụ hoặc nguồn thực phẩm phù hợp. Hỏi bác sĩ xem có cần bổ sung và lượng canxi nguyên tố cần dùng không.','Nếu được kê cả sắt và canxi, hỏi cách bố trí các giờ uống khác nhau.'],
- 'Nếu có bệnh thận, tiền sử sỏi thận hoặc đang dùng nhiều chế phẩm khoáng chất, cần tư vấn cá nhân trước khi bổ sung.',['ca','diet'],'calcium sữa xương'),
+ 'Nếu có bệnh thận, tiền sử sỏi thận hoặc đang dùng nhiều chế phẩm khoáng chất, cần tư vấn cá nhân trước khi bổ sung.',['ca','diet','calciumNIH'],'calcium sữa xương'),
  A('vitamin-d','vi-chat',['all'],'Vitamin D, vitamin tổng hợp và vitamin A','Vitamin D hỗ trợ sức khỏe xương; chế phẩm bổ sung cần phù hợp với tình trạng từng mẹ.',
  ['Hướng dẫn về vitamin D thay đổi theo quốc gia, mức phơi nắng và nguy cơ thiếu vitamin D. Tránh uống vitamin A dạng retinol liều cao hoặc dầu gan cá trong thai kỳ.'],
  ['Mang nhãn các sản phẩm đang uống tới lần khám. Bác sĩ giúp lựa chọn có cần bổ sung riêng vitamin D, iodine hoặc vi chất khác hay không.','Không dùng nhiều vitamin tổng hợp cùng lúc và không tự uống liều lớn.'],
- 'Nếu đã uống nhầm chế phẩm liều cao, hãy báo bác sĩ và cung cấp tên, hàm lượng, số ngày đã dùng.',['vit','moh'],'vitamin d3 a retinol iodine iod vitamin tổng hợp đa vitamin'),
+ 'Nếu đã uống nhầm chế phẩm liều cao, hãy báo bác sĩ và cung cấp tên, hàm lượng, số ngày đã dùng.',['vit','moh','vitaminDNIH'],'vitamin d3 a retinol iodine iod vitamin tổng hợp đa vitamin'),
 
  A('vaccine-cum','tiem-chung',['all'],'Vaccine cúm','Giúp giảm nguy cơ mắc cúm nặng ở mẹ và hỗ trợ bảo vệ trẻ sau sinh.',
  ['Theo Bộ Y tế Việt Nam (2026), vaccine cúm bất hoạt được cấp phép cho thai phụ có thể tiêm ở bất kỳ giai đoạn mang thai nào.'],
@@ -701,17 +690,28 @@ export const articles=[
  ['Trao đổi với bác sĩ về chuẩn tham chiếu, tuổi thai, xu hướng tăng trưởng và lịch siêu âm tiếp theo.','Làm theo kế hoạch theo dõi, không cố ép tăng cân hoặc dùng sản phẩm quảng cáo tăng cân thai để thay thế chăm sóc y tế.'],
  'Nếu thai máy giảm hoặc khác thường, đến đánh giá ngay. Không dựa vào một bách phân vị hay một kết quả Doppler để tự quyết định em bé an toàn.',['fgr','movement'],'fgr iugr sga thai nhỏ cân nặng p10 doppler',false,['hieu-sieu-am']),
  A('thieu-mau','benh-ly',['all'],'Thiếu máu trong thai kỳ','Thiếu máu có thể gây mệt, chóng mặt, hụt hơi hoặc không có triệu chứng.',
- ['Thiếu sắt là một nguyên nhân thường gặp, nhưng cũng có thể do nguyên nhân khác. Công thức máu và khi cần xét nghiệm ferritin giúp bác sĩ đánh giá.'],
+ ['Thiếu sắt là một nguyên nhân thường gặp, nhưng cũng có thể do nguyên nhân khác. Công thức máu và khi cần xét nghiệm ferritin giúp bác sĩ đánh giá.','Thiếu máu không đồng nghĩa thiếu sắt: chỉ số hồng cầu nhỏ có thể gợi ý thiếu sắt hoặc mang gen thalassemia. Bác sĩ có thể chỉ định thêm xét nghiệm tùy tiền sử.','Nếu thiếu sắt được xác nhận, bác sĩ lựa chọn bổ sung đường uống hoặc đường tĩnh mạch tùy mức độ, khả năng dung nạp và tuổi thai; cần kiểm tra đáp ứng, không tự tăng liều.'],
  ['Nếu được báo thiếu máu, hỏi bác sĩ về mức độ, nguyên nhân, cách bổ sung và thời điểm xét nghiệm lại.','Ăn đa dạng, bổ sung theo đơn; không tự tăng liều sắt.'],
- 'Khó thở rõ, đau ngực, ngất, chảy máu nhiều hoặc mệt đột ngột cần được đánh giá khẩn cấp.',['anaemia','iron','warning'],'hb hgb hemoglobin ferritin sắt công thức máu',false,['sat']),
+ 'Khó thở rõ, đau ngực, ngất, chảy máu nhiều hoặc mệt đột ngột cần được đánh giá khẩn cấp.',['anaemia','iron','warning','anemiaUpdate'],'hb hgb hemoglobin ferritin sắt công thức máu',false,['sat']),
  A('sinh-non','benh-ly',['q2','q3'],'Dấu hiệu nghi chuyển dạ sinh non','Chuyển dạ trước 37 tuần cần đánh giá sản khoa kịp thời.',
- ['Cơn co đều, đau kiểu hành kinh, đau lưng bất thường hoặc nghi rỉ ối trước 37 tuần có thể là dấu hiệu sinh non. Một số cơn gò không đều có thể xuất hiện mà không phải chuyển dạ, nhưng mẹ khó tự phân biệt.'],
+ ['Cơn co đều, đau kiểu hành kinh, đau lưng bất thường hoặc nghi rỉ ối trước 37 tuần có thể là dấu hiệu sinh non. Một số cơn gò không đều có thể xuất hiện mà không phải chuyển dạ, nhưng mẹ khó tự phân biệt.','Tại viện, bác sĩ đánh giá cổ tử cung, màng ối, tim thai và tình trạng nhiễm trùng. Tùy tuổi thai và nguy cơ sinh sớm, có thể cân nhắc thuốc trưởng thành phổi, bảo vệ thần kinh thai, giảm co hoặc chuyển cơ sở có hồi sức sơ sinh. Không phải ai có cơn gò cũng cần các thuốc này.','Không tự nằm bất động kéo dài để phòng sinh non; kế hoạch vận động và theo dõi cần được cá thể hóa.'],
  ['Liên hệ ngay khoa sản nếu có dấu hiệu nghi ngờ, ghi nhận thời điểm và tần suất cơn co. Mang hồ sơ khám và xét nghiệm gần nhất.','Không tự dùng thuốc giảm co hoặc chờ đến khi đau nhiều.'],
- 'Rỉ ối, ra máu, đau dữ dội hoặc thai máy thay đổi cần được đánh giá ngay bất kể tuổi thai.',['preterm','warning'],'dọa sinh non cơn co gò tử cung đau lưng chuyển dạ 37 tuần',true,['ri-oi'])
+ 'Rỉ ối, ra máu, đau dữ dội hoặc thai máy thay đổi cần được đánh giá ngay bất kể tuổi thai.',['preterm','warning','pretermUpdate'],'dọa sinh non cơn co gò tử cung đau lưng chuyển dạ 37 tuần',true,['ri-oi']),
+ ...laborBirthArticles,
+ ...newbornArticles,
+ ...breastfeedingArticles,
+ ...preconceptionArticles,
+ ...infertilityArticles,
+ ...artArticles,
+ ...followupArticles,
+ ...gynArticles,
+ ...commonArticles,
+ ...early
 ];
 
 // Structured patient-facing schedules; rows are guidance, not prescriptions.
 export const guides={
+ ...breastfeedingGuides,
  'thuoc-uong-va-tiem-tranh-thai':{heading:'So sánh nhanh ba lựa chọn',headers:['Phương pháp','Điểm thuận lợi','Điểm cần lưu ý','Sau sinh & cho con bú'],rows:[
   ['Viên phối hợp','Kinh thường đều hơn; có thể giảm đau và giảm lượng máu kinh','Uống mỗi ngày; có estrogen; cần đo huyết áp và sàng lọc nguy cơ huyết khối','Không dùng 21 ngày đầu; thường ưu tiên đợi sau 6 tuần nếu đang cho bú hoặc có nguy cơ huyết khối'],
   ['Viên chỉ progestin','Không có estrogen; phù hợp với nhiều mẹ cho con bú; ngừng thuốc thì khả năng sinh sản trở lại nhanh','Kinh khó dự đoán; phải uống đúng giờ; cửa sổ quên thuốc tùy hoạt chất 3, 12 hoặc 24 giờ','Có thể bắt đầu ngay sau sinh nếu đủ điều kiện'],

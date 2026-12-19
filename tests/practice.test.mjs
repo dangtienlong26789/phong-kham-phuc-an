@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {movementAssessment as m,glucoseClass as g,glucoseSummary as summary,GLUCOSE_TARGETS as targets} from '../practice-core.mjs';
+import {movementAssessment as m,glucoseClass as g,glucoseSummary as summary,GLUCOSE_TARGETS as targets} from '../dist/practice-core.mjs';
 for(const [p,n,min,result] of [['changed',10,20,'urgent-change'],['changed','','','urgent-change'],['usual',10,120,'recorded'],['usual',10,121,'late-count'],['usual',9,120,'urgent-count'],['usual',0,120,'urgent-count'],['usual',9,119,'incomplete'],['usual',10,0,'invalid'],['usual',-1,120,'invalid'],['usual',2.5,30,'invalid'],['','10','60','unselected'],['usual','','','invalid']])assert.equal(m(p,n,min),result);
 for(const unit of ['mg','mmol'])for(const t of ['fasting','one','two']){
  const a=targets[unit];assert.equal(g(a[t],unit,t),'high');assert.equal(g(a[t]-(unit==='mg'?1:.1),unit,t),'good');assert.equal(g(a.low-(unit==='mg'?1:.1),unit,t),'low');assert.equal(g(a.low,unit,t),'good');
