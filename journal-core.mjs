@@ -1,3 +1,4 @@
+import {validateCareChecks} from './care-checklist.mjs';
 import {parseDate,localToday,iso,MAX_AGE} from './pregnancy-core.mjs';
 import {reference,rank,validAge,validMeasurement,standards} from './models.mjs';
 export const STORAGE_KEY='dong-hanh-me-bau-journal-v1';
@@ -9,7 +10,7 @@ export const CHECKLIST=[
  ['be','Đồ dùng cho bé',['Quần áo sơ sinh, mũ, khăn và tã/bỉm','Khăn mềm, đồ dùng theo danh sách cơ sở sinh','Phương án đưa bé về nhà an toàn']]
 ];
 export const checkIds=CHECKLIST.flatMap(([key,_,items])=>items.map((_,i)=>key+'-'+i));
-export const emptyJournal=()=>({version:1,due:'',records:[],appointments:[],checks:[]});
+export const emptyJournal=()=>({version:1,due:'',records:[],appointments:[],checks:[],careChecks:[]});
 export const fmtAge=age=>age===null||!Number.isInteger(age)?'—':Math.floor(age/7)+'+'+(age%7)+' tuần';
 export const fmtNum=(n,d=1)=>n===null?'—':new Intl.NumberFormat('vi-VN',{maximumFractionDigits:d}).format(n);
 export function ageFromDue(date,due){const d=parseDate(date),dd=parseDate(due);if(d===null||dd===null)return null;const age=280+d-dd;return age>=0&&age<=MAX_AGE?age:null;}
@@ -51,7 +52,8 @@ export function validateJournal(data,today=localToday()){
  }
  for(const a of data.appointments){if(!a||!acceptedId(a.id)||ids.has(a.id))return null;const result=validateAppointment(a);if(result.error)return null;ids.add(a.id);appointments.push(result.appointment);}
  if(data.checks.some(x=>!checkIds.includes(x)))return null;
- return {version:1,due:data.due,records,appointments,checks:[...new Set(data.checks)]};
+ const careChecks=validateCareChecks(data.careChecks);if(careChecks===null)return null;
+ return {version:1,due:data.due,records,appointments,checks:[...new Set(data.checks)],careChecks};
 }
 export function growthAssessment(item,standard){
  if(!standards.some(s=>s.id===standard)||item.efw===null||item.age===null)return {reason:'Chưa đủ số đo.'};

@@ -47,3 +47,4 @@
 .journey-links a:hover{background:#eaf4ed;border-color:#83ad99;text-decoration:underline}
 .journey-links a small{display:block;font-size:.84rem;font-weight:500;color:var(--muted);margin-top:.2rem}
 @media(max-width:620px){.journey-reading-head{align-items:flex-start;flex-direction:column;gap:.4rem}.journey-links{grid-template-columns:1fr}}
+.journey-checklist-link{margin-top:.65rem}

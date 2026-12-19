@@ -9,3 +9,21 @@
 @media(max-width:600px){.journal-hero{padding:1.45rem;grid-template-columns:1fr;gap:.5rem}.journal-art{display:none}.journal-hero h1{font-size:2.45rem}.summary-grid,.birth-grid,.checklist-grid{grid-template-columns:1fr}.summary-grid{gap:.55rem}.summary-tile{padding:1rem}.journal-layout .card,.chart-card,.privacy-card{padding:1rem}.chart-heading label{width:100%;min-width:0}.chart-scroller{padding-bottom:.4rem}.journal-form .two{gap:.5rem}.form-actions-j .button{font-size:.9rem}.journal-hero .hero-actions .button{flex:1 1 100%}.birth-index{gap:.45rem}}
 @media(prefers-reduced-motion:reduce){.check-progress .progress span{transition:none}}
 .journal-legend{display:flex;flex-wrap:wrap;gap:.45rem 1rem;margin:.65rem .25rem;font-size:.82rem;color:var(--muted)}.journal-legend span{display:inline-flex;align-items:center;gap:.4rem}.journal-legend i{width:12px;height:12px;display:inline-block;border-radius:50%;flex:0 0 12px}.journal-table caption{text-align:left;color:var(--muted);font-size:.86rem;padding:.5rem 0}.record-row .delete-action{color:var(--red);background:var(--red-soft)}
+
+/* 4B: stage-aware preparation checklist. */
+.care-checklist select{margin:.35rem 0 .5rem;max-width:420px}
+.care-stage-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.5rem;margin:1rem 0}
+.care-stage-chip{border:1px solid var(--line);background:#f7faf8;color:var(--ink);border-radius:10px;padding:.75rem .6rem;min-height:72px;text-align:left;overflow-wrap:anywhere}
+.care-stage-chip strong,.care-stage-chip small{display:block}
+.care-stage-chip small{margin-top:.3rem;font-size:.83rem;color:var(--muted)}
+.care-stage-chip[aria-pressed=true]{border:2px solid var(--teal);background:#e7f4ed;color:var(--teal-dark)}
+.care-panel-head{display:flex;align-items:center;justify-content:space-between;gap:.7rem;flex-wrap:wrap;margin-top:1rem}
+.care-panel-head strong{font-size:.9rem;color:var(--teal)}
+#care-progress{margin:.65rem 0 1rem}
+.care-task{display:flex;align-items:center;gap:.8rem;justify-content:space-between;border-bottom:1px solid var(--line);padding:.7rem 0}
+.care-task .journal-check{margin:0;align-items:flex-start;font-size:1rem;flex:1}
+.care-task .journal-check input{margin-top:.2rem;flex-shrink:0}
+.care-task a{font-size:.9rem;font-weight:650;flex-shrink:0}
+.care-quick{display:flex;flex-wrap:wrap;gap:.55rem;margin:1rem 0}
+@media(max-width:760px){.care-stage-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.care-task{align-items:flex-start;flex-direction:column;gap:.35rem}.care-task a{margin-left:1.7rem}.care-quick{display:grid;grid-template-columns:1fr}.care-stage-chip{min-height:65px}}
