@@ -60,7 +60,7 @@ function schemaFor(file,title,description,url){
  if(file==='chinh-sach.html')return {'@context':'https://schema.org','@type':'WebPage',name:title,url,description,inLanguage:'vi-VN',dateModified:'2026-12-16'};
  if(file==='index.html')return {'@context':'https://schema.org','@type':'WebSite',name:'Đồng hành cùng mẹ và bé',url:origin+'/',description,inLanguage:'vi-VN',publisher:{'@type':'Person',name:'ThS. BSCKII Đặng Tiến Long'}};
  if(file==='phong-kham-phuc-an.html')return {'@context':'https://schema.org','@type':'MedicalClinic',name:'Phòng khám Sản phụ khoa Phúc An',url,address:{'@type':'PostalAddress',streetAddress:'293 Quang Trung',addressLocality:'Hà Đông',addressRegion:'Hà Nội',addressCountry:'VN'},telephone:'+84942396669',medicalSpecialty:'Obstetric',founder:{'@type':'Physician',name:'ThS. BSCKII Đặng Tiến Long'}};
- return {'@context':'https://schema.org','@type':file==='kien-thuc.html'||file.startsWith('chu-de/')?'CollectionPage':file==='bach-phan-vi.html'?'WebApplication':file.startsWith('dich-vu/')?'MedicalWebPage':'MedicalWebPage',name:title,url,description,inLanguage:'vi-VN',author:{'@type':'Physician',name:'ThS. BSCKII Đặng Tiến Long'},dateModified:['kien-thuc.html','chu-de/phu-khoa.html'].includes(file)?'2026-12-19':file==='chu-de/hiem-muon.html'?'2026-12-18':'2026-12-16'};
+ return {'@context':'https://schema.org','@type':file==='kien-thuc.html'||file.startsWith('chu-de/')?'CollectionPage':file==='bach-phan-vi.html'?'WebApplication':file.startsWith('dich-vu/')?'MedicalWebPage':'MedicalWebPage',name:title,url,description,inLanguage:'vi-VN',author:{'@type':'Physician',name:'ThS. BSCKII Đặng Tiến Long'},dateModified:file.startsWith('dich-vu/')?'2026-12-24':['kien-thuc.html','chu-de/phu-khoa.html'].includes(file)?'2026-12-19':file==='chu-de/hiem-muon.html'?'2026-12-18':'2026-12-16'};
 }
 
 export function applySiteFoundation(){
@@ -90,7 +90,7 @@ export function applySiteFoundation(){
    '<meta name="twitter:description" content="'+attr(description)+'"><meta name="twitter:image" content="'+ogImage+'">'+
    '<script type="application/ld+json" data-site-seo>'+json(schemaFor(file,title,description,url))+'</script>';
   html=html.replace('</head>',social+'</head>');
-  if(cfg.index){html=html.replace('</body>','<script type="module" src="'+prefix+'site-events.mjs?v=60" data-site-events></script></body>');indexed.push({url,lastmod:['kien-thuc.html','chu-de/phu-khoa.html','chu-de/hoi-dap.html','chu-de/tranh-thai.html','index.html'].includes(file)?'2026-12-19':['chu-de/xet-nghiem.html','chu-de/benh-ly.html','chu-de/chuyen-da.html','chu-de/tien-hon-nhan.html','chu-de/hiem-muon.html','index.html'].includes(file)?'2026-12-18':articleDate(file)});}
+  if(cfg.index){html=html.replace('</body>','<script type="module" src="'+prefix+'site-events.mjs?v=61" data-site-events></script></body>');indexed.push({url,lastmod:file.startsWith('dich-vu/')?'2026-12-24':['kien-thuc.html','chu-de/phu-khoa.html','chu-de/hoi-dap.html','chu-de/tranh-thai.html','index.html'].includes(file)?'2026-12-19':['chu-de/xet-nghiem.html','chu-de/benh-ly.html','chu-de/chuyen-da.html','chu-de/tien-hon-nhan.html','chu-de/hiem-muon.html','index.html'].includes(file)?'2026-12-18':articleDate(file)});}
   writeFileSync(path,html);
  }
  const sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+indexed.map(x=>'  <url><loc>'+x.url+'</loc><lastmod>'+x.lastmod+'</lastmod></url>').join('\n')+'\n</urlset>\n';

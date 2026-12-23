@@ -83,7 +83,7 @@ const ensureConsentStyles=()=>{
  style.textContent=`
   .analytics-consent{position:fixed;z-index:9999;left:50%;bottom:16px;transform:translateX(-50%);width:min(720px,calc(100% - 24px));background:#fff;color:#173b32;border:1px solid #b7d4c7;border-radius:18px;box-shadow:0 16px 48px rgba(25,65,54,.2);padding:18px 20px;font:500 16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
   .analytics-consent[hidden]{display:none}.analytics-consent strong{display:block;font-size:18px;margin-bottom:4px}.analytics-consent p{margin:0}.analytics-consent-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.analytics-consent button{min-height:44px;border-radius:999px;padding:9px 17px;font:700 15px/1.2 inherit;cursor:pointer}.analytics-consent-accept{border:1px solid #276f5d;background:#276f5d;color:#fff}.analytics-consent-decline{border:1px solid #7fa89a;background:#fff;color:#27584b}.analytics-settings{border:0;background:transparent;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font:inherit;padding:6px}
-  @media(max-width:520px){.analytics-consent{bottom:8px;padding:16px}.analytics-consent-actions button{width:100%}}
+  @media(max-width:520px){.analytics-consent{bottom:8px;padding:12px 14px;font-size:14px;line-height:1.45}.analytics-consent strong{font-size:15px;margin-bottom:2px}.analytics-consent-actions{flex-wrap:nowrap;gap:8px;margin-top:10px}.analytics-consent-actions button{flex:1 1 0;padding:8px;font-size:14px}}
  `;
  document.head.append(style);
 };
@@ -104,7 +104,7 @@ const showConsent=()=>{
   consentBox.className='analytics-consent';
   consentBox.setAttribute('role','dialog');
   consentBox.setAttribute('aria-label','Lựa chọn thống kê website');
-  consentBox.innerHTML='<strong>Quyền riêng tư và thống kê</strong><p>Nếu bạn đồng ý, Google Analytics sẽ ghi nhận trang đã xem, nguồn truy cập và lượt nhấn đặt lịch, Zalo, gọi điện hoặc chỉ đường. Không gửi họ tên, số điện thoại, ngày sinh hay dữ liệu trong biểu mẫu đặt lịch.</p><div class="analytics-consent-actions"><button class="analytics-consent-accept" type="button">Cho phép thống kê</button><button class="analytics-consent-decline" type="button">Không đồng ý</button></div>';
+  consentBox.innerHTML='<strong>Quyền riêng tư và thống kê</strong><p>Cho phép Google Analytics ghi nhận trang đã xem, nguồn truy cập và lượt nhấn nút liên hệ? Không gửi họ tên, số điện thoại, ngày sinh hay dữ liệu đặt lịch.</p><div class="analytics-consent-actions"><button class="analytics-consent-accept" type="button">Cho phép thống kê</button><button class="analytics-consent-decline" type="button">Không đồng ý</button></div>';
   document.body.append(consentBox);
   consentBox.querySelector('.analytics-consent-accept').addEventListener('click',()=>chooseConsent(CONSENT_GRANTED));
   consentBox.querySelector('.analytics-consent-decline').addEventListener('click',()=>chooseConsent(CONSENT_DENIED));

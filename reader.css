@@ -64,7 +64,7 @@ body .section{margin-top:clamp(1.7rem,4vw,3rem)}
  body .article-page .article-page-meta{display:flex;align-items:flex-start;flex-direction:column}
  .policy-links{gap:.3rem 1rem}
  body .policy-body{margin-top:1.2rem}
- body .analytics-consent{padding:14px;font-size:.92rem}
+ body .analytics-consent{padding:12px 14px;font-size:.88rem}
 }
 @media(max-width:359px){.care-bar a{font-size:.9rem}.care-bar svg{display:none}}
 @media print{.care-bar,.policy-links,.analytics-consent,.analytics-settings{display:none!important}}
@@ -80,3 +80,29 @@ body .article-sources:target{background:#eef7f2;border-radius:14px;padding:1rem}
 .footer-clinic strong{flex-basis:100%;color:var(--ink)}
 .footer-clinic a{color:inherit;font-weight:650;text-decoration:underline;text-underline-offset:.24em}
 @media(max-width:650px){.footer-clinic{flex-direction:column}.footer-clinic a{display:inline-block;padding:.3rem 0}}
+.service-detail{margin:1.2rem 0;padding:clamp(1.1rem,3vw,1.8rem)}
+.service-detail p,.service-detail dd{color:var(--muted);line-height:1.65;margin:.5rem 0 0;max-width:75ch}
+.service-detail h3{font-size:1.05rem;line-height:1.4;margin:1.15rem 0 0;color:var(--ink)}
+.service-detail dl{margin:.9rem 0 0}
+.service-detail dl div{display:grid;grid-template-columns:minmax(0,14rem) minmax(0,1fr);gap:.2rem 1.2rem;padding:.8rem 0;border-top:1px solid var(--line)}
+.service-detail dt{font-weight:700;color:var(--ink);line-height:1.65}
+.service-detail dd{margin:0}
+.service-detail li a{display:inline-block;padding:.3rem 0;font-weight:650}
+.service-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.1rem}
+@media(max-width:650px){
+ .service-detail dl div{grid-template-columns:1fr}
+ .service-actions .button{width:100%}
+ body .site-search-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .home-main{display:flex;flex-direction:column}
+ .home-main>*{min-width:0}
+ .home-main>.urgent-strip{order:-1}
+ .calculator-page .table-shell th,.calculator-page .table-shell td{padding:.55rem .2rem;font-size:.76rem}
+ .calculator-page .table-shell tr>:first-child{padding-left:.35rem}
+ .calculator-page .table-shell tr>:last-child{padding-right:.3rem}
+ .calculator-page .table-shell tbody th,.calculator-page .table-shell td.missing{white-space:normal}
+ .care-bar{gap:7px}
+ .care-bar a{font-size:.94rem;gap:.35rem;padding:0 .4rem;white-space:nowrap}
+ .care-bar a:last-child{flex:1.7}
+ .care-bar svg{width:18px;height:18px}
+}
+@media(max-width:374px){.calculator-page .table-foot:before{content:'Vuốt ngang bảng để xem đủ các cột. ';font-weight:650}}

@@ -39,9 +39,9 @@ export function enhance(s,file,prefix){
   if(s.includes('class="pilot"'))s=s.replace('2026-12-16">16/12/2026','2026-12-17">17/12/2026');
   if([...early,...prenatal].some(a=>file==='bai-viet/'+a.id+'.html'))s=s.replace('Tác giả · ThS. BSCKII Đặng Tiến Long','Thư viện · Đồng hành cùng mẹ và bé').replace('Cập nhật trình bày và liên kết ngày','Đăng ngày');
  }
- s=s.replace(/<link rel="stylesheet" data-reader[^>]*>/g,'').replace('</head>','<link rel="stylesheet" data-reader href="'+prefix+'reader.css?v=77"></head>');
+ s=s.replace(/<link rel="stylesheet" data-reader[^>]*>/g,'').replace('</head>','<link rel="stylesheet" data-reader href="'+prefix+'reader.css?v=78"></head>');
  s=s.replace(/<nav class="policy-links shell"[\s\S]*?<\/nav>/g,'').replace(/<nav class="care-bar"[\s\S]*?<\/nav>/g,'').replaceAll(' · Phiên bản 3.3','');
  const info=prefix+'chinh-sach.html';
  const booking=file==='phong-kham-phuc-an.html'?'#dat-lich':prefix+'phong-kham-phuc-an.html#dat-lich';
- return s.replace('</footer>','<nav class="policy-links shell" aria-label="Thông tin website"><a href="'+info+'#bien-tap">Biên tập y khoa</a><a href="'+info+'#bao-mat">Quyền riêng tư</a><a href="'+info+'#pham-vi">Giới hạn sử dụng</a></nav></footer><nav class="care-bar" aria-label="Liên hệ nhanh"><a href="https://zalo.me/0942396669" target="_blank" rel="noopener noreferrer">'+icon(chat)+'Zalo</a><a href="'+booking+'">'+icon(calendar)+'Đặt lịch khám</a></nav>');
+ return s.replace('</footer>','<nav class="policy-links shell" aria-label="Thông tin website"><a href="'+info+'#bien-tap">Biên tập y khoa</a><a href="'+info+'#bao-mat">Quyền riêng tư</a><a href="'+info+'#pham-vi">Giới hạn sử dụng</a></nav></footer><nav class="care-bar" aria-label="Liên hệ nhanh"><a href="tel:0942396669" aria-label="Gọi phòng khám">'+icon('<path d="M6 3h4l2 5-2.5 1.5a11 11 0 0 0 5 5L16 12l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2z"/>')+'Gọi</a><a href="https://zalo.me/0942396669" target="_blank" rel="noopener noreferrer">'+icon(chat)+'Zalo</a><a href="'+booking+'">'+icon(calendar)+'Đặt lịch khám</a></nav>');
 }
