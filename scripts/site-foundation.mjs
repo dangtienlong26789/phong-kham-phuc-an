@@ -15,6 +15,7 @@ import {early} from '../content/early.mjs';
 import {laborBirthArticles} from '../content/labor-birth.mjs';
 import {improveArticle} from './article-experience.mjs';
 import {enhance,policy} from './reader.mjs';
+import {headExtras} from './head-extras.mjs';
 import {readFileSync,writeFileSync,existsSync,readdirSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 
@@ -78,7 +79,7 @@ export function applySiteFoundation(){
   const url=origin+(file==="index.html"?"/":"/"+file);
   html=html.replace(/<meta name="robots" content="[^"]*">/,'<meta name="robots" content="'+(cfg.index?'index, follow, max-image-preview:large':'noindex, follow')+'">');
   const prefix=file.includes('/')?'../':'./';
-  html=enhance(html,file,prefix);
+  html=headExtras(enhance(html,file,prefix),prefix);
   html=improveArticle(html,file);
   const social='<link rel="canonical" href="'+url+'">'+
    '<link rel="sitemap" type="application/xml" href="'+prefix+'sitemap.xml">'+

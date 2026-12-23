@@ -39,7 +39,7 @@ export function enhance(s,file,prefix){
   if(s.includes('class="pilot"'))s=s.replace('2026-12-16">16/12/2026','2026-12-17">17/12/2026');
   if([...early,...prenatal].some(a=>file==='bai-viet/'+a.id+'.html'))s=s.replace('Tác giả · ThS. BSCKII Đặng Tiến Long','Thư viện · Đồng hành cùng mẹ và bé').replace('Cập nhật trình bày và liên kết ngày','Đăng ngày');
  }
- s=s.replace(/<link rel="stylesheet" data-reader[^>]*>/g,'').replace('</head>','<link rel="stylesheet" data-reader href="'+prefix+'reader.css?v=78"></head>');
+ s=s.replace(/<link rel="stylesheet" data-reader[^>]*>/g,'').replace('</head>','<link rel="stylesheet" data-reader href="'+prefix+'reader.css?v=79"></head>');
  s=s.replace(/<nav class="policy-links shell"[\s\S]*?<\/nav>/g,'').replace(/<nav class="care-bar"[\s\S]*?<\/nav>/g,'').replaceAll(' · Phiên bản 3.3','');
  const info=prefix+'chinh-sach.html';
  const booking=file==='phong-kham-phuc-an.html'?'#dat-lich':prefix+'phong-kham-phuc-an.html#dat-lich';

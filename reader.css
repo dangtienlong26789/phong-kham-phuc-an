@@ -106,3 +106,10 @@ body .article-sources:target{background:#eef7f2;border-radius:14px;padding:1rem}
  .care-bar svg{width:18px;height:18px}
 }
 @media(max-width:374px){.calculator-page .table-foot:before{content:'Vuốt ngang bảng để xem đủ các cột. ';font-weight:650}}
+.not-found{padding-block:clamp(2rem,6vw,4.5rem)}
+.not-found h1{margin:.4rem 0 .8rem}
+.not-found p{max-width:65ch;line-height:1.65}
+.not-found-links{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.4rem 0}
+.not-found .not-found-alert{padding:.9rem 1.1rem;border:1px solid #f0c4c4;border-radius:13px;background:var(--red-soft);color:#8e2633}
+.not-found-alert a{color:inherit;font-weight:700}
+@media(max-width:650px){.not-found-links .button{width:100%}}
