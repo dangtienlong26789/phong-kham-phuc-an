@@ -1,5 +1,5 @@
 import {parseDate,localToday,iso,formDate,calculate} from './pregnancy-core.mjs';
-import {STORAGE_KEY,CHECKLIST,checkIds,emptyJournal,fmtAge,fmtNum,ageFromDue,validateRecord,validateAppointment,validateJournal,growthAssessment,rankText,bpLevel,sortRecords,upcoming,overdue,createCalendarEvent,makeId} from './journal-core.mjs?v=4b';
+import {STORAGE_KEY,CHECKLIST,checkIds,emptyJournal,fmtAge,fmtNum,ageFromDue,validateRecord,validateAppointment,validateJournal,growthAssessment,rankText,bpLevel,sortRecords,upcoming,overdue,createCalendarEvent,makeId,hasJournalContent,mergeJournals,backupAge} from './journal-core.mjs?v=4e';
 import {growthChart,measurementChart} from './journal-charts.mjs';
 import {CARE_STAGES,stageForAge,careProgress,toggleCareCheck} from './care-checklist.mjs';
 import {loadDue,saveDue,forgetDue,readingFor,journalDueDecision,hasJournalHistory,STORE_KEY} from './pregnancy-journey.mjs?v=4c';
@@ -9,18 +9,49 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'
 const dateLabel=v=>formDate(parseDate(v));
 const today=()=>localToday();
 const methods={unknown:'Chưa rõ công thức',hadlock3:'Hadlock HC, AC, FL',hadlock4:'Hadlock BPD, HC, AC, FL'};
+const BACKUP_KEY=STORAGE_KEY+'-backup';
+let lastRaw=null,safeCopy='';
 let state=emptyJournal(),persistent=false,editingRecord=null,editingAppointment=null,storageBlocked=false;
-try{const raw=localStorage.getItem(STORAGE_KEY);if(raw){const parsed=validateJournal(JSON.parse(raw));if(parsed){state=parsed;persistent=true;}else storageBlocked=true;}}catch{storageBlocked=true;}
+try{const raw=localStorage.getItem(STORAGE_KEY);if(raw){const parsed=validateJournal(JSON.parse(raw));if(parsed){state=parsed;persistent=true;lastRaw=raw;}else storageBlocked=true;}}catch{storageBlocked=true;}
 $('persist').checked=persistent;
 $('journal-due').value=state.due;
 function inform(msg){$('journal-status').textContent=msg;$('journal-status').hidden=false;}
 function showError(id,msg){$(id).textContent=msg??'';$(id).hidden=!msg;}
+function readStored(){
+ const raw=localStorage.getItem(STORAGE_KEY);
+ if(!raw)return {raw:null,journal:null};
+ try{return {raw,journal:validateJournal(JSON.parse(raw))};}catch{return {raw,journal:null};}
+}
+// Sổ có thể đang mở ở tab khác: luôn lấy bản mới nhất trước khi ghi, để tab này không ghi đè tab kia.
+function pullStored(){
+ let stored;try{stored=readStored();}catch{return;}
+ if(stored.raw===lastRaw&&(persistent||stored.raw===null))return;
+ if(persistent){
+  if(stored.journal){state=stored.journal;lastRaw=stored.raw;}
+  else{persistent=false;$('persist').checked=false;lastRaw=null;storageBlocked=stored.raw!==null;inform(stored.raw===null?'Bản lưu của sổ đã được xóa ở tab khác. Nội dung đang hiện ở đây chưa được lưu.':'Không đọc được bản lưu của sổ. Hãy tải bản sao nội dung đang mở.');}
+ }else if(stored.journal&&!hasJournalContent(state)&&!state.due){state=stored.journal;lastRaw=stored.raw;persistent=true;storageBlocked=false;$('persist').checked=true;}
+ else return;
+ if(!dueDirty)$('journal-due').value=state.due;
+ syncStorage();render();
+}
+const unsaved=()=>!persistent&&hasJournalContent(state)&&JSON.stringify(state)!==safeCopy;
+function lastBackup(){try{return backupAge(localStorage.getItem(BACKUP_KEY));}catch{return null;}}
+function renderSafety(){
+ const risky=unsaved();
+ for(const box of document.querySelectorAll('[data-save-notice]'))box.hidden=!risky;
+ const age=lastBackup(),remind=persistent&&hasJournalContent(state)&&(age===null||age>=7);
+ $('backup-reminder').hidden=!remind;
+ if(remind)$('backup-text').textContent=age===null?'Sổ chưa có bản sao.':'Bản sao gần nhất đã '+age+' ngày.';
+}
+function tell(id,msg){$(id).textContent=msg;$(id).hidden=false;}
+const savedNote=()=>persistent?' Đã lưu trên trình duyệt này.':' Chưa lưu: nội dung sẽ mất khi đóng hoặc tải lại trang.';
 function syncStorage(){
  if(persistent){
-  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));storageBlocked=false;}
+  try{const raw=JSON.stringify(state);if(raw!==lastRaw)localStorage.setItem(STORAGE_KEY,raw);lastRaw=raw;storageBlocked=false;}
   catch{persistent=false;$('persist').checked=false;storageBlocked=true;inform('Không thể ghi bộ nhớ trình duyệt. Sổ vẫn còn trong phiên hiện tại; hãy tải bản sao trước khi đóng trang.');}
  }
- $('storage-state').textContent=persistent?'Đang lưu trên trình duyệt này. Không đồng bộ sang thiết bị khác.':storageBlocked?'Không thể đọc/ghi dữ liệu lưu của trình duyệt. Hãy dùng bản sao JSON hoặc xóa bản lưu cũ nếu muốn.':'Chưa bật lưu lâu dài. Tải bản sao nếu muốn giữ dữ liệu sau khi đóng trang.';
+ $('storage-state').textContent=persistent?'Đang lưu trên trình duyệt này. Không đồng bộ sang thiết bị khác.':storageBlocked?'Không thể đọc/ghi dữ liệu lưu của trình duyệt. Hãy dùng bản sao JSON hoặc xóa bản lưu cũ nếu muốn.':'Chưa lưu. Dữ liệu sẽ mất khi đóng hoặc tải lại trang, trừ khi mẹ bật lưu hoặc tải bản sao.';
+ renderSafety();
 }
 function changed(){syncStorage();render();}
 function renderSummary(){
@@ -157,18 +188,28 @@ $('share-due').addEventListener('change',()=>{
   autoDue='';shareDirty=false;refreshJournalDue();
  }
 });
-window.addEventListener('pageshow',refreshJournalDue);
-window.addEventListener('storage',e=>{if(e.key===STORE_KEY||e.key===null)refreshJournalDue();});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshJournalDue();});
+window.addEventListener('pageshow',()=>{pullStored();refreshJournalDue();});
+window.addEventListener('storage',e=>{if(e.key===STORAGE_KEY||e.key===null)pullStored();if(e.key===BACKUP_KEY)renderSafety();if(e.key===STORE_KEY||e.key===null)refreshJournalDue();});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){pullStored();refreshJournalDue();}});
+for(const type of ['submit','change'])document.addEventListener(type,pullStored,true);
+document.addEventListener('click',ev=>{if(ev.target.closest?.('button'))pullStored();},true);
+window.addEventListener('beforeunload',ev=>{if(unsaved()){ev.preventDefault();ev.returnValue='';}});
 
 $('persist').addEventListener('change',()=>{
  if($('persist').checked){
   if(!confirm('Lưu thông tin sức khỏe trên trình duyệt này? Dữ liệu không được ứng dụng mã hóa. Không bật trên thiết bị dùng chung.')){$('persist').checked=false;return;}
   if(storageBlocked&&!confirm('Có thể đang có bản lưu cũ không hợp lệ. Ghi đè bản lưu đó bằng sổ hiện tại?')){$('persist').checked=false;return;}
-  persistent=true;syncStorage();
+  let stored=null;try{stored=readStored().journal;}catch{}
+  if(stored&&JSON.stringify(stored)!==JSON.stringify(state)){
+   const merged=mergeJournals(stored,state);
+   if(!merged){$('persist').checked=false;inform('Trình duyệt đã có một sổ khác và hai sổ gộp lại vượt giới hạn. Hãy tải bản sao nội dung đang mở, rồi tải lại trang.');return;}
+   state=merged;$('journal-due').value=state.due;inform('Đã gộp với sổ đang lưu sẵn trên trình duyệt này. Mẹ kiểm tra lại lịch sử ghi nhận và ngày dự sinh.');
+  }
+  persistent=true;changed();
+  if(persistent){navigator.storage?.persist?.().catch(()=>{});for(const id of ['record-saved','appointment-saved'])if(!$(id).hidden)tell(id,'Đã lưu sổ trên trình duyệt này.');}
  }else{
   if(!confirm('Tắt lưu lâu dài và xóa bản lưu trên thiết bị? Sổ đang mở vẫn còn đến khi đóng/tải lại trang.')){$('persist').checked=true;return;}
-  persistent=false;try{localStorage.removeItem(STORAGE_KEY);storageBlocked=false;}catch{storageBlocked=true;inform('Không thể xóa bộ nhớ trình duyệt. Kiểm tra cài đặt dữ liệu trang web trên thiết bị.');}syncStorage();
+  persistent=false;lastRaw=null;for(const id of ['record-saved','appointment-saved'])$(id).hidden=true;try{localStorage.removeItem(STORAGE_KEY);localStorage.removeItem(BACKUP_KEY);storageBlocked=false;}catch{storageBlocked=true;inform('Không thể xóa bộ nhớ trình duyệt. Kiểm tra cài đặt dữ liệu trang web trên thiết bị.');}syncStorage();
  }
 });
 $('due-form').addEventListener('submit',ev=>{ev.preventDefault();const v=$('journal-due').value;
@@ -192,7 +233,7 @@ $('clear-due').addEventListener('click',()=>{
 });
 const recordKeys=['date','kind','weeks','days','efw','method','sys','dia','weight','note','next'];
 function resetRecord(){
- editingRecord=null;$('record-form').reset();$('record-date').value=iso(today());$('record-title').textContent='Thêm lần ghi nhận';$('record-submit').textContent='Lưu lần ghi nhận';$('record-cancel').hidden=true;showError('record-error');
+ editingRecord=null;$('record-form').reset();$('record-date').value=iso(today());$('record-title').textContent='Thêm lần ghi nhận';$('record-submit').textContent='Thêm vào sổ';$('record-cancel').hidden=true;showError('record-error');
 }
 $('record-date').max=iso(today());
 $('suggest-age').addEventListener('click',()=>{
@@ -205,8 +246,8 @@ $('record-form').addEventListener('submit',ev=>{
  const raw={id:editingRecord??makeId()};for(const k of recordKeys)raw[k]=$('record-'+k).value;
  const result=validateRecord(raw);if(result.error){showError('record-error',result.error);return;}
  if(!editingRecord&&state.records.length>=500){showError('record-error','Sổ đã đủ 500 lần ghi nhận. Hãy tải bản sao hoặc xóa mục không cần.');return;}
- if(editingRecord)state.records=state.records.map(r=>r.id===editingRecord?result.record:r);else state.records.push(result.record);
- const newRecord=result.record;resetRecord();changed();inform('Đã lưu lần ghi nhận ngày '+dateLabel(newRecord.date)+'.');
+ if(editingRecord&&state.records.some(r=>r.id===editingRecord))state.records=state.records.map(r=>r.id===editingRecord?result.record:r);else state.records.push(result.record);
+ const newRecord=result.record;resetRecord();changed();tell('record-saved','Đã thêm lần ghi nhận ngày '+dateLabel(newRecord.date)+'.'+savedNote());
 });
 $('record-cancel').addEventListener('click',resetRecord);
 $('record-list').addEventListener('click',ev=>{
@@ -214,7 +255,7 @@ $('record-list').addEventListener('click',ev=>{
  if(edit){const r=state.records.find(x=>x.id===edit.dataset.editRecord);if(!r)return;editingRecord=r.id;
   const data={...r,weeks:r.age===null?'':Math.floor(r.age/7),days:r.age===null?0:r.age%7};
   for(const k of recordKeys)$('record-'+k).value=data[k]??'';
-  $('record-title').textContent='Chỉnh sửa lần ghi nhận';$('record-submit').textContent='Lưu thay đổi';$('record-cancel').hidden=false;showError('record-error');$('record-form').scrollIntoView({block:'start'});$('record-date').focus({preventScroll:true});
+  $('record-title').textContent='Chỉnh sửa lần ghi nhận';$('record-submit').textContent='Cập nhật';$('record-cancel').hidden=false;showError('record-error');$('record-form').scrollIntoView({block:'start'});$('record-date').focus({preventScroll:true});
  }else if(del){const id=del.dataset.deleteRecord;if(confirm('Xóa lần ghi nhận này khỏi sổ?')){state.records=state.records.filter(x=>x.id!==id);if(editingRecord===id)resetRecord();changed();inform('Đã xóa lần ghi nhận.');}}
 });
 $('growth-standard').addEventListener('change',renderCharts);
@@ -225,8 +266,8 @@ $('appointment-form').addEventListener('submit',ev=>{
  const res=validateAppointment({id:editingAppointment??makeId(),date:$('appointment-date').value,time:$('appointment-time').value,title:$('appointment-name').value,done:old?.done??false});
  if(res.error){showError('appointment-error',res.error);return;}
  if(!editingAppointment&&state.appointments.length>=300){showError('appointment-error','Sổ đã đủ 300 lịch hẹn. Tải bản sao hoặc xóa mục cũ.');return;}
- if(editingAppointment)state.appointments=state.appointments.map(a=>a.id===editingAppointment?res.appointment:a);else state.appointments.push(res.appointment);
- resetAppointment();changed();inform('Đã lưu lịch. Mẹ có thể tải tệp lịch để tự thêm vào điện thoại.');
+ if(editingAppointment&&state.appointments.some(a=>a.id===editingAppointment))state.appointments=state.appointments.map(a=>a.id===editingAppointment?res.appointment:a);else state.appointments.push(res.appointment);
+ resetAppointment();changed();tell('appointment-saved','Đã thêm lịch vào sổ.'+savedNote()+' Mẹ có thể tải tệp lịch để tự thêm vào điện thoại.');
 });
 $('appointment-cancel').addEventListener('click',resetAppointment);
 function download(content,name,mime){
@@ -240,7 +281,14 @@ $('appointment-list').addEventListener('click',ev=>{
 });
 $('appointment-list').addEventListener('change',ev=>{const box=ev.target.closest('input[data-appointment-done]');if(!box)return;const a=state.appointments.find(x=>x.id===box.dataset.appointmentDone);if(a){a.done=box.checked;const id=a.id;changed();$('appointment-list').querySelector('[data-appointment-done="'+id+'"]')?.focus({preventScroll:true});}});
 $('checklist-items').addEventListener('change',ev=>{const box=ev.target.closest('input[data-bag]');if(!box)return;const id=box.dataset.bag;if(box.checked&&!state.checks.includes(id))state.checks.push(id);if(!box.checked)state.checks=state.checks.filter(x=>x!==id);syncStorage();renderChecklist();$('checklist-items').querySelector('[data-bag="'+id+'"]')?.focus({preventScroll:true});});
-$('export-data').addEventListener('click',()=>{if(confirm('Tệp JSON chứa dữ liệu sức khỏe của mẹ. Chỉ tải xuống thiết bị an toàn. Tiếp tục?')){download(JSON.stringify(state,null,2),'so-theo-doi-thai-ky.json','application/json');inform('Đã yêu cầu tải bản sao JSON. Hãy giữ riêng tư.');}});
+function exportCopy(){
+ if(!confirm('Tệp JSON chứa dữ liệu sức khỏe của mẹ. Chỉ tải xuống thiết bị an toàn. Tiếp tục?'))return;
+ download(JSON.stringify(state,null,2),'so-theo-doi-thai-ky-'+iso(today())+'.json','application/json');
+ safeCopy=JSON.stringify(state);if(persistent)try{localStorage.setItem(BACKUP_KEY,String(Date.now()));}catch{}
+ renderSafety();inform('Đã yêu cầu tải bản sao. Kiểm tra tệp trong mục Tải về và giữ riêng tư.');
+}
+for(const b of document.querySelectorAll('#export-data,[data-export]'))b.addEventListener('click',exportCopy);
+for(const b of document.querySelectorAll('[data-save-now]'))b.addEventListener('click',()=>$('persist').click());
 $('choose-import').addEventListener('click',()=>$('import-data').click());
 $('import-data').addEventListener('change',async ev=>{
  const f=ev.target.files[0];if(!f)return;
@@ -252,7 +300,7 @@ $('clear-data').addEventListener('click',()=>{
  if(!confirm('Bắt đầu thai kỳ mới hoặc xóa toàn bộ sổ? Sẽ xóa lần khám, lịch hẹn, checklist và ngày dự sinh dùng chung trên trình duyệt. Hãy tải bản sao trước nếu muốn giữ hồ sơ cũ. Không thể khôi phục nếu chưa có bản sao.'))return;
  if(!forgetDue(sharedStorage)){inform('Không thể xóa ngày dự sinh dùng chung. Chưa xóa sổ; hãy kiểm tra bộ nhớ trình duyệt.');return;}
  autoDue='';dueDirty=false;shareDirty=false;
- state=emptyJournal();if($('care-stage'))$('care-stage').value='auto';persistent=false;$('persist').checked=false;$('journal-due').value='';try{localStorage.removeItem(STORAGE_KEY);storageBlocked=false;}catch{storageBlocked=true;}
+ state=emptyJournal();if($('care-stage'))$('care-stage').value='auto';persistent=false;lastRaw=null;for(const id of ['record-saved','appointment-saved'])$(id).hidden=true;$('persist').checked=false;$('journal-due').value='';try{localStorage.removeItem(STORAGE_KEY);localStorage.removeItem(BACKUP_KEY);storageBlocked=false;}catch{storageBlocked=true;}
  resetRecord();resetAppointment();changed();refreshJournalDue();inform(storageBlocked?'Đã xóa dữ liệu đang mở, nhưng không thể xác nhận xóa bản lưu trình duyệt. Kiểm tra cài đặt dữ liệu trang web.':'Đã xóa toàn bộ sổ và tắt lưu trên trình duyệt.');
 });
-resetRecord();resetAppointment();syncStorage();refreshJournalDue();
+resetRecord();resetAppointment();syncStorage();refreshJournalDue();if(persistent)navigator.storage?.persist?.().catch(()=>{});

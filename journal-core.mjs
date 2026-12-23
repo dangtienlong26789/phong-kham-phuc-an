@@ -55,6 +55,15 @@ export function validateJournal(data,today=localToday()){
  const careChecks=validateCareChecks(data.careChecks);if(careChecks===null)return null;
  return {version:1,due:data.due,records,appointments,checks:[...new Set(data.checks)],careChecks};
 }
+export function hasJournalContent(s){return !!(s.records.length||s.appointments.length||s.checks.length||s.careChecks.length);}
+// Gộp hai bản sổ cùng trình duyệt: giữ mọi mục của cả hai, mục trùng mã lấy theo bản đang mở. Trả null nếu vượt giới hạn.
+export function mergeJournals(stored,current){
+ const join=(a,b)=>{const m=new Map(a.map(x=>[x.id,x]));for(const x of b)m.set(x.id,x);return [...m.values()];};
+ const records=join(stored.records,current.records),appointments=join(stored.appointments,current.appointments);
+ if(records.length>500||appointments.length>300)return null;
+ return {version:1,due:current.due||stored.due,records,appointments,checks:[...new Set([...stored.checks,...current.checks])],careChecks:[...new Set([...stored.careChecks,...current.careChecks])]};
+}
+export function backupAge(at,now=Date.now()){const n=Number(at);return Number.isFinite(n)&&n>0&&n<=now?Math.floor((now-n)/864e5):null;}
 export function growthAssessment(item,standard){
  if(!standards.some(s=>s.id===standard)||item.efw===null||item.age===null)return {reason:'Chưa đủ số đo.'};
  const ref=reference(standard,'EFW',Math.floor(item.age/7),item.age%7);

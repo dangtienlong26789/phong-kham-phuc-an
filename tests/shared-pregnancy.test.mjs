@@ -27,6 +27,6 @@ assert.equal(journalDueDecision(emptyJournal(),{status:'unavailable'}).kind,'non
 for(const f of ['../dist/so-theo-doi.html','../content/journal-template.html']){
  const html=readFileSync(new URL(f,import.meta.url),'utf8');
  for(const id of ['share-due','shared-due-status','journal-reading','journal-reading-links','clear-data'])assert.equal(html.split('id="'+id+'"').length,2,id);
- assert.match(html,/journal\.mjs\?v=4[cd]/);
+ assert.match(html,/journal\.mjs\?v=4[c-e]/);
 }
 console.log('PASS: shared date adoption, old history conflict, consent removal, bad storage, daily age, curated reading and UI integrity.');

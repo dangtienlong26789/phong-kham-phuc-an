@@ -39,3 +39,11 @@
 .visit-milestone p{margin:.3rem 0;overflow-wrap:anywhere}
 .visit-milestone a{font-weight:650}
 @media(max-width:760px){.visit-plan-grid{grid-template-columns:1fr}.visit-actions .button{flex:1 1 100%;text-align:center}}
+
+/* 4E: unsaved-data notice and backup reminder. */
+.save-notice{padding:.9rem 1rem;border:1px solid var(--warning-border,#e6c59b);border-radius:12px;background:#fff7e8;color:#6b4310;margin-top:.9rem}
+.save-notice[hidden]{display:none}
+.save-notice p,.privacy-card .save-notice p{color:inherit;font-size:.94rem;line-height:1.55;margin:0}
+.save-notice>div{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.7rem}
+.save-notice .button{min-height:44px;padding:.6rem 1rem;font-size:.92rem}
+@media(max-width:600px){.save-notice .button{flex:1 1 100%}}

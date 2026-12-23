@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {parseDate} from '../dist/pregnancy-core.mjs';
-import {emptyJournal,ageFromDue,validateRecord,validateJournal,validateAppointment,growthAssessment,rankText,bpLevel,upcoming,overdue,createCalendarEvent,checkIds} from '../dist/journal-core.mjs';
+import {emptyJournal,ageFromDue,validateRecord,validateJournal,validateAppointment,growthAssessment,rankText,bpLevel,upcoming,overdue,createCalendarEvent,checkIds,hasJournalContent,mergeJournals,backupAge} from '../dist/journal-core.mjs';
 import {growthChart,measurementChart} from '../dist/journal-charts.mjs';
 const day=parseDate('2026-12-09');
 const base={id:'r1',date:'2026-12-09',kind:'Siêu âm',weeks:32,days:0,efw:1600,method:'hadlock3',sys:120,dia:80,weight:'62,5',note:'test',next:''};
@@ -15,4 +15,6 @@ const s={...emptyJournal(),due:'2027-02-03',records:[r],appointments:[h],checks:
 const ics=createCalendarEvent(h,new Date('2026-12-09T00:00:00Z'));assert.match(ics,/DTSTART:20261216T103000/);assert.match(ics,/TRIGGER:-P1D/);assert.ok(!ics.includes(h.title));assert.match(createCalendarEvent(past),/DTEND;VALUE=DATE:20261202/);
 const chart=growthChart([r],'nichd');assert.match(chart,/P10 tham chiếu/);assert.match(chart,/EFW phù hợp công thức/);assert.doesNotMatch(chart,/NaN|Infinity/);const outside=growthChart([{...r,age:70}],'ig');assert.match(outside,/ngoài phạm vi/);assert.doesNotMatch(outside,/P10 tham chiếu/);
 for(const kind of ['bp','weight']){const chart=measurementChart([r],kind);assert.match(chart,/<svg/);assert.doesNotMatch(chart,/NaN|Infinity/);}
+const other={...emptyJournal(),records:[{...r,note:'old'},{...r,id:'r2'}],checks:[checkIds[1]]},merged=mergeJournals(other,s);assert.deepEqual(merged.records.map(x=>x.id),['r1','r2']);assert.equal(merged.records[0].note,'test');assert.equal(merged.checks.length,2);assert.equal(merged.due,s.due);assert.ok(validateJournal(merged,day));
+assert.equal(mergeJournals({...emptyJournal(),records:Array.from({length:500},(_,i)=>({...r,id:'x'+i}))},s),null);assert.equal(hasJournalContent(emptyJournal()),false);assert.equal(hasJournalContent(s),true);assert.equal(backupAge(null),null);assert.equal(backupAge(1,1+8*864e5),8);
 console.log('PASS: validated records, dating, compatible reference and rank, bounds, BP flags, appointment dates, import schema, checklist, private calendar file and graph data.');
