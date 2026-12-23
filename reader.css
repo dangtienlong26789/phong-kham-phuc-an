@@ -76,3 +76,7 @@ body .article-sources:target{background:#eef7f2;border-radius:14px;padding:1rem}
 @media(max-width:650px){body .site-search-row input{min-width:0}body .site-search-row{max-width:100%}body .header nav .nav-booking{display:none}}
 .article-sources .editor-note{font-size:.92rem;color:#425e55}
 @media(max-width:650px){body .site-search-row input{font-size:16px}}
+.footer-clinic{display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;padding:1.3rem 0 1rem;border-bottom:1px solid #b5cfc4;font-style:normal;font-size:.95rem;line-height:1.6}
+.footer-clinic strong{flex-basis:100%;color:var(--ink)}
+.footer-clinic a{color:inherit;font-weight:650;text-decoration:underline;text-underline-offset:.24em}
+@media(max-width:650px){.footer-clinic{flex-direction:column}.footer-clinic a{display:inline-block;padding:.3rem 0}}

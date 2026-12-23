@@ -7,7 +7,7 @@ const clinic=origin+'/phong-kham-phuc-an.html';
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 const json=s=>JSON.stringify(s).replace(/</g,'\\u003c');
 export const metadata={
- 'index.html':{title:'Đồng hành cùng mẹ và bé | Bác sĩ Đặng Tiến Long',description:'Cẩm nang thai kỳ của bác sĩ Đặng Tiến Long: tính tuổi thai, lịch khám, siêu âm, kiến thức chăm sóc mẹ và bé; đặt lịch Phòng khám Phúc An.'},
+ 'index.html':{title:'Đồng hành cùng mẹ và bé | Bác sĩ sản phụ khoa Đặng Tiến Long, Hà Đông',description:'Cẩm nang thai kỳ của bác sĩ Đặng Tiến Long, Phòng khám Sản phụ khoa Phúc An, 293 Quang Trung, Hà Đông, Hà Nội: tính tuổi thai, lịch khám và đặt lịch.'},
  'phong-kham-phuc-an.html':{title:'Bác sĩ Đặng Tiến Long – Phòng khám Phúc An, Hà Đông',description:'ThS. BSCKII Đặng Tiến Long – Phòng khám Sản phụ khoa Phúc An, 293 Quang Trung, Hà Đông, Hà Nội. Xem lịch làm việc, dịch vụ và đặt lịch khám trực tuyến.'},
  'kien-thuc.html':{title:'Kiến thức thai kỳ và sau sinh | Đồng hành cùng mẹ và bé',description:'Thư viện kiến thức của bác sĩ Đặng Tiến Long: chuẩn bị mang thai, chăm sóc từng quý thai kỳ, siêu âm, sau sinh và trẻ sơ sinh.'}
 };

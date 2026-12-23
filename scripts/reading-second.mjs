@@ -11,7 +11,7 @@ export const second={...third,...fourth,...fifth,...sixth,...seventh,...eighth,.
  quick:['Muốn tránh thủ thuật trong buồng tử cung? Mẹ có thể hỏi về que cấy.','Muốn tránh hormone? Vòng đồng là một lựa chọn, nhưng có thể làm kinh nhiều hơn.','Nếu kinh vốn nhiều hoặc đau, hãy hỏi bác sĩ về vòng nội tiết.'],
  groups:['Chọn tiêu chí để so sánh ba phương pháp'],
  myth:'Phải chờ hết hạn mới được tháo?',truth:'Khi muốn có thai hoặc muốn đổi phương pháp, mẹ có thể hẹn tháo sớm. Nếu chưa muốn có thai, hãy bàn kế hoạch chuyển đổi trước ngày tháo.',
- faq:[['Ba phương pháp có hiệu quả ra sao?',4],['Que cấy phù hợp với ai?',0,1,'a0'],['Vòng đồng có ảnh hưởng đến kỳ kinh?',2],['Vòng nội tiết Mirena có ưu điểm gì?',3],['Đang cho bú có thể đặt vòng hoặc cấy que không?','a1'],['Cần kiểm tra gì trước thủ thuật?','a2'],['Khi nào cần dùng thêm bao cao su?','a3'],['Đặt, tháo và kiểm tra lại thế nào?','a4']],
+ faq:[['Ba phương pháp có hiệu quả ra sao?',4],['Que cấy phù hợp với ai?',0,1,'a0'],['Vòng đồng có ảnh hưởng đến kỳ kinh?',2],['Vòng nội tiết có ưu và nhược điểm gì?',3],['Đang cho bú có thể đặt vòng hoặc cấy que không?','a1'],['Cần kiểm tra gì trước thủ thuật?','a2'],['Khi nào cần dùng thêm bao cao su?','a3'],['Đặt, tháo và kiểm tra lại thế nào?','a4']],
  end:['Nói rõ mong muốn về kinh nguyệt và kế hoạch sinh con.','Mang danh sách thuốc đang dùng đi tư vấn.','Ghi lại tên sản phẩm, ngày đặt và hạn thay.']},
 'tram-cam-sau-sinh':{
  intro:'Khi quá mệt để tự xoay xở, mẹ có thể nhờ ai?',

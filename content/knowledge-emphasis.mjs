@@ -29,7 +29,7 @@ export const keyPhrases={
  'cum-va-sot-thai-ky':['oseltamivir','paracetamol','không chờ','không tự'],
  'kieng-khem-dan-gian':['bằng chứng','không cần','không tự','ăn chín','không có cơ sở'],
  'chuan-bi-do-di-sinh-ha-noi':['Khoa Thường','Khoa Dịch vụ','giấy tờ','bảo hiểm'],
- 'tranh-thai-dai-han':['Implanon NXT','etonogestrel','vòng đồng','Mirena','không bảo vệ'],
+ 'tranh-thai-dai-han':['etonogestrel','vòng đồng','vòng nội tiết','không bảo vệ'],
  'lich-tiem-truoc-mang-thai':['vaccine sống','rubella','thủy đậu','trước mang thai'],
  'lich-tiem-thai-ky':['vaccine cúm','Tdap','RSV','vaccine sống'],
  'kham-tien-hon-nhan':['cả hai','thalassemia','viêm gan B','xét nghiệm'],
