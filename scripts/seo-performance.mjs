@@ -49,7 +49,7 @@ export function optimizePage(html,file){
  return html.replace(schemaTag,'<script type="application/ld+json" data-site-seo>'+json(schema)+'</script>');
 }
 export function optimizeSitemap(s){
- return s.replace(/(<loc>https:\/\/dangtienlong\.vn\/(?:kien-thuc\.html)?<\/loc><lastmod>)[^<]+(<\/lastmod>)/g,(_,start,end)=>start+'2026-12-19'+end);
+ return s.replace(/(<loc>https:\/\/dangtienlong\.vn\/(?:kien-thuc\.html)?<\/loc><lastmod>)[^<]+(<\/lastmod>)/g,(_,start,end)=>start+'2026-12-24'+end);
 }
 export function applySeoPerformance(){
  for(const file of Object.keys(metadata)){

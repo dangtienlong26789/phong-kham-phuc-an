@@ -14,6 +14,7 @@ const symptoms=[
  ['Buồn nôn, nôn nghén','nghen'],['Thai máy thay đổi','thai-may'],
  ['Nghi rỉ ối','ri-oi'],['Đau đầu','dau-dau-khi-mang-thai'],
  ['Phù chân','phu-chan-cuoi-thai-ky'],['Sốt hoặc cúm','cum-va-sot-thai-ky'],
+ ['Cảm lạnh, sổ mũi','cam-lanh-khi-mang-thai'],['Ho, đau họng','ho-dau-hong-khi-mang-thai'],
  ['Khí hư khi mang thai','viem-am-dao-thai-ky'],['Tiểu buốt','tieu-buot'],
  ['Khí hư, ngứa ngoài thai kỳ','khi-hu-ngua-am-dao'],['Kinh nguyệt bất thường','rong-kinh-ra-mau-bat-thuong']
 ];

@@ -1,4 +1,5 @@
 import {commonArticles,commonSources} from './common-questions.mjs';
+import {winterArticles,winterSources} from './winter.mjs';
 import {gynArticles,gynSources} from './gynecology.mjs';
 import {followupArticles,followupSources} from './art-followup.mjs';
 import {breastfeedingArticles,breastfeedingSources,breastfeedingGuides} from './breastfeeding.mjs';
@@ -29,7 +30,7 @@ export const categories=[
  {id:'chuyen-da',name:'Chuyển dạ và sinh con',icon:'heart',desc:'Chuẩn bị vào viện, giảm đau và hiểu các lựa chọn khi sinh'}
 ];
 export const sources={
- ...earlySources,...prenatalSources,...laborBirthSources,...newbornSources,...breastfeedingSources,...preconceptionSources,...infertilitySources,...artSources,...followupSources,...gynSources,...commonSources,
+ ...earlySources,...prenatalSources,...laborBirthSources,...newbornSources,...breastfeedingSources,...preconceptionSources,...infertilitySources,...artSources,...followupSources,...gynSources,...commonSources,...winterSources,
  vmISUOG:{title:'ISUOG · Thông tin cho thai phụ về giãn não thất thai nhi',url:'https://www.isuog.org/clinical-resources/patient-information-series/patient-information-pregnancy-conditions/brain/ventriculomegaly.html'},
  vmSMFM:{title:'SMFM Consult Series #45 · Chẩn đoán và xử trí giãn não thất nhẹ',url:'https://publications.smfm.org/publications/256-society-for-maternal-fetal-medicine-consult-series-45/'},
  vmISUOGGuideline:{title:'ISUOG · Hướng dẫn siêu âm hệ thần kinh trung ương thai nhi',url:'https://isuog.org/static/c5e79c3a-248e-4bf4-8c195701279b6c05/ISUOG-Practice-Guidelines-CNS-part-1-targeted-neurosonography.pdf'},
@@ -463,7 +464,7 @@ export const articles=[
  'Paracetamol đơn chất là lựa chọn hạ sốt ưu tiên trong thai kỳ khi cần. Người lớn từ 50 kg không có bệnh gan, dị ứng hay chống chỉ định: có thể dùng 500–1.000 mg/lần, bắt đầu bằng liều thấp có hiệu quả, cách nhau ít nhất 4 giờ (thường 4–6 giờ), không quá 4 lần và 3.000 mg trong 24 giờ khi tự chăm sóc trước đánh giá. Dùng ngắn nhất có thể, không vượt liều trên nhãn hoặc đơn bác sĩ. Nếu dưới 50 kg, bệnh gan/thận, suy dinh dưỡng hoặc đang dùng thuốc khác, hỏi bác sĩ/dược sĩ về liều phù hợp. Không tự tăng liều nếu sốt chưa hạ.',
  'Kiểm tra thành phần thuốc cảm, thuốc ho, viên sủi và thuốc phối hợp để tránh uống trùng paracetamol (acetaminophen). Không tự dùng ibuprofen, diclofenac, naproxen hoặc aspirin liều hạ sốt; đặc biệt NSAID từ tuần 20 có thể gây thiểu ối và từ khoảng tuần 30 có nguy cơ ảnh hưởng tim thai. Không tự ngừng aspirin liều thấp đã được kê dự phòng tiền sản giật.',
  'Không tự uống kháng sinh, corticoid, thuốc cảm phối hợp hoặc thảo dược. Kháng sinh không điều trị virus cúm. Đeo khẩu trang, rửa tay, thông khí phòng và tránh tiếp xúc gần người khác khi đang bệnh. Theo dõi thai máy khi đã cảm nhận thường xuyên.'],
- 'Đi khám ngay khi nhiệt độ từ 38°C, kể cả đã uống thuốc và hạ sốt. Nếu khó thở, đau ngực, tím tái, lú lẫn, ngất, không uống được, tiểu rất ít, sốt cao từ 39°C hoặc sốt không giảm/tái phát, đau bụng nhiều, ra máu, rỉ ối hoặc thai máy giảm, đến bệnh viện ngay; gọi cấp cứu 115 nếu có biểu hiện nguy kịch. Không tự lái xe khi mệt nhiều. Sốt không mặc định là cúm: cần loại trừ viêm phổi, nhiễm khuẩn tiết niệu, sốt xuất huyết và nguyên nhân khác tùy triệu chứng.',['fluPregCDC','fluTreatmentCDC','fluDoseCDC','maternalWarnings','paracetamolNHS','painUKTIS','nsaidFDA'],'cúm influenza cúm a cúm b sốt cao 38 38.5 39 hạ sốt paracetamol acetaminophen tamiflu oseltamivir ho đau họng rét run sốt xuất huyết',true,['vaccine-cum','thuoc','ngo-doc-thuc-pham']),
+ 'Đi khám ngay khi nhiệt độ từ 38°C, kể cả đã uống thuốc và hạ sốt. Nếu khó thở, đau ngực, tím tái, lú lẫn, ngất, không uống được, tiểu rất ít, sốt cao từ 39°C hoặc sốt không giảm/tái phát, đau bụng nhiều, ra máu, rỉ ối hoặc thai máy giảm, đến bệnh viện ngay; gọi cấp cứu 115 nếu có biểu hiện nguy kịch. Không tự lái xe khi mệt nhiều. Sốt không mặc định là cúm: cần loại trừ viêm phổi, nhiễm khuẩn tiết niệu, sốt xuất huyết và nguyên nhân khác tùy triệu chứng.',['fluPregCDC','fluTreatmentCDC','fluDoseCDC','maternalWarnings','paracetamolNHS','painUKTIS','nsaidFDA'],'cúm influenza cúm a cúm b sốt cao 38 38.5 39 hạ sốt paracetamol acetaminophen tamiflu oseltamivir ho đau họng rét run sốt xuất huyết',true,['cam-lanh-khi-mang-thai','thuoc-cam-thuoc-ho-khi-mang-thai','vaccine-cum','thuoc','ngo-doc-thuc-pham']),
 
  A('kieng-khem-dan-gian','dinh-duong',['all'],'Các quan niệm kiêng khem dân gian của mẹ bầu Việt Nam – Góc nhìn y khoa','Rau ngót, dứa, đu đủ, nước dừa, hải sản, đi lại, quan hệ vợ chồng… Mẹ có thực sự phải kiêng? Cùng phân biệt kinh nghiệm truyền miệng và nguy cơ y khoa.',
  ['Những lời dặn của ông bà thường xuất phát từ mong muốn bảo vệ mẹ và bé. Tuy nhiên, không phải quan niệm nào cũng được chứng minh bằng nghiên cứu trên người. Không cần kiêng tất cả thực phẩm được gọi là nóng, lạnh, tanh hay độc theo dân gian.',
@@ -706,6 +707,7 @@ export const articles=[
  ...followupArticles,
  ...gynArticles,
  ...commonArticles,
+ ...winterArticles,
  ...early
 ];
 

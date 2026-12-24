@@ -10,6 +10,7 @@ import {services,serviceMain} from '../content/service-pages.mjs';
 import {articleTitle} from '../content/page-titles.mjs';
 import {applySiteFoundation} from './site-foundation.mjs';
 import {buildSearchIndex} from './search-index.mjs';
+import {buildWinter} from './winter-page.mjs';
 import {relatedArticles} from './related.mjs';
 
 const root=new URL('../',import.meta.url);
@@ -92,6 +93,7 @@ library=library.replace('</head>',prenatalGroupStyle+newbornStyle+breastfeedingS
 
 const clusters='<section class="section"><div class="section-head"><p class="kicker">Đọc theo cụm chủ đề</p><h2>Chọn nhóm kiến thức phù hợp</h2><p>Mỗi nhóm tập hợp các bài liên quan để mẹ theo dõi liền mạch.</p></div><div class="cluster-grid">'+categories.map(c=>'<a class="cluster-card" href="./chu-de/'+esc(c.id)+'.html"><strong>'+esc(c.name)+'</strong><span>'+esc(c.desc)+'</span><small>'+articles.filter(a=>a.cat===c.id).length+' bài viết</small></a>').join('')+'</div></section>';
 library=library.replace('<section class="section quick-read"><div class="section-head"><p class="kicker">Chuẩn bị cho hành trình làm cha mẹ</p>',earlyLinks+newbornIndex(articles,esc)+breastfeedingIndex(articles,esc)+prenatalLinks+clusters+'<section class="section quick-read"><div class="section-head"><p class="kicker">Chuẩn bị cho hành trình làm cha mẹ</p>');
+writeFileSync(new URL('mua-dong.html',dist),buildWinter(rawHeader,rawFooter));
 const searchVersion=buildSearchIndex();
 library=library.replace('src="./knowledge.mjs?v=34"','src="./knowledge.mjs?v=35"').replace('<main class="shell knowledge">','<main class="shell knowledge" data-search-version="'+searchVersion+'">');
 writeFileSync(new URL('kien-thuc.html',dist),library);

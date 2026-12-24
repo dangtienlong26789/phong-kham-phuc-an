@@ -5,7 +5,7 @@ import {readFileSync} from 'node:fs';
 const ids=new Set(articles.map(a=>a.id));
 assert.equal(ids.size,articles.length);
 assert.equal(categories.length,14);
-assert.equal(articles.length,287);
+assert.equal(articles.length,290);
 for(const a of articles){
  assert.match(a.id,/^[a-z0-9-]+$/);
  assert.ok(categories.some(c=>c.id===a.cat));
@@ -133,7 +133,7 @@ for(const [i,q] of ['do mo da gay','xuong mui','EIF','ruot tang am','UTD','CPC']
 for(const a of articles.filter(x=>x.extra)){
  const html=readFileSync('dist/bai-viet/'+a.id+'.html','utf8');
  for(const token of ['Mẹ đọc nhanh trong 30 giây',a.extra.url,a.extra.myth,...a.extra.questions.flat()])assert.ok(html.includes(token),a.id+' '+token);
- assert.equal(html.match(/<summary>/g).length,1+a.faq.length+a.extra.questions.length);
+ assert.equal(html.match(/<summary>/g).length,1+(a.extra.open?0:a.faq.length)+a.extra.questions.length);
  for(const id of ['buoc-tiep','doc-phieu','hoi-dap','ghi-nho'])assert.ok(html.includes('href="#'+id+'"')&&html.includes('id="'+id+'"'));
  assert.equal(html.split('Mẹ đọc nhanh trong 30 giây').length,2);
  assert.ok(html.includes(a.extra.caption));

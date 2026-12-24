@@ -9,6 +9,7 @@ Website chính thức: https://dangtienlong.vn (GitHub Pages, tên miền khai b
 - Thư viện kiến thức, sổ theo dõi thai kỳ, cẩm nang đi sinh và sau sinh.
 - Hướng dẫn đếm cử động thai và theo dõi đường huyết thai kỳ.
 - Giới thiệu ThS. BSCKII Đặng Tiến Long, học vấn, quá trình công tác, hình ảnh nghề nghiệp, cảm nhận ẩn danh, phòng khám, liên hệ Zalo 09423 96669, thông tin và quy định đặt lịch qua Google Calendar.
+- Cụm bài mùa đông: ba bài trong `content/winter.mjs` và trang tổng hợp `mua-dong.html`.
 - Bốn trang dịch vụ (`dich-vu/`): nội dung nằm trong `content/service-pages.mjs`.
 
 Đường dẫn nội bộ đều tương đối; riêng `404.html` dùng `<base href="/">` vì có thể hiện ở mọi địa chỉ. Dữ liệu sức khỏe chỉ được xử lý trong trình duyệt; tùy chọn lưu cục bộ không đồng bộ giữa thiết bị hoặc địa chỉ website. Trang web chỉ cung cấp thông tin tham khảo, không thay thế thăm khám.
@@ -19,10 +20,11 @@ Nhánh `main` chứa các trang HTML, CSS, MJS và ảnh phục vụ GitHub Page
 - Chỉnh sửa `index.html`, `bach-phan-vi.html` và tệp CSS/MJS tương ứng.
 - Với các trang sinh tự động, chỉnh mẫu trong `content/` và chạy:
   ```sh
-  node scripts/build-knowledge.mjs
   node scripts/build-journal.mjs
   node scripts/build-practice.mjs
   node scripts/build-clinic.mjs
+  node scripts/build-knowledge.mjs
+  node scripts/build-phase2.mjs   # luôn chạy cuối, ngay sau build-knowledge
   for t in tests/*.test.mjs; do node "$t"; done
   ```
 - Chạy thử bằng máy chủ HTTP cục bộ trước khi công khai. Đẩy bản đã kiểm tra lên nhánh phục vụ GitHub Pages.

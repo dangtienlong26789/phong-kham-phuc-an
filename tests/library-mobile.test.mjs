@@ -9,7 +9,7 @@ for(let i=1;i<order.length;i++)assert.ok(library.indexOf(order[i])>library.index
 assert.equal((library.match(/class="library-topic-group"/g)||[]).length,4);
 assert.equal((library.match(/class="stage-guide-card"/g)||[]).length,8);
 const symptom=library.match(/<section class="section mobile-symptoms"[\s\S]*?<\/section>/)[0];
-assert.equal((symptom.match(/href="\.\/bai-viet\//g)||[]).length,12);
+assert.equal((symptom.match(/href="\.\/bai-viet\//g)||[]).length,14);
 for(const [,id] of symptom.matchAll(/href="\.\/bai-viet\/([^.]+)\.html"/g))assert.ok(articles.some(a=>a.id===id));
 for(const id of ['thai-ky-som','cham-soc-so-sinh','nuoi-con-bang-sua-me','sieu-am-truoc-sinh'])assert.ok(library.includes('<details class="library-collection"><summary>')&&library.includes('id="'+id+'"'));
 assert.equal((library.match(/class="knowledge-article content-card"/g)||[]).length,articles.length);

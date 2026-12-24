@@ -34,7 +34,7 @@ assert.ok(library.includes('id="goi-y-giai-doan"'));
 assert.equal((library.match(/class="knowledge-article content-card"/g)||[]).length,articles.length);
 const map=read('sitemap.xml');
 assert.equal(optimizeSitemap(map),map);
-assert.ok(map.includes('<loc>https://dangtienlong.vn/kien-thuc.html</loc><lastmod>2026-12-19</lastmod>'));
+assert.ok(map.includes('<loc>https://dangtienlong.vn/kien-thuc.html</loc><lastmod>2026-12-24</lastmod>'));
 const titles=[],descriptions=[];
 for(const file of readdirSync(new URL('bai-viet/',dist)).filter(f=>f.endsWith('.html'))){
  const h=read('bai-viet/'+file);

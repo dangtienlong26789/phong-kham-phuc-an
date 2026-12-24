@@ -1,5 +1,6 @@
 import {articles} from '../content/knowledge-data.mjs';
 const prompts={
+ 'nghet-mui-viem-mui-khi-mang-thai':['Nghẹt mũi, hắt hơi: do dị ứng, cảm lạnh hay do mang thai?','Nguyên nhân nghẹt mũi của tôi là gì?','Tôi có thể dùng loại thuốc xịt mũi nào, trong mấy ngày?','Khi nào tôi cần khám tai mũi họng?'],
  'do-mo-da-gay-tang':['NIPT nguy cơ thấp nhưng độ mờ da gáy tăng, mẹ cần hỏi gì?','Số đo này được đánh giá thế nào theo chiều dài đầu mông?','Ở tuổi thai hiện tại, gia đình còn những lựa chọn xét nghiệm nào?','Khi nào cần kiểm tra hình thái và tim thai?'],
  'xuong-mui-ngan':['Chưa thấy rõ xương mũi, mẹ cần xem thêm thông tin nào trên phiếu?','Tuổi thai và góc quan sát có ảnh hưởng đến kết quả không?','Bác sĩ có thấy dấu hiệu nào khác không?','Kết quả sàng lọc của mẹ ảnh hưởng thế nào đến bước tiếp theo?'],
  'not-tang-am-trong-tim-thai':['Chấm sáng trong tim có ảnh hưởng đến hoạt động của tim bé không?','Các cấu trúc tim đã được quan sát đầy đủ chưa?','Chấm sáng có phải là dấu hiệu duy nhất không?','Với kết quả sàng lọc của mẹ, có cần kiểm tra thêm không?'],
@@ -11,5 +12,5 @@ const prompts={
 export const ninth=Object.fromEntries(articles.filter(a=>a.extra).map(a=>{
  const [intro,...end]=prompts[a.id]??a.extra.prompts;
  const {quick,myth,answer,questions}=a.extra;
- return [a.id,{intro,end,quick,myth,truth:answer,heading:'Lưu ý khi theo dõi',faq:questions}];
+ return [a.id,{intro,end,quick,myth,truth:answer,heading:a.extra.heading||'Lưu ý khi theo dõi',faq:questions}];
 }));
