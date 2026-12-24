@@ -15,12 +15,26 @@ const tools=[
 ];
 export function policy(){
  const home=readFileSync(new URL('index.html',dist),'utf8');
- const header=home.match(/<header class="header">[\s\S]*?<\/header>/)[0].replaceAll('href="#','href="./index.html#');
+ const header=home.match(/<header class="header"[^>]*>[\s\S]*?<\/header>/)[0].replaceAll('href="#','href="./index.html#');
  const footer=home.match(/<footer class="footer">[\s\S]*?<\/footer>/)[0].replace('href="#canh-bao"','href="./index.html#canh-bao"');
  const body=readFileSync(new URL('../content/policy.html',import.meta.url),'utf8');
  writeFileSync(new URL('chinh-sach.html',dist),'<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="index, follow"><title>Thông tin y khoa và quyền riêng tư · Phúc An</title><meta name="description" content="Cách biên soạn tài liệu, phạm vi sử dụng công cụ, quyền riêng tư và cách liên hệ Phúc An."><link rel="stylesheet" href="./pregnancy.css"><link rel="stylesheet" href="./clinic.css"></head><body><a class="skip" href="#noi-dung">Đến nội dung chính</a>'+header+body+footer+'</body></html>');
 }
+// Hàng nút trên điện thoại. Trang chủ, trang tìm kiếm và trang 404 để sẵn ô tìm kiếm.
+const searchOpen=['index.html','tim-kiem.html','404.html'];
+export function compactHeader(s,file,prefix){
+ if(!s.includes('<header class="header"'))return s;
+ s=s.replace(/<div class="head-tools">[\s\S]*?<\/div>/,'').replace(/<script data-head-js>[\s\S]*?<\/script>/,'').replace(/<script type="module" src="[^"]*site-header\.mjs[^"]*"><\/script>/,'');
+ const alert=(file==='index.html'?'':prefix+'index.html')+'#canh-bao';
+ const tools='<div class="head-tools"><a class="head-alert" href="'+alert+'" aria-label="Dấu hiệu cảnh báo">Cảnh báo</a><button type="button" data-head="tim" aria-expanded="false" aria-controls="tim-toan-trang" aria-label="Tìm kiếm">'+icon('M17 10.5a6.5 6.5 0 1 1-13 0a6.5 6.5 0 0 1 13 0z M15.5 15.5 20 20')+'</button><button type="button" data-head="menu" aria-expanded="false" aria-controls="menu-chinh">'+icon('M4 7h16 M4 12h16 M4 17h16')+'Menu</button></div>';
+ return s.replace(/<header class="header"[^>]*>/,'<header class="header"'+(searchOpen.includes(file)?' data-tim-san':'')+'>')
+  .replace(/<nav (?:id="menu-chinh" )?aria-label="Điều hướng chính">/,tools+'<nav id="menu-chinh" aria-label="Điều hướng chính">')
+  .replace(/<form (?:id="tim-toan-trang" )?class="site-search shell"/,'<form id="tim-toan-trang" class="site-search shell"')
+  .replace('</head>','<script data-head-js>document.documentElement.classList.add("js")</script></head>')
+  .replace('</body>','<script type="module" src="'+prefix+'site-header.mjs?v=1"></script></body>');
+}
 export function enhance(s,file,prefix){
+ s=compactHeader(s,file,prefix);
  if(prefix==='../')s=s.replaceAll('action="./tim-kiem.html"','action="../tim-kiem.html"').replace(/href="#(thai-ky|lich-kham|canh-bao)"/g,'href="../index.html#$1"');
  if(file==='index.html'){
   if(!s.includes('href="./kien-thuc.html#thai-ky-som"'))s=s.replace('bộ lọc theo chủ đề, quý thai kỳ.</p>', 'bộ lọc theo chủ đề, quý thai kỳ.</p><p><a href="./kien-thuc.html#thai-ky-som"><strong>Thai kỳ sớm · Từ hai vạch đến lần siêu âm đầu →</strong></a></p>');
@@ -40,7 +54,7 @@ export function enhance(s,file,prefix){
   if([...early,...prenatal].some(a=>file==='bai-viet/'+a.id+'.html'))s=s.replace('Tác giả · ThS. BSCKII Đặng Tiến Long','Thư viện · Đồng hành cùng mẹ và bé');
  }
  if(file!=='index.html')s=s.replace('index.html#thai-ky">Thai kỳ của tôi</a>','index.html#thai-ky">Thai kỳ</a>');
- s=s.replace(/<link rel="stylesheet" data-reader[^>]*>/g,'').replace('</head>','<link rel="stylesheet" data-reader href="'+prefix+'reader.css?v=79"></head>');
+ s=s.replace(/<link rel="stylesheet" data-reader[^>]*>/g,'').replace('</head>','<link rel="stylesheet" data-reader href="'+prefix+'reader.css?v=80"></head>');
  s=s.replace(/<nav class="policy-links shell"[\s\S]*?<\/nav>/g,'').replace(/<nav class="care-bar"[\s\S]*?<\/nav>/g,'').replaceAll(' · Phiên bản 3.3','');
  const info=prefix+'chinh-sach.html';
  const booking=file==='phong-kham-phuc-an.html'?'#dat-lich':prefix+'phong-kham-phuc-an.html#dat-lich';

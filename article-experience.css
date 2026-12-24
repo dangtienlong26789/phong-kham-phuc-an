@@ -30,3 +30,21 @@
  .article-page .pilot nav a{padding:.6rem .35rem}
 }
 @media(max-width:1100px){.article-page [id]{scroll-margin-top:1rem!important}}
+/* Điện thoại: thu gọn đầu bài để phần “Đọc nhanh” hiện sớm hơn. */
+.article-page .pilot .instant+.readTools{margin-top:0}
+@media(max-width:650px){
+ .content-page .breadcrumbs{margin:.7rem 0;font-size:.85rem;gap:.35rem}
+ body .article-page{padding:.5rem}
+ .article-page .article-page-head{padding:.85rem .9rem;border-radius:16px}
+ .article-page .article-page-head .kicker{display:none}
+ .article-page .article-page-head h1{margin:0 0 .45rem}
+ .article-page .article-page-head .article-lead{margin:0;line-height:1.5}
+ body .article-page .article-page-meta{flex-direction:row;flex-wrap:wrap;margin-top:.55rem;gap:.1rem .7rem}
+ .article-page .article-page-meta span{background:none;padding:0;border:0;font-size:.82rem;font-weight:600;color:#4d665e}
+ .article-page .article-page-meta a{font-size:.82rem;padding:.25rem 0}
+ .article-page .standalone{padding:.75rem .5rem}
+ .article-quick-nav{grid-template-columns:1.35fr .8fr 1fr;gap:.35rem;margin-bottom:.7rem}
+ .article-quick-nav a{font-size:.85rem;padding:.3rem .35rem;line-height:1.25}
+ .article-quick-nav a[href="#doc-nhanh"]{display:none}
+ .article-page .pilot .instant{margin:.2rem 0 .8rem}
+}

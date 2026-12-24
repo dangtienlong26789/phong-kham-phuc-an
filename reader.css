@@ -113,3 +113,24 @@ body .article-sources:target{background:#eef7f2;border-radius:14px;padding:1rem}
 .not-found .not-found-alert{padding:.9rem 1.1rem;border:1px solid #f0c4c4;border-radius:13px;background:var(--red-soft);color:#8e2633}
 .not-found-alert a{color:inherit;font-weight:700}
 @media(max-width:650px){.not-found-links .button{width:100%}}
+/* Đầu trang gọn trên điện thoại: một hàng gồm tên trang, Cảnh báo, Tìm và Menu. */
+.head-tools{display:none}
+@media screen and (max-width:650px){
+ .js body .header-in{flex-direction:row;flex-wrap:wrap;align-items:center;gap:.5rem;padding:.5rem 0}
+ .js body .header .brand{flex:1 1 0;min-width:0;gap:.45rem;font-size:.83rem;line-height:1.2}
+ .js body .header .brand small{display:none}
+ .js body .header .brand-mark{width:36px;height:36px;flex:none}
+ .js .head-tools{display:flex;gap:.35rem;flex:none}
+ .head-tools a,.head-tools button{display:inline-flex;align-items:center;justify-content:center;gap:.3rem;min-height:44px;min-width:44px;padding:0 .6rem;border:1px solid #c6ded3;border-radius:10px;background:#eff6f2;color:#155d4d;font-family:inherit;font-weight:700;font-size:.85rem;line-height:1.1;text-decoration:none;white-space:nowrap;cursor:pointer}
+ .head-tools .head-alert{background:#fff1f1;border-color:#efc4c4;color:#942636}
+ .head-tools button[aria-expanded=true]{background:#17685b;border-color:#17685b;color:#fff}
+ .head-tools svg{width:19px;height:19px;flex:none}
+ .head-tools [data-head=menu] svg{display:none}
+ .js body .header nav{flex:1 0 100%}
+ .js body .header:not([data-menu]) nav{display:none}
+ .js body .header:not([data-tim]):not([data-tim-san]) .site-search{display:none}
+ .js .header[data-tim-san] [data-head=tim]{display:none}
+}
+@media screen and (max-width:374px){.js body .header .brand{font-size:.78rem}.head-tools a,.head-tools button{padding:0 .5rem}}
+@media screen and (max-width:339px){.js body .header .brand>span:last-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media print{.head-tools{display:none!important}}

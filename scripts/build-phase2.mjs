@@ -25,7 +25,7 @@ const cleanText=s=>String(s).replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
 
 const source=readFileSync(new URL('kien-thuc.html',dist),'utf8');
 const index=readFileSync(new URL('index.html',dist),'utf8');
-const rawHeader=index.match(/<header class="header">[\s\S]*?<\/header>/)?.[0];
+const rawHeader=index.match(/<header class="header"[^>]*>[\s\S]*?<\/header>/)?.[0];
 const rawFooter=index.match(/<footer class="footer">[\s\S]*?<\/footer>/)?.[0];
 if(!rawHeader||!rawFooter)throw new Error('Không tìm thấy header/footer chuẩn');
 const nested=html=>html.replaceAll('href="./','href="../').replaceAll('src="./','src="../');

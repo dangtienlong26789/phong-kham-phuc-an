@@ -43,7 +43,7 @@ const featuredQuickMarkup=ventriculomegalyQuick+cpcQuick+preeclampsiaQuick+
  '<a href="#phu-chan-cuoi-thai-ky" class="quick-card quick-alert"><span class="quick-label">Quý III · cần biết</span><strong>Phù chân cuối thai kỳ</strong><span>Phân biệt phù sinh lý, tiền sản giật và huyết khối</span></a>'+
  '<a href="#thai-may" class="quick-card quick-alert"><span class="quick-label">An toàn</span><strong>Thai máy ít hơn?</strong><span>Khi nào cần đi khám ngay</span></a>';
 const main=readFileSync(new URL('../dist/index.html',import.meta.url),'utf8');
-const header=main.match(/<header class="header">[\s\S]*?<\/header>/)[0]
+const header=main.match(/<header class="header"[^>]*>[\s\S]*?<\/header>/)[0]
  .replace(/href="#thai-ky"/g,'href="./index.html#thai-ky"').replace(/href="#lich-kham"/g,'href="./index.html#lich-kham"').replace(/href="#canh-bao"/g,'href="./index.html#canh-bao"')
  .replace('<a href="./kien-thuc.html">Thư viện kiến thức</a>','<a href="./kien-thuc.html" aria-current="page">Thư viện kiến thức</a>');
 const document='<!doctype html>\n<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="description" content="Thư viện kiến thức thai kỳ: dinh dưỡng, vitamin, vaccine, xét nghiệm, câu hỏi và bệnh lý thường gặp."><meta name="theme-color" content="#edf5f2"><title>Thư viện kiến thức · Đồng hành cùng mẹ và bé</title><link rel="stylesheet" href="./pregnancy.css"><link rel="stylesheet" href="./knowledge.css?v=34">'+emphasisStyle+'</head><body><a class="skip" href="#thu-vien">Đến thư viện kiến thức</a>'+header+

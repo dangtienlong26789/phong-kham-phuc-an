@@ -44,10 +44,14 @@ export function improveArticle(html,file){
  const warning=html.match(/<(?:aside|section)\b[^>]*id="di-kham"[^>]*><h2>([^<]+)<\/h2>/)?.[1];
  if(!warning)throw Error('Missing safety heading '+file);
  const nav='<nav class="article-quick-nav" data-article-experience aria-label="Đi nhanh trong bài"><a href="#doc-nhanh">Đọc nhanh</a><a class="article-safety-jump" href="#di-kham">'+warning+'</a><a href="#muc-luc-bai-viet">Mục lục</a><a href="#related-title-'+esc(a.id)+'">Bài liên quan</a></nav>';
+ // Đưa “Đọc nhanh” lên trước hàng nút lưu, sao chép, chia sẻ.
+ const tools=html.match(/<div class="readTools">[\s\S]*?<input [^>]*readonly>/)?.[0],instant=html.match(/<section class="instant"[\s\S]*?<\/section>/)?.[0];
+ if(!tools||!instant)throw Error('Missing reading tools '+file);
+ html=html.replace(tools,'').replace(instant,()=>instant+tools);
  html=html.replace(bodyStart,bodyStart+nav);
  const relatedEnd=html.match(/<section class="article-related"[^>]*>[\s\S]*?<\/section>/)?.[0];
  if(!relatedEnd)throw Error('Missing related '+file);
  const category='<p class="article-category-more"><a href="../chu-de/'+esc(a.cat)+'.html">Xem thêm bài trong chuyên đề</a></p>';
  html=html.replace(relatedEnd,relatedEnd.replace('</section>',category+'</section>'));
- return html.replace('</head>','<link rel="stylesheet" href="../article-experience.css?v=1"></head>').replace('</body>','<script type="module" src="../article-experience.mjs?v=1"></script></body>');
+ return html.replace('</head>','<link rel="stylesheet" href="../article-experience.css?v=2"></head>').replace('</body>','<script type="module" src="../article-experience.mjs?v=1"></script></body>');
 }
