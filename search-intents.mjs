@@ -16,6 +16,15 @@ const notMoving=(q,raw)=>{
  const s=String(raw??q).toLowerCase().normalize('NFC');
  return !(/mấy|đáp|đắp|dừng mấy|dùng/.test(s)&&!/máy|đạp|cử động|động đậy|im|trườn/.test(s));
 };
+const hasAccent=s=>/[^\u0000-\u007f]/.test(s);
+// Mẹ bị ngã, va đập bụng (không tính "bé bị ngã", "ngã ba").
+const FALL=w('bi nga|te nga|bi te|vap nga|truot chan|truot nga|nga xe|nga cau thang|nga ngoi|te ngoi|nga dap|nga nhe|nga manh|nga sap|va dap|va bung|va vao bung|dap bung|dap vao bung|dung bung|dung vao bung|tai nan|bi xo|bi danh|chong danh|bong rau|bong nhau|rau bong|nhau bong');
+const fell=(q,raw)=>{
+ const s=String(raw??q).toLowerCase().normalize('NFC');
+ if(w('nga ba|nga tu').test(q)||w('(?:be|tre|con) (?:moi sinh |so sinh )?(?:bi )?(?:te |nga)').test(q))return false;
+ if(hasAccent(s)&&/(?:^|\s)(?:ngã|té)(?=\s|$)/.test(s))return true;
+ return FALL.test(q)&&!/ngả|ngà|tê|đáp|đắp/.test(s);
+};
 const BLEED=w('ra mau|ra huyet|chay mau|mau am dao|xuat huyet am dao|bang huyet|ra it mau|ra chut mau|mau bao|mau hong|mau nau|dich nau|dich hong');
 const BLEEDNOT=w('rang|loi|mui|num vu|hau mon|ron|mau cam|tri');
 const WATER=w('ri oi|ro oi|vo oi|ri nuoc|ra nuoc|chay nuoc oi|ra nuoc oi|nuoc oi ra|ri nuoc oi|ro nuoc oi|be oi|ra nuoc am dao');
@@ -26,9 +35,9 @@ const CHEST=w('kho tho|hut hoi|dau nguc|tuc nguc|ngat|ngat xiu|xiu|co giat|bat t
 const BABYSICK=w('sot|bo bu|khong bu|khong chiu bu|bu kem|bu yeu|tim tai|tim moi|tim nguoi|co giat|kho tho|ngung tho|tho nhanh|tho rit|lo do|lu du|li bi|ngu li bi|kho danh thuc|ha than nhiet|lanh nguoi|vang da');
 const SELF_ACCENT=/tự tử|tự sát|tự hại|muốn chết|không muốn sống|chết đi|làm hại (?:mình|bản thân|bé|con|em bé)/;
 const SELF=w('tu sat|muon chet|khong muon song|lam hai ban than|lam hai con|lam hai be|tu lam hai');
-const hasAccent=s=>/[^\u0000-\u007f]/.test(s);
 
 const INTENTS=[
+ [(q,raw)=>fell(q,raw)||w('bao luc').test(q),['nga-va-dap-bung-khi-mang-thai']],
  [notMoving,['thai-may','./dem-cu-dong-thai.html']],
  [q=>MENO.test(q)&&BLEED.test(q),['ra-mau-sau-man-kinh']],
  [q=>POST.test(q)&&BLEED.test(q),['san-dich-sau-sinh']],
@@ -149,6 +158,7 @@ export function pinnedUrls(query){
 }
 const HOSPITAL='Đến khoa sản của bệnh viện gần nhất. Không chờ trả lời qua điện thoại hay Zalo.';
 const ALERTS={
+ fall:{title:'Mẹ bầu bị ngã, va đập bụng: khi nào đi ngay?',text:'Va đập vào bụng, tai nạn xe, hoặc ngã khi thai từ 20 tuần: đến khoa sản ngay, dù chưa thấy đau. Ra máu, rỉ ối, đau bụng, gò cứng hoặc bé ít đạp: đi ngay ở mọi tuổi thai. Đau dữ dội, ngất hoặc ra máu nhiều: gọi 115.',link:bv('nga-va-dap-bung-khi-mang-thai'),label:'Bị ngã phải làm gì'},
  self:{title:'Mẹ đang nghĩ đến việc làm hại mình hoặc em bé?',text:'Mẹ không có lỗi và có thể được giúp. Tìm sự giúp đỡ y tế ngay, nhờ người tin cậy ở bên cạnh. Nếu đang gặp nguy hiểm, gọi 115.',link:bv('tram-cam-sau-sinh'),label:'Đọc cách tìm hỗ trợ'},
  baby:{title:'Bé sơ sinh có dấu hiệu này: đưa đi khám ngay',text:'Bé sơ sinh sốt, lạnh bất thường, bỏ bú hoặc lừ đừ cần khám cấp cứu ngay, không chờ lịch hẹn. Tím môi, ngừng thở, khó thở rõ, co giật hoặc không đáp ứng: gọi 115.',link:bv('dau-hieu-nguy-hiem-so-sinh'),label:'Dấu hiệu nguy hiểm ở bé'},
  jaundice:{title:'Bé vàng da: khi nào đi khám ngay?',text:'Vàng da trong 24 giờ đầu, vàng tới lòng bàn tay hoặc bàn chân, bú kém, lừ đừ, khó đánh thức hoặc phân bạc màu: đi viện ngay.',link:bv('vang-da-so-sinh'),label:'Đọc về vàng da'},
@@ -164,6 +174,7 @@ const ALERTS={
 export function alertFor(query){
  const raw=String(query??'').toLowerCase().normalize('NFC'),q=normalizeText(query);if(!q)return null;
  if(SELF_ACCENT.test(raw)||(!hasAccent(raw)&&(SELF.test(q)||q==='tu tu'||w('muon tu tu').test(q))))return ALERTS.self;
+ if(fell(q,raw))return ALERTS.fall;
  if(notMoving(q,raw))return ALERTS.move;
  const inBelly=PREG.test(q)||w('thai').test(q);
  if(BABY.test(q)&&!inBelly&&!w('cho con bu|cho be bu').test(q)&&BABYSICK.test(q))return w('vang da').test(q)&&!w('bo bu|sot|li bi|lo do').test(q)?ALERTS.jaundice:ALERTS.baby;

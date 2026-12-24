@@ -1,6 +1,7 @@
 import {commonArticles,commonSources} from './common-questions.mjs';
 import {winterArticles,winterSources} from './winter.mjs';
 import {tetArticles,tetSources} from './tet.mjs';
+import {safetyArticles,safetySources} from './safety.mjs';
 import {diseaseRefs,diseaseSources} from './disease-sources.mjs';
 import {gynArticles,gynSources} from './gynecology.mjs';
 import {followupArticles,followupSources} from './art-followup.mjs';
@@ -32,7 +33,7 @@ export const categories=[
  {id:'chuyen-da',name:'Chuyển dạ và sinh con',icon:'heart',desc:'Chuẩn bị vào viện, giảm đau và hiểu các lựa chọn khi sinh'}
 ];
 export const sources={
- ...earlySources,...prenatalSources,...laborBirthSources,...newbornSources,...breastfeedingSources,...preconceptionSources,...infertilitySources,...artSources,...followupSources,...gynSources,...commonSources,...winterSources,...tetSources,...diseaseSources,
+ ...earlySources,...prenatalSources,...laborBirthSources,...newbornSources,...breastfeedingSources,...preconceptionSources,...infertilitySources,...artSources,...followupSources,...gynSources,...commonSources,...winterSources,...tetSources,...safetySources,...diseaseSources,
  vmISUOG:{title:'ISUOG · Thông tin cho thai phụ về giãn não thất thai nhi',url:'https://www.isuog.org/clinical-resources/patient-information-series/patient-information-pregnancy-conditions/brain/ventriculomegaly.html'},
  vmSMFM:{title:'SMFM Consult Series #45 · Chẩn đoán và xử trí giãn não thất nhẹ',url:'https://publications.smfm.org/publications/256-society-for-maternal-fetal-medicine-consult-series-45/'},
  vmISUOGGuideline:{title:'ISUOG · Hướng dẫn siêu âm hệ thần kinh trung ương thai nhi',url:'https://isuog.org/static/c5e79c3a-248e-4bf4-8c195701279b6c05/ISUOG-Practice-Guidelines-CNS-part-1-targeted-neurosonography.pdf'},
@@ -709,7 +710,7 @@ export const articles=[
  ...followupArticles,
  ...gynArticles,
  ...commonArticles,
- ...winterArticles,...tetArticles,
+ ...winterArticles,...tetArticles,...safetyArticles,
  ...early
 ].map(a=>diseaseRefs[a.id]?{...a,refs:[...a.refs,...diseaseRefs[a.id].filter(r=>!a.refs.includes(r))]}:a);
 

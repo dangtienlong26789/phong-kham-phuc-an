@@ -3,7 +3,7 @@ import {pilot} from '../scripts/pilot.mjs';
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 const selected=articles.filter(a=>pilot(a.id));
-assert.equal(selected.length,269);
+assert.equal(selected.length,270);
 for(const a of selected){
  const html=readFileSync(new URL('../dist/bai-viet/'+a.id+'.html',import.meta.url),'utf8');
  const plain=html.replace(/<[^>]+>/g,' ').replaceAll('&amp;','&').replaceAll('&lt;','<').replaceAll('&gt;','>').replace(/\s+/g,' ').replace(/ +([.,;:])/g,'$1');
