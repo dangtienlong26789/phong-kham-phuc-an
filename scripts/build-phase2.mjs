@@ -97,7 +97,7 @@ library=library.replace('<section class="section quick-read"><div class="section
 writeFileSync(new URL('mua-dong.html',dist),buildWinter(rawHeader,rawFooter));
 writeFileSync(new URL('tet.html',dist),buildTet(rawHeader,rawFooter));
 const searchVersion=buildSearchIndex();
-library=library.replace('src="./knowledge.mjs?v=34"','src="./knowledge.mjs?v=35"').replace('<main class="shell knowledge">','<main class="shell knowledge" data-search-version="'+searchVersion+'">');
+library=library.replace('src="./knowledge.mjs?v=34"','src="./knowledge.mjs?v=36"').replace('<main class="shell knowledge">','<main class="shell knowledge" data-search-version="'+searchVersion+'">');
 writeFileSync(new URL('kien-thuc.html',dist),library);
 const searchPage=new URL('tim-kiem.html',dist);
 writeFileSync(searchPage,readFileSync(searchPage,'utf8').replace(/src="\.\/site-search\.mjs(?:\?v=[^"]+)?"/,'src="./site-search.mjs?v='+searchVersion+'"'));

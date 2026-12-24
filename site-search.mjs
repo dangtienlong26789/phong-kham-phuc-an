@@ -1,4 +1,5 @@
-import {rankResults,excerpt} from './site-search-core.mjs?v=2';
+import {rankResults,excerpt} from './site-search-core.mjs?v=3';
+import {alertFor,alertNode} from './search-intents.mjs?v=1';
 const pages=[
  ['chinh-sach.html','Biên tập và quyền riêng tư'],
  ['kien-thuc.html','Thư viện kiến thức'],['index.html','Theo dõi thai kỳ'],['chuan-bi-sinh.html','Chuẩn bị đi sinh & sau sinh'],['dem-cu-dong-thai.html','Đếm cử động thai'],['duong-huyet-thai-ky.html','Đường huyết thai kỳ'],['so-theo-doi.html','Sổ theo dõi'],['bach-phan-vi.html','Công cụ bách phân vị thai'],['phong-kham-phuc-an.html','Phòng khám Phúc An']
@@ -40,7 +41,7 @@ function render(records,failed){
    const a=document.createElement('a');a.className='search-result';a.href=item.url;
    const label=document.createElement('small');label.textContent=item.category;
    const title=document.createElement('h2');title.textContent=item.title;
-   const p=document.createElement('p');p.textContent=excerpt(item,query)||item.summary;
+   const p=document.createElement('p');const near=excerpt(item,query);p.textContent=near.startsWith('…')?near:item.summary||near;
    a.append(label,title,p);frag.append(a);
   }
   const first=frag.firstElementChild;results.append(frag);const previous=cursor;cursor=end;
@@ -51,6 +52,7 @@ function render(records,failed){
 }
 if(!query){status.textContent='Nhập từ khóa vào thanh tìm kiếm để tìm bài viết, công cụ hoặc thông tin cần thiết.';}
 else{
+ const alert=alertFor(query);if(alert)(document.querySelector('#search-main .sub')||status).before(alertNode(document,alert));
  status.textContent='Đang tìm kiếm trong toàn bộ website…';
  const versions=new URL(import.meta.url).searchParams;
  const getIndex=async(file,version)=>{

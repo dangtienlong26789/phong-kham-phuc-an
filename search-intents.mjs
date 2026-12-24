@@ -1,0 +1,188 @@
+// Lời nói thường ngày của mẹ → bài đúng ý, và khung cảnh báo khi từ khóa có dấu hiệu nguy hiểm.
+// Mẫu so trên chữ thường, không dấu. Mục đứng trước được ưu tiên hiển thị trước.
+import {normalizeText} from './knowledge-core.mjs?v=32';
+const bv=id=>'./bai-viet/'+id+'.html';
+const w=s=>new RegExp('(?:^| )(?:'+s+')(?= |$)');
+const POST=w('sau sinh|sau de|hau san|moi sinh|sinh xong|de xong|sinh mo xong'),MENO=w('man kinh');
+const PREG=w('bau|mang thai|co thai|thai ky|thai phu|ba bau|co bau|tuan');
+const BABY=w('tre so sinh|so sinh|em be|be|tre|con|chau');
+// Bé trong bụng ít cử động: "bé ít đạp", "con không đạp", "thai máy yếu"…
+const MOVE='dap|may|cu dong|dong day|quay dap|nguy nguay|truon';
+const LESS='it|khong|chua|giam|mat|yeu|ngung|dung|bot|khong thay|it thay|khong con';
+const LOWMOVE_RE=w('(?:'+LESS+') (?:thay )?(?:thai |be |con )?(?:'+MOVE+')|(?:'+MOVE+') (?:'+LESS+')|(?:'+LESS+') (?:hon )?(?:thai may|cu dong thai)|(?:thai|be|con) (?:im|nam im)');
+// Bỏ dấu thì "máy" trùng "mấy", "đạp" trùng "đáp": nếu mẹ gõ có dấu thì xét đúng chữ có dấu.
+const notMoving=(q,raw)=>{
+ if(!LOWMOVE_RE.test(q)||w('may bay|may hut|may tho|may do|may sieu am|dap ung|may ngay|may thang|may tuan|may gio').test(q))return false;
+ const s=String(raw??q).toLowerCase().normalize('NFC');
+ return !(/mấy|đáp|đắp|dừng mấy|dùng/.test(s)&&!/máy|đạp|cử động|động đậy|im|trườn/.test(s));
+};
+const BLEED=w('ra mau|ra huyet|chay mau|mau am dao|xuat huyet am dao|bang huyet|ra it mau|ra chut mau|mau bao|mau hong|mau nau|dich nau|dich hong');
+const BLEEDNOT=w('rang|loi|mui|num vu|hau mon|ron|mau cam|tri');
+const WATER=w('ri oi|ro oi|vo oi|ri nuoc|ra nuoc|chay nuoc oi|ra nuoc oi|nuoc oi ra|ri nuoc oi|ro nuoc oi|be oi|ra nuoc am dao');
+const PAIN=w('dau bung|dau quan|dau bung duoi|con go|go cung bung|go bung|cung bung|go tu cung|dau de');
+const HEAD=w('dau dau|nhuc dau|nhin mo|mo mat|phu mat|phu tay|sung mat|huyet ap cao|cao huyet ap|tang huyet ap|tien san giat|tien san chat');
+const FEVER=w('sot|non ra mau|non nhieu|khong giu duoc nuoc|non lien tuc|non khong ngung');
+const CHEST=w('kho tho|hut hoi|dau nguc|tuc nguc|ngat|ngat xiu|xiu|co giat|bat tinh');
+const BABYSICK=w('sot|bo bu|khong bu|khong chiu bu|bu kem|bu yeu|tim tai|tim moi|tim nguoi|co giat|kho tho|ngung tho|tho nhanh|tho rit|lo do|lu du|li bi|ngu li bi|kho danh thuc|ha than nhiet|lanh nguoi|vang da');
+const SELF_ACCENT=/tự tử|tự sát|tự hại|muốn chết|không muốn sống|chết đi|làm hại (?:mình|bản thân|bé|con|em bé)/;
+const SELF=w('tu sat|muon chet|khong muon song|lam hai ban than|lam hai con|lam hai be|tu lam hai');
+const hasAccent=s=>/[^\u0000-\u007f]/.test(s);
+
+const INTENTS=[
+ [notMoving,['thai-may','./dem-cu-dong-thai.html']],
+ [q=>MENO.test(q)&&BLEED.test(q),['ra-mau-sau-man-kinh']],
+ [q=>POST.test(q)&&BLEED.test(q),['san-dich-sau-sinh']],
+ [q=>POST.test(q)&&w('sot').test(q)&&!w('be|tre').test(q),['sot-sau-sinh']],
+ [q=>POST.test(q)&&HEAD.test(q),['dau-dau-tang-huyet-ap-sau-sinh']],
+ [q=>POST.test(q)&&w('tao bon|benh tri|bi tri|tri').test(q),['tao-bon-tri-sau-sinh']],
+ [q=>POST.test(q)&&w('kinh|co kinh|kinh nguyet').test(q),['kinh-nguyet-tro-lai-sau-sinh']],
+ [w('chay mau cam|chay mau mui|nghet mui|viem mui|tac mui'),['nghet-mui-viem-mui-khi-mang-thai']],
+ [(q,raw)=>alertFor(raw)===ALERTS.self,['tram-cam-sau-sinh']],
+ [w('de mo lan 2|mo de lan 2|mo lan 2|sinh lan 2|co seo mo|vet mo cu'),['sinh-thuong-sau-mo-lay-thai-vbac','mang-thai-lai-sau-mo-lay-thai']],
+ [w('kinh nguyet khong deu|kinh khong deu|roi loan kinh nguyet'),['cham-kinh-mat-kinh-que-thu-am-tinh','rong-kinh-ra-mau-bat-thuong','buong-trung-da-nang-va-hiem-muon']],
+ [q=>w('tet').test(q)&&w('an|mon|banh chung').test(q),['an-tet-khi-mang-thai']],
+ [w('phu khoa|kham phu khoa'),['./phong-kham-phuc-an.html','khi-hu-ngua-am-dao']],
+ [/^(?:me |ba |co |dang )?(?:bau|mang thai|co thai|co bau|thai ky)$/,['./index.html#lich-kham','thu-thai-hai-vach','an-uong']],
+ [w('dap nhieu|may nhieu|be dap|con dap|thai dap|thai may|cu dong thai'),['thai-may','./dem-cu-dong-thai.html']],
+ [w('vo ke hoach|lo quan he'),['tranh-thai-khan-cap']],
+ [w('dat vong|vong tranh thai|que cay|cay que'),['tranh-thai-dai-han']],
+ [q=>BABY.test(q)&&!PREG.test(q)&&!w('ho dau hong').test(q)&&w('ho|so mui').test(q)&&!w('ho hap|ho so|ho tro|ho ga|ho ham|thai').test(q),['tho-kho-khe-tho-nhanh-so-sinh']],
+ [w('san dich|hau san ra mau'),['san-dich-sau-sinh']],
+ [w('trong nguoi buon|buon chan|tram cam|hay khoc|baby blues|stress|lo au'),['tram-cam-sau-sinh']],
+ [w('chay mau chan rang|chay mau rang|dau rang|nho rang|tram rang|sau rang|cao rang|rang khon'),['cham-soc-rang-mieng-khi-mang-thai']],
+ [q=>BLEED.test(q)&&!BLEEDNOT.test(q)&&!w('kinh|sau khoet chop|que cay|dat vong').test(q),['ra-mau','thai-ngoai-tu-cung']],
+ [w('rong kinh|rong huyet|kinh keo dai|kinh nhieu'),['rong-kinh-ra-mau-bat-thuong']],
+ [WATER,['ri-oi','vo-oi-non-pprom']],
+ [w('dau bung kinh|thong kinh|dau kinh'),['dau-bung-kinh','lac-noi-mac-trong-co-tu-cung']],
+ [w('dau de|chuyen da|sap sinh|sap de|dau hieu sinh|dau hieu de|khi nao di de|nut nhay|mau bao'),['khi-nao-vao-vien-sinh','phan-biet-be-truon-con-go']],
+ [w('con go|go cung bung|go bung|cung bung|go tu cung|gan go|go nhieu'),['phan-biet-be-truon-con-go','sinh-non']],
+ [w('dau bung duoi|dau bung'),['dau-bung-lam-ram-khi-mang-thai','thai-ngoai-tu-cung','viem-tieu-khung']],
+ [q=>w('cao huyet ap|huyet ap cao|tang huyet ap|huyet ap|tien san giat|tien san chat').test(q)&&!w('du phong|phong ngua|sang loc').test(q),['tien-san-giat','sang-loc-du-phong-tien-san-giat','dau-dau-tang-huyet-ap-sau-sinh']],
+ [w('dau dau|nhuc dau|dau nua dau|nhin mo|mo mat'),['dau-dau-khi-mang-thai','tien-san-giat']],
+ [q=>w('phu chan|sung chan|phu mat|phu tay|xuong mau|phu').test(q)&&!w('phu khoa|phu san|phu nu|thai phu|san phu|phu hop|phu thai|phu thuoc').test(q),['phu-chan-cuoi-thai-ky','tien-san-giat']],
+ [w('sinh non|de non|doa sinh non'),['sinh-non','co-tu-cung-ngan']],
+ // Bé sơ sinh
+ [q=>BABY.test(q)&&!PREG.test(q)&&w('bo bu|khong bu|khong chiu bu|bu kem|bu yeu|bu it|luoi bu|bu bao nhieu').test(q),['dau-hieu-nguy-hiem-so-sinh','be-bu-du']],
+ [q=>BABY.test(q)&&!PREG.test(q)&&w('sot|ha than nhiet|lanh nguoi').test(q),['sot-ha-than-nhiet-so-sinh','dau-hieu-nguy-hiem-so-sinh']],
+ [q=>BABY.test(q)&&!PREG.test(q)&&w('kho tho|tho nhanh|kho khe|tho rit|khut khit|nghet mui').test(q),['tho-kho-khe-tho-nhanh-so-sinh']],
+ [q=>BABY.test(q)&&!PREG.test(q)&&w('co giat|tim tai|tim moi|tim nguoi|lo do|li bi|ngu li bi|ngung tho|kho danh thuc').test(q),['dau-hieu-nguy-hiem-so-sinh']],
+ [w('vang da'),['vang-da-so-sinh']],[w('tro sua|oc sua|non tro|tro|oc'),['non-tro-so-sinh']],
+ [w('ghen mat|ri mat|dau mat|do ghen'),['tre-so-sinh-nhieu-ri-mat']],[w('rung ron|cham soc ron|ve sinh ron|ron tre|ron be|ron uot'),['cham-soc-ron-tre-so-sinh']],
+ [w('phan be|phan xanh|di ngoai phan|mau phan|phan su|hoa ca hoa cai'),['phan-tre-so-sinh']],[w('tam be|tam cho be|ham ta|ham|cham soc da be'),['tam-va-cham-soc-da-so-sinh']],
+ // Sữa mẹ
+ [w('mat sua|it sua|thieu sua|goi sua|kich sua|loi sua|sua ve cham'),['it-sua-me','vat-hut-sua-me']],
+ [w('tac sua|tac tia sua|cuong sua|ap xe vu|viem vu|nut co ga|nut num vu|dau num vu|cang sua'),['cuong-sua-tac-tia-sua-viem-vu']],
+ [w('hut sua|vat sua'),['vat-hut-sua-me','bao-quan-ra-dong-sua-me']],[w('tru sua|bao quan sua|ra dong sua|ham sua|cap dong sua'),['bao-quan-ra-dong-sua-me']],
+ [w('cai sua'),['cai-sua-an-toan']],[q=>w('uong thuoc|thuoc').test(q)&&w('cho bu|cho con bu|dang bu').test(q),['thuoc-khi-cho-bu']],
+ // Khó chịu thường gặp
+ [q=>w('benh tri|bi tri|tri noi|tri ngoai|tri|tao bon|tao|kho di ngoai').test(q)&&!w('dieu tri|gia tri|vi tri|cai tri|duy tri|xu tri|di tri').test(q),['tao-bon-va-tri-khi-mang-thai','tao-bon-tri-sau-sinh']],
+ [w('nghen|om nghen|buon non|non nghen|non oi|non nhieu|non oe'),['nghen']],
+ [w('o nong|o chua|trao nguoc|nong ruot|day hoi|dau da day'),['trao-nguoc-da-day']],
+ [w('dau lung|dau xuong mu|dau hang|dau khop hang|dau vung chau|moi lung|dau hong|dau than kinh toa|dau mong'),['dau-lung-dau-khung-chau-thai-ky']],
+ [w('chuot rut|vop be'),['chuot-rut-bap-chan-khi-mang-thai']],[w('mat ngu|kho ngu|khong ngu duoc|thuc giac'),['mat-ngu-khi-mang-thai','tu-the-ngu-khi-mang-thai']],
+ [w('nam ngua|nam nghieng|tu the ngu|nam ngu'),['tu-the-ngu-khi-mang-thai']],
+ [w('te tay|te ban tay|dau co tay'),['hoi-chung-ong-co-tay']],
+ [w('chong mat|hoa mat|choang|xay xam|tut huyet ap'),['chong-mat-choang-khi-mang-thai']],
+ [w('ngat|ngat xiu|xiu'),['chong-mat-choang-khi-mang-thai']],
+ [w('kho tho|hut hoi|dau nguc|tuc nguc'),['kho-tho-khi-mang-thai']],[w('hoi hop|tim dap nhanh|danh trong nguc'),['hoi-hop-tim-dap-nhanh-khi-mang-thai']],
+ [w('ngua tay|ngua chan|ngua long ban|ngua bung|ngua nguoi|ngua toan than|ngua khap nguoi|u mat|ngua ban dem'),['u-mat-thai-ky']],
+ [w('ngua vung kin|ngua am dao|khi hu|huyet trang|dich am dao|nam am dao|nam vung kin|ra dich'),['viem-am-dao-thai-ky','khi-hu-ngua-am-dao']],
+ [w('dai buot|dai rat|tieu buot|tieu rat|viem duong tiet nieu|nhiem trung tieu|dai dat|tieu dat'),['tieu-buot','nhiem-khuan-tiet-nieu-thai-ky']],
+ [q=>w('sot xuat huyet|dengue').test(q),['sot-xuat-huyet-thai-ky']],
+ [q=>w('sot').test(q)&&!w('sot xuat huyet|sot ruot').test(q),['cum-va-sot-thai-ky','sot-sau-sinh']],
+ [w('cam cum|bi cum|cum'),['cum-va-sot-thai-ky','cam-lanh-khi-mang-thai','vaccine-cum']],[w('cam lanh|so mui|bi cam|hat hoi'),['cam-lanh-khi-mang-thai','thuoc-cam-thuoc-ho-khi-mang-thai']],
+ [q=>w('ho|dau hong|viem hong|rat hong').test(q)&&!w('ho hap|ho so|ho tro|ho ham|ho ga|ho sinh|bao ho|ho hau').test(q),['ho-dau-hong-khi-mang-thai','thuoc-cam-thuoc-ho-khi-mang-thai']],
+ // Sớm trong thai kỳ, xét nghiệm, siêu âm
+ [w('que thu 2 vach|que thu hai vach|2 vach|hai vach|thu thai|vach mo|que thu thai'),['thu-thai-hai-vach','beta-hcg']],
+ [w('cham kinh|tre kinh|mat kinh'),['cham-kinh-mat-kinh-que-thu-am-tinh','thu-thai-hai-vach']],
+ [w('chua vao tu cung|thai chua vao|chua thay tui thai|chua thay phoi'),['thai-chua-ro-vi-tri']],
+ [w('say thai|xay thai|thai luu|luu thai|mat tim thai|doa say'),['ra-mau','say-thai-thai-luu-lien-tiep','mang-thai-lai-sau-say-thai']],
+ [w('tieu duong|dai thao duong|duong huyet|duong huyet cao'),['dai-thao-duong','./duong-huyet-thai-ky.html','nghiem-phap-duong-huyet']],
+ [w('uong duong|test duong|thu duong|dung nap duong|dung nap glucose'),['nghiem-phap-duong-huyet']],
+ [w('may tuan sieu am|khi nao sieu am|lich sieu am|moc sieu am|lich kham|lich kham thai|moc kham|bao lau kham|khi nao kham thai|may tuan kham|kham thai'),['./index.html#lich-kham','sieu-am-hinh-thai']],
+ [w('sieu am 4d|sieu am 5d|4d|5d'),['sieu-am-2d-3d-4d-5d']],
+ [w('can nang thai|thai nang bao nhieu|bach phan vi|can nang be trong bung|chieu dai xuong dui'),['./bach-phan-vi.html','hieu-sieu-am','sai-so-can-nang-thai']],
+ [w('thai nho|be nho|thai nhe can|suy dinh duong'),['thai-nho']],
+ [w('tinh tuoi thai|tuoi thai|ngay du sinh|du kien sinh|tinh ngay sinh|bau bao nhieu tuan'),['./index.html#thai-ky']],
+ [w('can oi|it oi|nhieu oi|du oi|thieu oi|da oi|nuoc oi'),['thieu-oi-da-oi']],
+ [w('nhau quan co|trang hoa quan co|day ron quan|quan co|trang hoa'),['day-ron-quan-co']],
+ [w('nhau tien dao|rau tien dao|nhau bam thap|rau bam thap'),['rau-bam-thap-rau-tien-dao']],[w('nhau cai rang luoc|rau cai rang luoc'),['rau-cai-rang-luoc']],
+ [w('ngoi mong|ngoi nguoc|thai nguoc|be nguoc|chua quay dau|quay dau'),['ngoi-mong','ngoi-ngang']],
+ [w('qua ngay|qua ngay du sinh|chua sinh|chua de'),['thai-qua-ngay-du-sinh','khoi-phat-chuyen-da']],
+ [w('kich de|giuc sinh|kich sinh|khoi phat chuyen da'),['khoi-phat-chuyen-da']],[q=>w('de mo|mo de|sinh mo|mo lay thai').test(q)&&!POST.test(q)&&!w('vet mo|sau mo|lan 2|lai').test(q),['mo-lay-thai-chu-dong-cap-cuu','danh-gia-sinh-thuong-hay-mo']],
+ [w('de khong dau|sinh khong dau|gay te|mang cung'),['giam-dau-chuyen-da-ngoai-mang-cung']],
+ [w('vet mo|sau mo de|sau sinh mo|sau de mo'),['cham-soc-sau-sinh-mo']],[w('khau tang sinh mon|vet khau|rach tang sinh mon'),['dau-vet-khau-tang-sinh-mon']],
+ [w('do di sinh|gio do|di de mang gi|di sinh mang gi|do di de|chuan bi do'),['chuan-bi-do-di-sinh-ha-noi','./chuan-bi-sinh.html']],
+ [w('chi phi sinh|chi phi de|gia de|gia sinh|vien phi|bao nhieu tien'),['chi-phi-di-sinh-ha-noi']],
+ // Ăn uống, sinh hoạt
+ [w('an dua|dua thom|trai thom|rau ngot|du du|rau ram|ngai cuu|kieng gi|kieng cu|khong nen an|kieng an'),['kieng-khem-dan-gian','thuc-pham-an-toan']],
+ [w('nuoc dua'),['nuoc-dua-thai-ky']],
+ [w('dua muoi|kim chi|ca muoi|nem chua'),['do-len-men-thai-ky']],[w('ca phe|cafe|cafein|tra xanh|nuoc tang luc'),['ca-phe-tra-caffeine-thai-ky']],
+ [w('ruou|bia|hut thuoc|thuoc la'),['thuc-pham-an-toan','kieng-khem-dan-gian']],
+ [w('sushi|gan dong vat|do song|sua tuoi|trung song|long lon'),['thuc-pham-an-toan']],
+ [q=>w('nen an gi|an gi|thuc don').test(q)&&!w('cho bu|cho con bu|tieu duong|tet').test(q)&&!POST.test(q),['an-uong','thuc-pham-an-toan']],
+ [w('nhuom toc|uon toc|duoi toc|lam toc'),['nhuom-toc-uon-toc-thai-ky']],[w('lam mong|son mong'),['lam-mong-tay-thai-ky']],
+ [w('mun|noi mun'),['mun-trung-ca-thai-ky']],[w('nam da|sam da|tan nhang'),['nam-da-sam-da-thai-ky']],
+ [w('quan he|sinh hoat vo chong|chuyen ay|lam tinh'),['quan-he-khi-mang-thai-va-sau-sinh']],
+ [w('tap the duc|yoga|di bo|tap gym|di boi|the duc'),['van-dong']],
+ [w('di may bay|bay'),['di-may-bay-khi-mang-thai']],[w('di o to|di xe may|di xa|di xe'),['di-o-to-thai-ky']],
+ [w('uong sat|vien sat|bo sung sat'),['sat','lich-uong-vi-chat']],[w('vitamin tong hop|thuoc bo|thuoc bau|uong canxi luc nao|gio uong'),['lich-uong-vi-chat']],
+ [q=>w('tiem phong|tiem chung|chich ngua|tiem gi').test(q)&&!BABY.test(q)&&!w('truoc').test(q),['lich-tiem-thai-ky','lich-tiem-truoc-mang-thai']],
+ [w('panadol|paracetamol|hapacol|efferalgan|uong thuoc|thuoc cam'),['thuoc','thuoc-cam-thuoc-ho-khi-mang-thai','dau-dau-khi-mang-thai']],
+ // Tránh thai, phụ khoa, hiếm muộn
+ [w('thuoc khan cap|tranh thai khan cap|rach bao|tuot bao|quen dung bao'),['tranh-thai-khan-cap']],
+ [w('mai khong co thai|mai chua co thai|kho co con|kho co thai|vo sinh|hiem muon|mai khong co bau|lau co con|cho con'),['khi-nao-kham-hiem-muon','kham-hiem-muon-can-xet-nghiem-gi']],
+ [w('ngay rung trung|canh trung|rung trung|ngay de thu thai|de co thai'),['xac-dinh-ngay-rung-trung','que-thu-rung-trung']],
+ [w('chuan bi mang thai|muon co con|muon co bau|chuan bi co bau|truoc khi mang thai|tha bau'),['chuan-bi-mang-thai']],
+ [w('noi hach vu|cuc o vu|cuc cung o vu|u vu|hach o vu|khoi o vu|cuc o nguc'),['phat-hien-khoi-o-vu']],
+ // Phòng khám
+ [w('gia kham|dia chi|gio mo cua|gio kham|dat lich|dat hen|lien he|so dien thoai|phong kham|bac si long|o dau|gio lam viec'),['./phong-kham-phuc-an.html','./phong-kham-phuc-an.html#dat-lich']]
+];
+const STARTS=[0,4,9,14,18,24,28,33,36,38];
+export function pinnedUrls(query){
+ const q=normalizeText(query);if(!q)return [];
+ const out=[];
+ for(const [test,ids] of INTENTS)if(typeof test==='function'?test(q,query):test.test(q))for(const id of ids){const u=id.startsWith('./')?id:bv(id);if(!out.includes(u))out.push(u);}
+ const m=q.match(/^(?:me |ba |co )?(?:bau|thai|mang thai|co thai|co bau|em be|tuan|tuan thai|thai ky)? ?(?:duoc |tuan )?(\d{1,2})(?: tuan(?: tuoi)?)?$/);
+ if(m&&/[a-z]/.test(q)&&+m[1]<=42)out.unshift('./index.html?week='+STARTS.filter(x=>x<=+m[1]).pop()+'#thai-ky');
+ return out;
+}
+const HOSPITAL='Đến khoa sản của bệnh viện gần nhất. Không chờ trả lời qua điện thoại hay Zalo.';
+const ALERTS={
+ self:{title:'Mẹ đang nghĩ đến việc làm hại mình hoặc em bé?',text:'Mẹ không có lỗi và có thể được giúp. Tìm sự giúp đỡ y tế ngay, nhờ người tin cậy ở bên cạnh. Nếu đang gặp nguy hiểm, gọi 115.',link:bv('tram-cam-sau-sinh'),label:'Đọc cách tìm hỗ trợ'},
+ baby:{title:'Bé sơ sinh có dấu hiệu này: đưa đi khám ngay',text:'Bé sơ sinh sốt, lạnh bất thường, bỏ bú hoặc lừ đừ cần khám cấp cứu ngay, không chờ lịch hẹn. Tím môi, ngừng thở, khó thở rõ, co giật hoặc không đáp ứng: gọi 115.',link:bv('dau-hieu-nguy-hiem-so-sinh'),label:'Dấu hiệu nguy hiểm ở bé'},
+ jaundice:{title:'Bé vàng da: khi nào đi khám ngay?',text:'Vàng da trong 24 giờ đầu, vàng tới lòng bàn tay hoặc bàn chân, bú kém, lừ đừ, khó đánh thức hoặc phân bạc màu: đi viện ngay.',link:bv('vang-da-so-sinh'),label:'Đọc về vàng da'},
+ move:{title:'Bé cử động ít hơn hoặc mất cử động: đi khám ngay',text:'Nếu mẹ đã cảm nhận thai máy mà bé cử động ít hơn, mất hoặc khác hẳn thường ngày: đến khoa sản của bệnh viện gần nhất ngay, không chờ đến hôm sau.',link:bv('thai-may'),label:'Đọc về thai máy'},
+ bleed:{title:'Mẹ bầu ra máu: đi khám ngay',text:HOSPITAL+' Ra máu nhiều, đau bụng dữ dội, đau vai, choáng hoặc ngất: gọi 115.',link:bv('ra-mau'),label:'Ra máu phải làm gì'},
+ postbleed:{title:'Ra máu sau sinh: khi nào đi viện ngay?',text:'Thấm đẫm từ một băng trong một giờ, cục máu lớn hơn quả trứng hoặc máu ra đột ngột nhiều: đến viện ngay. Chảy máu ồ ạt, choáng, ngất hoặc khó thở: gọi 115.',link:bv('san-dich-sau-sinh'),label:'Sản dịch thế nào là bình thường'},
+ water:{title:'Nghi rỉ ối hoặc vỡ ối: đến viện ngay',text:'Đi ngay dù chưa đau bụng. '+HOSPITAL,link:bv('ri-oi'),label:'Nghi rỉ ối phải làm gì'},
+ pain:{title:'Đau bụng khi mang thai: khi nào đi ngay?',text:'Đau dữ dội, đau liên tục, đau lệch một bên, kèm ra máu, choáng, hoặc có cơn gò đều khi chưa đủ 37 tuần: đến khoa sản ngay. Ngất hoặc lả người: gọi 115.',link:'./index.html#canh-bao',label:'Xem dấu hiệu cảnh báo'},
+ head:{title:'Có thể là tiền sản giật: khi nào đi ngay?',text:'Đang mang thai hoặc mới sinh mà đau đầu dữ dội, nhìn mờ hoặc phù đột ngột mặt, tay: đến bệnh viện ngay. Huyết áp đo được cao hơn ngưỡng bác sĩ đã dặn cũng cần báo ngay. Co giật hoặc ngất: gọi 115.',link:bv('tien-san-giat'),label:'Nhận biết tiền sản giật'},
+ fever:{title:'Sốt từ 38°C hoặc nôn không giữ được nước: đi khám ngay',text:'Mẹ bầu hoặc mẹ mới sinh sốt từ 38°C cần đi khám ngay, kể cả khi uống thuốc đã hạ sốt. Nôn nhiều không giữ được nước cũng vậy. Khó thở, lơ mơ hoặc ngất: gọi 115.',link:bv('cum-va-sot-thai-ky'),label:'Sốt khi mang thai'},
+ chest:{title:'Khó thở rõ, đau ngực, ngất hoặc co giật: gọi 115',text:'Gọi cấp cứu 115 hoặc đến khoa cấp cứu ngay; nhờ người ở bên cạnh hỗ trợ.',link:'./index.html#canh-bao',label:'Xem dấu hiệu cảnh báo'}
+};
+export function alertFor(query){
+ const raw=String(query??'').toLowerCase().normalize('NFC'),q=normalizeText(query);if(!q)return null;
+ if(SELF_ACCENT.test(raw)||(!hasAccent(raw)&&(SELF.test(q)||q==='tu tu'||w('muon tu tu').test(q))))return ALERTS.self;
+ if(notMoving(q,raw))return ALERTS.move;
+ const inBelly=PREG.test(q)||w('thai').test(q);
+ if(BABY.test(q)&&!inBelly&&!w('cho con bu|cho be bu').test(q)&&BABYSICK.test(q))return w('vang da').test(q)&&!w('bo bu|sot|li bi|lo do').test(q)?ALERTS.jaundice:ALERTS.baby;
+ if(w('vang da').test(q)&&!inBelly)return ALERTS.jaundice;
+ if(BLEED.test(q)&&!BLEEDNOT.test(q)&&!MENO.test(q)&&!w('kinh').test(q))return POST.test(q)?ALERTS.postbleed:ALERTS.bleed;
+ if(WATER.test(q)&&!w('hut|vat|sua|mat').test(q))return ALERTS.water;
+ if(CHEST.test(q)&&!w('nghet mui').test(q))return ALERTS.chest;
+ if(HEAD.test(q)&&!w('du phong|phong ngua|sang loc').test(q))return ALERTS.head;
+ if(PAIN.test(q)&&!w('kinh').test(q)&&!POST.test(q))return ALERTS.pain;
+ if(FEVER.test(q)&&!w('sot ruot').test(q))return ALERTS.fever;
+ return null;
+}
+export function alertNode(doc,alert){
+ const box=doc.createElement('section');box.className='search-alert';box.setAttribute('role','alert');
+ box.style.cssText='background:#fff0f0;border:1px solid #e3a9a9;border-left:6px solid #b3261e;border-radius:14px;padding:1rem 1.1rem;margin:1rem 0;color:#6d1620';
+ const h=doc.createElement('h2');h.textContent=alert.title;h.style.cssText='font-size:1.15rem;line-height:1.35;margin:0 0 .4rem;color:#8c1d18';
+ const p=doc.createElement('p');p.textContent=alert.text;p.style.cssText='margin:0 0 .8rem;color:#4d2024';
+ const row=doc.createElement('div');row.style.cssText='display:flex;flex-wrap:wrap;gap:.6rem';
+ const link=(href,label,main)=>{const a=doc.createElement('a');a.href=href;a.textContent=label;a.style.cssText='flex:1 1 9rem;display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:.4rem .9rem;border-radius:12px;font-weight:700;text-decoration:none;border:1px solid #b3261e;'+(main?'background:#b3261e;color:#fff':'background:#fff;color:#8c1d18');return a;};
+ row.append(link('tel:115','Gọi cấp cứu 115',true),link(alert.link,alert.label,false));
+ box.append(h,p,row);return box;
+}

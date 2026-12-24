@@ -53,7 +53,7 @@ export function buildPageSearchIndex(){
  const a=hash(readFileSync(new URL('article-search-index.json',dist)));
  writeFileSync(new URL('page-search-index.json',dist),data);
  const f=new URL('tim-kiem.html',dist);
- writeFileSync(f,readFileSync(f,'utf8').replace(/src="\.\/site-search\.mjs(?:\?[^"]*)?"/,'src="./site-search.mjs?v='+a+'&amp;p='+hash(data)+'"'));
+ writeFileSync(f,readFileSync(f,'utf8').replace(/src="\.\/site-search\.mjs(?:\?[^"]*)?"/,'src="./site-search.mjs?v='+a+'&amp;p='+hash(data)+'&amp;c='+hash(['site-search.mjs','site-search-core.mjs','search-intents.mjs'].map(x=>readFileSync(new URL(x,dist),'utf8')).join(''))+'"'));
  return records.length;
 }
 if(process.argv[1]&&fileURLToPath(import.meta.url)===process.argv[1])console.log('Indexed '+buildPageSearchIndex()+' non-article records.');
