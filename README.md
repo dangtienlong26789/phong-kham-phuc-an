@@ -9,6 +9,7 @@ Website chính thức: https://dangtienlong.vn (GitHub Pages, tên miền khai b
 - Thư viện kiến thức, sổ theo dõi thai kỳ, cẩm nang đi sinh và sau sinh.
 - Hướng dẫn đếm cử động thai và theo dõi đường huyết thai kỳ.
 - Giới thiệu ThS. BSCKII Đặng Tiến Long, học vấn, quá trình công tác, hình ảnh nghề nghiệp, cảm nhận ẩn danh, phòng khám, liên hệ Zalo 09423 96669, thông tin và quy định đặt lịch qua Google Calendar.
+- Cụm bài Tết: ba bài trong `content/tet.mjs` và trang tổng hợp `tet.html` (cập nhật ngày nghỉ trong `scripts/tet-page.mjs` mỗi năm).
 - Cụm bài mùa đông: ba bài trong `content/winter.mjs` và trang tổng hợp `mua-dong.html`.
 - Bốn trang dịch vụ (`dich-vu/`): nội dung nằm trong `content/service-pages.mjs`.
 

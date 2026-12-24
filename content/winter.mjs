@@ -19,15 +19,16 @@ export const winterSources={
  winterGinger:s('NCCIH · Ginger','https://www.nccih.nih.gov/health/ginger')
 };
 export const WINTER_DATE='24/12/2026';
-const FEVER='Sốt từ 38°C: đi khám ngay trong ngày, kể cả khi uống thuốc đã hạ sốt.';
-const EMERGENCY='Khó thở, đau ngực, tím tái, lơ mơ hoặc ngất: gọi 115 hoặc đến cấp cứu ngay.';
-const OBSTETRIC='Ra máu, rỉ ối, đau bụng nhiều hoặc thai máy giảm: đến cơ sở sản khoa ngay.';
-const W=({table,open=true,quick,myth,answer,questions,prompts,guideTitle,...a})=>({
- cat:'benh-ly',stages:['q1','q2','q3'],urgent:true,sourceDate:WINTER_DATE,batch:'winter3',...a,
+export const FEVER='Sốt từ 38°C: đi khám ngay trong ngày, kể cả khi uống thuốc đã hạ sốt.';
+export const EMERGENCY='Khó thở, đau ngực, tím tái, lơ mơ hoặc ngất: gọi 115 hoặc đến cấp cứu ngay.';
+export const OBSTETRIC='Ra máu, rỉ ối, đau bụng nhiều hoặc thai máy giảm: đến cơ sở sản khoa ngay.';
+export const seasonal=(sources,base)=>({table,open=true,quick,myth,answer,questions,prompts,guideTitle,...a})=>({
+ urgent:true,sourceDate:WINTER_DATE,...base,...a,
  know:a.faq.map(x=>x[1]),
  extra:{quick,myth,answer,questions,prompts,table,open,guideTitle,heading:'Khi nào cần đi khám?',caption:'',
-  url:winterSources[a.refs[0]].url,source:winterSources[a.refs[0]].title.split(' · ')[0],resourceLabel:'Đọc tài liệu gốc tại'}
+  url:sources[a.refs[0]].url,source:sources[a.refs[0]].title.split(' · ')[0],resourceLabel:'Đọc tài liệu gốc tại'}
 });
+const W=seasonal(winterSources,{cat:'benh-ly',stages:['q1','q2','q3'],batch:'winter3'});
 export const winterArticles=[
  W({
   id:'cam-lanh-khi-mang-thai',

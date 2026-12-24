@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {articles,categories} from '../content/knowledge-data.mjs';
 const read=file=>readFileSync(new URL('../dist/'+file,import.meta.url),'utf8');
-const publicPages=['chinh-sach.html','index.html','kien-thuc.html','phong-kham-phuc-an.html','bach-phan-vi.html','dem-cu-dong-thai.html','duong-huyet-thai-ky.html','chuan-bi-sinh.html','mua-dong.html'];
+const publicPages=['chinh-sach.html','index.html','kien-thuc.html','phong-kham-phuc-an.html','bach-phan-vi.html','dem-cu-dong-thai.html','duong-huyet-thai-ky.html','chuan-bi-sinh.html','mua-dong.html','tet.html'];
 for(const file of publicPages){
  const html=read(file);
  assert.match(html,/name="robots" content="index, follow, max-image-preview:large"/,file);

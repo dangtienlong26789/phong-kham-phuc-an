@@ -5,7 +5,7 @@ import {STAGES,MILESTONES,WARNINGS} from '../dist/pregnancy-data.mjs';
 import {CHECKLIST} from '../dist/journal-core.mjs';
 const dist=new URL('../dist/',import.meta.url);
 export const pages=[
- ['chinh-sach.html','Biên tập và quyền riêng tư'],['index.html','Theo dõi thai kỳ'],['mua-dong.html','Mẹ bầu khỏe mùa đông'],['chuan-bi-sinh.html','Chuẩn bị đi sinh & sau sinh'],['dem-cu-dong-thai.html','Đếm cử động thai'],['duong-huyet-thai-ky.html','Đường huyết thai kỳ'],['so-theo-doi.html','Sổ theo dõi'],['bach-phan-vi.html','Công cụ bách phân vị thai'],['phong-kham-phuc-an.html','Phòng khám Phúc An']
+ ['chinh-sach.html','Biên tập và quyền riêng tư'],['index.html','Theo dõi thai kỳ'],['mua-dong.html','Mẹ bầu khỏe mùa đông'],['tet.html','Mẹ bầu đón Tết'],['chuan-bi-sinh.html','Chuẩn bị đi sinh & sau sinh'],['dem-cu-dong-thai.html','Đếm cử động thai'],['duong-huyet-thai-ky.html','Đường huyết thai kỳ'],['so-theo-doi.html','Sổ theo dõi'],['bach-phan-vi.html','Công cụ bách phân vị thai'],['phong-kham-phuc-an.html','Phòng khám Phúc An']
 ];
 const clean=s=>String(s||'').replace(/\s+/g,' ').trim();
 function decode(s){return s.replace(/&(#x[0-9a-f]+|#\d+|amp|lt|gt|quot|apos|nbsp|ndash|mdash|hellip);/gi,(m,k)=>{if(k[0]==='#'){const n=k[1].toLowerCase()==='x'?parseInt(k.slice(2),16):Number(k.slice(1));return n>0&&n<=0x10ffff?String.fromCodePoint(n):m;}return ({amp:'&',lt:'<',gt:'>',quot:'"',apos:"'",nbsp:' ',ndash:'–',mdash:'—',hellip:'…'})[k.toLowerCase()]||m;});}
