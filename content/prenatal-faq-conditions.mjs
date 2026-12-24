@@ -44,7 +44,7 @@ u('sai-so-can-nang-thai','Cân nặng thai trên siêu âm có chính xác khôn
 ['Máy siêu âm cân bé bằng cách nào?','Cân nặng ước tính (EFW) được tính từ các số đo như vòng đầu, vòng bụng và chiều dài xương đùi. Không phải cân nặng thực tế.'],
 ['Chênh vài trăm gam có bất thường?','Sai số thường khoảng 10–15%, có thể lớn hơn tùy hình ảnh, kích thước và công thức. Không kết luận tăng hay giảm cân từ hai lần đo quá sát nhau.'],
 ['Nên đọc thêm gì?','Tuổi thai đã xác định, bách phân vị, vòng bụng, diễn tiến tăng trưởng, ối và Doppler khi có chỉ định.']
-],['Mang kết quả các lần đo trước.','Hỏi khoảng cách kiểm tra tăng trưởng phù hợp.']),
+],['Mang kết quả các lần đo trước.','Hỏi ngày siêu âm cân nặng lần tới. Hai lần đo quá gần nhau dễ sai lệch, nên không tự đi đo thêm vài ngày sau.']),
 u('ngoi-mong','Thai ngôi mông: có tự quay đầu được không?','Ngôi mông thường gặp ở thai nhỏ; cuối thai kỳ cần tư vấn kế hoạch sinh.',['breech'],'ngôi mông ngôi ngược quay đầu ngoại xoay thai',[
 ['Ngôi mông là gì?','Mông hoặc chân bé hướng về phía cổ tử cung. Nhiều bé tự đổi ngôi khi thai chưa đủ tháng.'],
 ['Ngôi mông có bắt buộc mổ đẻ?','Không tự động ở mọi tuổi thai. Nếu còn ngôi mông khoảng 36–37 tuần, bác sĩ đánh giá khả năng ngoại xoay thai, sinh mổ hoặc sinh đường âm đạo chọn lọc tại cơ sở đủ điều kiện.'],

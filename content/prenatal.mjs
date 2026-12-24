@@ -108,7 +108,7 @@ enrich('gian-be-than-thai-nhi',[
  'Ghi lại tuổi thai, số đo hai bên, lượng ối và nhóm UTD trên phiếu.',
  'Hỏi lịch khám lại và có cần siêu âm thận cho bé sau sinh không.'
 ],'Theo đường đi của nước tiểu từ bể thận xuống niệu quản và bàng quang. Phần rộng ở giữa thận là nơi bác sĩ đo.','isolated-pyelectasis.html',['chopUTD','aapUTD'],
-'Mẹ uống ít nước đi thì bể thận bé sẽ nhỏ lại?','Không nên tự hạn chế nước hoặc cố uống thật nhiều để thay đổi số đo. Hãy duy trì lượng nước phù hợp theo hướng dẫn chăm sóc thai của mẹ.',[
+'Mẹ uống ít nước đi thì bể thận bé sẽ nhỏ lại?','Không nên tự hạn chế nước hoặc cố uống thật nhiều để thay đổi số đo. Mẹ cứ uống nước bình thường theo cơn khát.',[
 ['Cùng là 6 mm, vì sao tuần 22 và tuần 32 lại khác nhau?','Từ tuần 16 đến hết tuần 27, đường kính từ 4 đến dưới 7 mm có thể thuộc nhóm nguy cơ thấp UTD A1. Từ 28 tuần, khoảng này là 7 đến dưới 10 mm. Vì vậy, 6 mm ở tuần 22 có thể là giãn nhẹ, còn ở tuần 32 thì dưới ngưỡng giãn nếu các cấu trúc khác bình thường.'],
 ['Bao nhiêu là vừa hoặc nặng?','Từ 7 mm ở tuần 16–27 hoặc từ 10 mm khi đã đủ 28 tuần, bé thuộc nhóm nguy cơ cao hơn UTD A2–3. Bất thường đài thận ngoại vi, nhu mô, niệu quản, bàng quang hoặc thiểu ối không giải thích được cũng có thể làm tăng mức nguy cơ dù số đo nhỏ hơn. Cần đọc cả phiếu để phân loại.'],
 ['Giãn cả hai bên ở bé trai có đáng lo hơn?','Giãn đường tiết niệu hay gặp ở bé trai. Một nguyên nhân cần loại trừ khi cả hai bên cùng giãn và bàng quang to là van niệu đạo sau gây cản trở dòng tiểu. Giới tính hay số bên giãn riêng lẻ không quyết định tiên lượng.'],
