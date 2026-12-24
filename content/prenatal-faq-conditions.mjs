@@ -82,43 +82,43 @@ u('hen-sieu-am-lai','Vì sao bác sĩ hẹn siêu âm lại sau vài ngày hoặ
 ],['Ghi lại cấu trúc hoặc chỉ số cần kiểm tra lại.','Giữ đúng lịch và mang ảnh, phiếu siêu âm trước.']),
 p('tuyen-giap-thai-ky','Rối loạn tuyến giáp trong thai kỳ','Cả suy giáp và cường giáp cần được đánh giá theo tuổi thai, bệnh nền và thuốc.',['thyroid'],'TSH FT4 suy giáp cường giáp Basedow tuyến giáp',[
 ['Vì sao cần theo dõi tuyến giáp?','Hormon tuyến giáp cần cho sức khỏe mẹ và thai. Bệnh chưa kiểm soát có thể tăng nguy cơ biến chứng thai kỳ.'],
-['TSH bất thường là phải dùng thuốc?','Không tự kết luận. Bác sĩ diễn giải TSH và FT4 theo thai kỳ, xét nghiệm kháng thể khi cần, tiền sử và triệu chứng.'],
+['TSH bất thường là phải dùng thuốc?','Chưa chắc. Mức TSH bình thường khi mang thai khác với lúc chưa có thai. Bác sĩ xem TSH cùng FT4, tuổi thai và tiền sử bệnh, đôi khi thử thêm kháng thể tuyến giáp, rồi mới quyết định có cần thuốc không.'],
 ['Đang uống thuốc tuyến giáp có cần dừng không?','Không tự dừng hoặc đổi liều. Liều và loại thuốc có thể cần điều chỉnh trong thai kỳ và sau sinh.']
-],['Thông báo bệnh tuyến giáp hoặc thuốc đang dùng sớm khi có thai.','Giữ lịch xét nghiệm và phối hợp nội tiết–sản khoa.']),
+],['Đang uống levothyroxine: gọi bác sĩ ngay khi que thử hai vạch, không đợi lần khám thai đầu. Nhu cầu thuốc thường tăng từ rất sớm nên liều có thể phải tăng.','Giữ lịch xét nghiệm và phối hợp nội tiết–sản khoa.']),
 p('u-mat-thai-ky','Ngứa lòng bàn tay, bàn chân: ứ mật thai kỳ','Ngứa không nổi ban, đặc biệt về đêm, cần đánh giá acid mật và chức năng gan.',['chol'],'ứ mật thai kỳ ICP ngứa lòng bàn tay bàn chân acid mật',[
 ['Ngứa do ứ mật là gì?','Ứ mật thai kỳ có thể gây ngứa nhiều, thường không có ban nguyên phát; lòng bàn tay và chân có thể bị ảnh hưởng.'],
 ['Men gan bình thường có loại trừ không?','Không. Acid mật và xét nghiệm gan giúp đánh giá; nếu vẫn ngứa, bác sĩ có thể hẹn xét nghiệm lại vì triệu chứng có thể xuất hiện trước bất thường xét nghiệm.'],
-['Bé có nguy cơ gì?','Nguy cơ thay đổi theo mức acid mật và bệnh phối hợp. Bác sĩ lập kế hoạch theo dõi, điều trị triệu chứng và thời điểm sinh phù hợp.']
-],['Liên hệ khám sản sớm nếu ngứa dai dẳng không rõ nguyên nhân.','Không tự dùng thuốc hoặc thảo dược giải độc gan.'],'Thai máy giảm, vàng da rõ, đau bụng dữ dội hoặc rất mệt: đến viện ngay.',['q2','q3']),
-p('nhiem-khuan-tiet-nieu-thai-ky','Nhiễm khuẩn tiết niệu trong thai kỳ','Nhiễm khuẩn có thể không triệu chứng hoặc gây tiểu buốt, cần xét nghiệm và điều trị phù hợp.',['uti'],'UTI viêm bàng quang viêm thận bể thận cấy nước tiểu',[
+['Bé có nguy cơ gì?','Nguy cơ phụ thuộc vào mức acid mật. Dưới 40 µmol/L, nguy cơ cho bé gần như bình thường và thường có thể sinh vào khoảng 40 tuần. Từ 40 đến 99, thường tính sinh ở tuần 38–39. Từ 100 trở lên, nguy cơ thai lưu tăng rõ nên thường tính sinh sớm hơn, khoảng tuần 35–36. Đa thai, tiền sản giật hoặc đái tháo đường có thể làm mốc này sớm hơn.']
+],['Ngứa mà da không nổi ban, nhất là ngứa lòng bàn tay, bàn chân hoặc tăng về đêm: đi khám trong ngày để thử acid mật và men gan.','Không tự dùng thuốc hoặc thảo dược giải độc gan.'],'Thai máy giảm, vàng da rõ, đau bụng dữ dội hoặc rất mệt: đến viện ngay.',['q2','q3']),
+p('nhiem-khuan-tiet-nieu-thai-ky','Nhiễm khuẩn tiết niệu trong thai kỳ','Có thể không thấy gì hoặc chỉ tiểu buốt. Cần cấy nước tiểu để biết vi khuẩn và uống kháng sinh bác sĩ kê cho thai phụ.',['uti'],'UTI viêm bàng quang viêm thận bể thận cấy nước tiểu',[
 ['Có thể nhiễm khuẩn dù không tiểu buốt?','Có. Cấy nước tiểu giúp phát hiện vi khuẩn niệu không triệu chứng; thai phụ có thể cần điều trị để giảm nguy cơ viêm thận.'],
 ['Chỉ uống nhiều nước có khỏi không?','Không thay thế kháng sinh khi có chỉ định. Bác sĩ lựa chọn thuốc dựa trên cấy, mức độ bệnh, tuổi thai và dị ứng.'],
 ['Dấu hiệu viêm thận là gì?','Sốt, rét run, đau hông lưng, nôn hoặc mệt rõ có thể gợi ý viêm thận bể thận và cần khám khẩn.']
-],['Khám và lấy mẫu nước tiểu theo chỉ định nếu tiểu buốt hoặc tiểu rắt.','Dùng thuốc đúng đơn, hỏi lịch kiểm tra lại.'],'Sốt, đau hông lưng, nôn nhiều hoặc choáng: đến viện ngay.'),
+],['Tiểu buốt, tiểu rắt: đi khám trong ngày để thử nước tiểu. Uống hết liệu trình dù đã đỡ, rồi cấy lại nước tiểu sau điều trị để chắc đã hết vi khuẩn.','Dùng thuốc đúng đơn, hỏi lịch kiểm tra lại.'],'Sốt, đau hông lưng, nôn nhiều hoặc choáng: đến viện ngay.'),
 p('u-xo-tu-cung-thai-ky','U xơ tử cung khi mang thai','Ảnh hưởng tùy kích thước, vị trí u và liên quan bánh rau, cổ tử cung.',['fibroid'],'u xơ tử cung thai kỳ nhân xơ đau u xơ',[
 ['U xơ có ảnh hưởng thai không?','Nhiều thai phụ có u xơ vẫn mang thai thuận lợi. Một số vị trí hoặc kích thước có thể liên quan đau, ngôi bất thường hay khó khăn khi sinh.'],
-['Có phải mổ lấy u khi có thai?','Không thường quy. Phẫu thuật trong thai kỳ mang nguy cơ chảy máu; chỉ cân nhắc trong tình huống chọn lọc bởi chuyên gia.'],
+['Có phải mổ lấy u khi có thai?','Hầu như không. Mổ bóc u khi đang mang thai dễ chảy máu nhiều. Bác sĩ chỉ tính đến khi có biến chứng nặng mà thuốc và nghỉ ngơi không giải quyết được. Phần lớn mẹ chỉ cần theo dõi và xử lý u sau sinh nếu còn triệu chứng.'],
 ['Đau có chắc do u xơ?','Không. Đau bụng có nhiều nguyên nhân sản khoa và ngoại khoa; không tự quy mọi cơn đau cho u.']
 ],['Theo dõi kích thước và vị trí u khi khám.','Trao đổi kế hoạch sinh dựa trên vị trí u và tình trạng mẹ–thai.']),
 p('nang-buong-trung-thai-ky','Nang buồng trứng trong thai kỳ','Đa số nang đơn giản có thể theo dõi; nguy cơ phụ thuộc hình thái, kích thước và triệu chứng.',['ovary'],'u nang buồng trứng nang hoàng thể xoắn phần phụ',[
 ['Nang ở đầu thai kỳ có phải bệnh?','Một số là nang hoàng thể sinh lý và có thể nhỏ dần. Bác sĩ đánh giá nang đơn giản hay phức tạp, kích thước và dấu hiệu nghi ngờ.'],
 ['Phát hiện nang có phải phẫu thuật ngay?','Không. Nang không triệu chứng, hình thái lành tính có thể được theo dõi; nang nghi xoắn, vỡ hoặc nghi ác tính cần xử trí chuyên khoa.'],
 ['Khi nào nghi xoắn nang?','Đau bụng một bên đột ngột, có thể kèm nôn, cần đến viện ngay để loại trừ xoắn và nguyên nhân cấp cứu khác.']
-],['Mang mô tả hình thái và kích thước nang.','Theo dõi lại theo chỉ định; không tự dùng thuốc làm tan nang.'],'Đau bụng đột ngột dữ dội, nôn, choáng hoặc ra máu: đi cấp cứu.'),
+],['Mang mô tả hình thái và kích thước nang.','Hỏi rõ ngày siêu âm lại và ghi kích thước nang mỗi lần khám. Không tự uống thuốc làm tan nang.'],'Đau bụng đột ngột dữ dội, nôn, choáng hoặc ra máu: đi cấp cứu.'),
 p('vo-oi-non-pprom','Vỡ ối non trước 37 tuần (PPROM)','Rỉ hoặc vỡ ối trước chuyển dạ và trước 37 tuần cần đánh giá ngay tại viện.',['pprom'],'PPROM vỡ ối non rỉ ối sinh non nhiễm trùng ối',[
 ['PPROM khác rỉ ối nghi ngờ thế nào?','PPROM là vỡ màng ối trước chuyển dạ và trước 37 tuần. Dịch âm đạo có thể do nước tiểu hoặc dịch tiết; cần khám xác định.'],
-['Ối vỡ có phải sinh ngay?','Không phải mọi trường hợp. Tuổi thai, nhiễm trùng, tình trạng thai và chuyển dạ quyết định theo dõi hay sinh. Điều trị tại viện có thể gồm kháng sinh và thuốc hỗ trợ thai tùy chỉ định.'],
+['Ối vỡ có phải sinh ngay?','Không phải lúc nào cũng vậy. Nếu mẹ không nhiễm trùng, bé ổn và chưa chuyển dạ, bác sĩ thường theo dõi tại viện để bé lớn thêm, có thể tới tuần 37. Mẹ được dùng kháng sinh khoảng 10 ngày để giảm nhiễm trùng và, khi thai còn non, tiêm thuốc giúp phổi bé trưởng thành. Có nhiễm trùng hoặc bé không ổn thì cần sinh sớm.'],
 ['Dấu hiệu nhiễm trùng?','Sốt, rét run, đau tử cung, dịch có mùi hôi hoặc thai máy giảm cần báo ngay với đội chăm sóc.']
 ],['Đến cơ sở sản khoa ngay khi nghi rỉ ối.','Dùng băng sạch, ghi nhận màu dịch; không thụt rửa, không đặt vật vào âm đạo.'],'Nghi vỡ ối dù không có cơn gò: đến viện ngay.',['q2','q3']),
 p('thai-qua-ngay-du-sinh','Thai quá ngày dự sinh: khi nào cần sinh?','Ngày dự sinh không phải hạn tuyệt đối, nhưng nguy cơ tăng dần khi thai kéo dài.',['postdate'],'thai quá ngày 40 41 42 tuần khởi phát chuyển dạ',[
-['Qua 40 tuần có phải bất thường?','Không nhất thiết. Ngày dự sinh là ước tính, ưu tiên tuổi thai xác định sớm. Thai 41 tuần trở đi cần thảo luận kế hoạch sinh.'],
-['Có thể chờ tùy ý đến 42 tuần?','Không nên tự quyết định. NICE khuyến nghị trao đổi lợi ích và nguy cơ khởi phát chuyển dạ từ 41+0 tuần ở thai kỳ không biến chứng; bệnh lý hoặc dấu hiệu mẹ–thai bất thường có thể cần sinh sớm hơn.'],
+['Qua 40 tuần có phải bất thường?','Không nhất thiết. Ngày dự sinh là ước tính, ưu tiên tuổi thai xác định sớm. Nếu đến 41 tuần chưa chuyển dạ, mẹ cần đi khám để chốt ngày sinh, không chờ thêm ở nhà.'],
+['Có thể chờ tùy ý đến 42 tuần?','Không nên. Với thai kỳ khỏe mạnh, hướng dẫn NICE của Anh khuyên bàn việc khởi phát chuyển dạ từ 41 tuần, vì chờ lâu hơn làm nguy cơ cho bé tăng dần. Mẹ có tăng huyết áp, đái tháo đường, ít ối hoặc bé chậm lớn thường cần sinh sớm hơn mốc này.'],
 ['Theo dõi tim thai bình thường có bảo đảm an toàn?','Không tuyệt đối. Theo dõi chỉ phản ánh thời điểm khảo sát; cần tiếp tục chú ý thai máy, cơn gò, rỉ ối.']
 ],['Xác nhận tuổi thai và lịch khám sau ngày dự sinh.','Cùng bác sĩ thống nhất kế hoạch khởi phát hoặc theo dõi.'],danger,['q3']),
 p('giam-tieu-cau-thai-ky','Giảm tiểu cầu trong thai kỳ','Cần phân biệt giảm nhẹ sinh lý với tiền sản giật, bệnh miễn dịch và nguyên nhân khác.',['platelets'],'tiểu cầu thấp thrombocytopenia ITP HELLP',[
 ['Tiểu cầu thấp có nguy hiểm?','Giảm nhẹ cuối thai kỳ có thể là lành tính, nhưng mức độ, xu hướng và triệu chứng quyết định nguy cơ chảy máu và nguyên nhân.'],
-['Chỉ uống thuốc bổ có tăng tiểu cầu không?','Không tự điều trị. Cần kiểm tra công thức máu, huyết áp, chức năng gan và các xét nghiệm khác theo tình huống.'],
-['Có ảnh hưởng gây tê khi sinh?','Có thể. Bác sĩ sản và gây mê căn cứ số lượng, diễn tiến, nguyên nhân, đông máu và nguy cơ để chọn phương án an toàn.']
+['Chỉ uống thuốc bổ có tăng tiểu cầu không?','Không. Thuốc bổ không làm tăng tiểu cầu nếu nguyên nhân là tiền sản giật hay bệnh miễn dịch. Mẹ cần đo huyết áp, thử lại công thức máu và men gan để tìm nguyên nhân trước.'],
+['Có ảnh hưởng gây tê khi sinh?','Có thể. Nếu tiểu cầu từ 70 G/L (70.000/mm³) trở lên, ổn định và không có rối loạn đông máu, gây tê thường vẫn làm được. Từ 50 đến dưới 70, bác sĩ gây mê cân nhắc từng người. Dưới 50 thường tránh gây tê. Mẹ nên gặp bác sĩ gây mê trước ngày sinh.']
 ],['Mang kết quả công thức máu các lần trước.','Báo tiền sử xuất huyết, bầm tím và thuốc đang dùng.'],'Đau đầu dữ dội, nhìn mờ, đau thượng vị, chảy máu bất thường: đến viện ngay.'),
 p('hen-phe-quan-thai-ky','Hen phế quản khi mang thai','Kiểm soát hen tốt giúp bảo vệ mẹ và thai; không tự ngừng thuốc.',['asthma'],'hen suyễn khó thở thuốc hít thai kỳ',[
 ['Hen có nặng hơn khi mang thai?','Có thể cải thiện, không đổi hoặc nặng hơn. Cơn hen không kiểm soát có thể làm giảm oxy và ảnh hưởng mẹ–thai.'],
@@ -126,9 +126,9 @@ p('hen-phe-quan-thai-ky','Hen phế quản khi mang thai','Kiểm soát hen tố
 ['Khi nào cần cấp cứu?','Khó thở tăng, nói không thành câu, tím tái hoặc thuốc cắt cơn không hiệu quả là dấu hiệu cần cấp cứu.']
 ],['Cùng bác sĩ lập kế hoạch kiểm soát hen và kỹ thuật dùng thuốc hít.','Báo tăng triệu chứng hoặc nhu cầu thuốc cắt cơn.'],'Khó thở dữ dội, tím tái hoặc không đáp ứng thuốc cắt cơn: gọi 115.'),
 p('viem-gan-b-thai-ky','Viêm gan B khi mang thai: bảo vệ bé từ lúc sinh','Xác định tình trạng chức năng gan và tải lượng virus để lập kế hoạch dự phòng lây truyền.',['hbv'],'HBsAg HBV DNA viêm gan B thai kỳ HBIG vaccine sơ sinh',[
-['HBsAg dương tính có nghĩa gì?','Gợi ý nhiễm HBV; cần đánh giá thêm chức năng gan, tải lượng virus và tình trạng bệnh để quyết định chăm sóc mẹ.'],
+['HBsAg dương tính có nghĩa gì?','Nghĩa là mẹ đang mang virus viêm gan B. Mẹ cần thử men gan và đo lượng virus trong máu (HBV DNA). Nếu HBV DNA trên 200.000 IU/mL, bác sĩ thường kê thuốc kháng virus trong ba tháng cuối để giảm nguy cơ lây cho bé.'],
 ['Mẹ có chắc chắn lây cho con?','Không. Dự phòng đúng giúp giảm nguy cơ. Một số mẹ có tải lượng cao cần thuốc kháng virus theo bác sĩ.'],
-['Trẻ cần làm gì sau sinh?','Trẻ sinh từ mẹ nhiễm HBV cần tiêm vaccine viêm gan B và globulin miễn dịch HBIG càng sớm càng tốt theo hướng dẫn cơ sở sinh, thường trong 12 giờ, hoàn thành lịch tiêm và xét nghiệm đánh giá sau đó.']
+['Trẻ cần làm gì sau sinh?','Bé cần hai mũi càng sớm càng tốt, tốt nhất trong 12 giờ đầu: vaccine viêm gan B và globulin miễn dịch (HBIG). Trước ngày sinh, mẹ hỏi bệnh viện có sẵn HBIG không. Sau đó bé tiêm đủ các mũi còn lại và xét nghiệm máu theo lịch bác sĩ nhi hẹn để biết đã được bảo vệ chưa.']
 ],['Mang kết quả HBsAg và HBV DNA khi khám.','Thông báo cơ sở sinh trước để bảo đảm dự phòng cho trẻ, không tự dừng thuốc.']),
 p('lien-cau-nhom-b-gbs','Liên cầu nhóm B (GBS) và dự phòng cho trẻ sơ sinh','GBS có thể cư trú không triệu chứng; kết quả xét nghiệm hỗ trợ quyết định kháng sinh lúc chuyển dạ.',['gbs'],'GBS liên cầu nhóm B cấy âm đạo trực tràng kháng sinh chuyển dạ',[
 ['GBS dương tính có phải bệnh lây qua đường tình dục?','Không. GBS thường cư trú ở đường tiêu hóa hoặc sinh dục và không nhất thiết gây bệnh cho mẹ. Một số trẻ có thể nhiễm khuẩn quanh lúc sinh.'],
@@ -137,7 +137,7 @@ p('lien-cau-nhom-b-gbs','Liên cầu nhóm B (GBS) và dự phòng cho trẻ sơ
 ],['Hỏi bác sĩ lịch sàng lọc GBS tại nơi dự sinh.','Mang kết quả khi nhập viện và báo dị ứng kháng sinh.'],danger,['q3']),
 p('soi-tiet-nieu-thai-ky','Sỏi đường tiết niệu khi mang thai','Đau hông lưng có thể do sỏi hoặc bệnh khác; cần đánh giá tắc nghẽn và nhiễm khuẩn.',['stone','uti'],'sỏi thận sỏi niệu quản đau quặn thận thai kỳ',[
 ['Sỏi có biểu hiện gì?','Đau hông lưng lan xuống bẹn, tiểu máu, buồn nôn có thể gặp. Thai kỳ cũng có giãn đường tiết niệu sinh lý, không phải lúc nào giãn là sỏi.'],
-['Có tự uống thuốc giảm đau hoặc thuốc tống sỏi được không?','Không. Thuốc và chẩn đoán hình ảnh phải phù hợp thai kỳ. Siêu âm thường là phương pháp đánh giá đầu tiên.'],
+['Có tự uống thuốc giảm đau hoặc thuốc tống sỏi được không?','Không. Nhiều thuốc giảm đau như ibuprofen, diclofenac không nên tự dùng khi mang thai, và thuốc tống sỏi chưa chắc an toàn. Mẹ đi khám để siêu âm trước, vì siêu âm không có tia X.'],
 ['Khi nào cần can thiệp?','Tắc nghẽn kèm nhiễm khuẩn, đau không kiểm soát hoặc ảnh hưởng chức năng thận cần đánh giá chuyên khoa khẩn.']
 ],['Khám sản và tiết niệu khi đau hông lưng.','Không tự dùng thuốc giảm đau hoặc thuốc nam.'],'Sốt rét run, đau dữ dội, nôn liên tục hoặc tiểu rất ít: đến viện ngay.'),
 p('huyet-khoi-thai-ky','Huyết khối tĩnh mạch trong thai kỳ và sau sinh','Đau sưng một chân, khó thở hoặc đau ngực bất thường cần đánh giá khẩn.',['vte'],'DVT VTE thuyên tắc phổi huyết khối chân sau sinh',[

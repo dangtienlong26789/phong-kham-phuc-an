@@ -44,7 +44,7 @@ export const third={
  end:['Ghi món ăn và thời điểm khởi phát.','Theo dõi nhiệt độ và số lần đi tiểu.','Nghi ngộ độc nấm hoặc hóa chất cần cấp cứu ngay.']},
 'dai-thao-duong':{
  intro:'Sau khi nhận kết quả đường huyết cao, mẹ bắt đầu từ đâu?',
- quick:['Xin bác sĩ ghi rõ mục tiêu lúc đói và sau ăn.','Ghi giờ đo, kết quả và bữa ăn tương ứng.','Nếu run hoặc vã mồ hôi khi đang dùng thuốc, kiểm tra đường huyết và xử trí ngay theo kế hoạch đã được hướng dẫn.'],
+ quick:['Xin bác sĩ ghi rõ mục tiêu lúc đói và sau ăn.','Ghi giờ đo, kết quả và bữa ăn tương ứng.','Nếu run hoặc vã mồ hôi khi đang dùng thuốc, đo đường huyết ngay; dưới 3,9 mmol/L thì uống 15 g đường và đo lại sau 15 phút.'],
  urgent:'Nếu ngất, co giật, lú lẫn hoặc không thể nuốt an toàn, gọi 115 ngay. Không cho người mất ý thức ăn uống. Nếu nôn liên tục, không giữ được nước hoặc thai máy giảm, đến viện ngay.',
  soon:'Báo đội ngũ điều trị trong ngày nếu số đo nhiều lần ngoài mục tiêu hoặc có đợt hạ đường huyết. Không tự tăng hay giảm liều.',
  home:'Khi khỏe và đường huyết trong mục tiêu, tiếp tục đo theo lịch, ăn đủ chất và vận động theo hướng dẫn.',
