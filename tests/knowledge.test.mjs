@@ -132,9 +132,13 @@ for(const [i,q] of ['do mo da gay','xuong mui','EIF','ruot tang am','UTD','CPC']
 }
 for(const a of articles.filter(x=>x.extra)){
  const html=readFileSync('dist/bai-viet/'+a.id+'.html','utf8');
- for(const token of ['Mẹ đọc nhanh trong 30 giây',a.extra.url,a.extra.myth,...a.extra.questions.flat()])assert.ok(html.includes(token),a.id+' '+token);
- assert.equal(html.match(/<summary>/g).length,1+(a.extra.open?0:a.faq.length)+a.extra.questions.length);
- for(const id of ['buoc-tiep','doc-phieu','hoi-dap','ghi-nho'])assert.ok(html.includes('href="#'+id+'"')&&html.includes('id="'+id+'"'));
+ const extra=a.extra.questions.filter(([q])=>!a.faq.some(x=>x[0]===q));
+ for(const token of ['Mẹ đọc nhanh trong 30 giây',a.extra.url,a.extra.myth,...extra.flat()])assert.ok(html.includes(token),a.id+' '+token);
+ // Câu trả lời chính hiện sẵn, mỗi câu hỏi chỉ xuất hiện một lần, đủ ba câu hỏi bác sĩ.
+ assert.equal(html.match(/<summary>/g).length,1+extra.length,a.id);
+ for(const [q] of a.faq)assert.equal(html.split('<h3>'+q+'</h3>').length,2,a.id+' '+q);
+ assert.equal(html.split('id="ghi-nho"')[1].split('</section>')[0].match(/<li>/g).length,3,a.id);
+ for(const id of ['buoc-tiep','doc-phieu','ghi-nho',...(extra.length?['hoi-dap']:[])])assert.ok(html.includes('href="#'+id+'"')&&html.includes('id="'+id+'"'));
  assert.equal(html.split('Mẹ đọc nhanh trong 30 giây').length,2);
  assert.ok(html.includes(a.extra.caption));
 }

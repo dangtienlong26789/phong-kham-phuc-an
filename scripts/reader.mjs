@@ -36,9 +36,8 @@ export function enhance(s,file,prefix){
   if(!date)throw Error('Missing source date for '+file);
   s=s.replace(/<span>Cập nhật [^<]+<\/span><span>ThS. BSCKII Đặng Tiến Long<\/span>/,'<span>Tác giả · ThS. BSCKII Đặng Tiến Long</span><a class="source-jump" href="#tai-lieu">Nguồn tổng hợp ngày '+date+'</a>').replace('<div class="article-sources">','<div class="article-sources" id="tai-lieu">');
   s=s.replace(/<p class="editor-note">[\s\S]*?<\/p>/g,'').replace('<h3>Nguồn tham khảo</h3>', '<h3>Nguồn tham khảo</h3><p class="editor-note">Cập nhật trình bày và liên kết ngày <time datetime="2026-12-16">16/12/2026</time> · <a href="../chinh-sach.html#bien-tap">Cách biên tập và góp ý</a></p>');
-  if(s.includes('class="pilot"'))s=s.replace('2026-12-16">16/12/2026','2026-12-17">17/12/2026');
-  if(date==='24/12/2026')s=s.replace('2026-12-17">17/12/2026','2026-12-24">24/12/2026');
-  if([...early,...prenatal].some(a=>file==='bai-viet/'+a.id+'.html'))s=s.replace('Tác giả · ThS. BSCKII Đặng Tiến Long','Thư viện · Đồng hành cùng mẹ và bé').replace('Cập nhật trình bày và liên kết ngày','Đăng ngày');
+  if(s.includes('class="pilot"'))s=s.replace('2026-12-16">16/12/2026','2026-12-24">24/12/2026');
+  if([...early,...prenatal].some(a=>file==='bai-viet/'+a.id+'.html'))s=s.replace('Tác giả · ThS. BSCKII Đặng Tiến Long','Thư viện · Đồng hành cùng mẹ và bé');
  }
  if(file!=='index.html')s=s.replace('index.html#thai-ky">Thai kỳ của tôi</a>','index.html#thai-ky">Thai kỳ</a>');
  s=s.replace(/<link rel="stylesheet" data-reader[^>]*>/g,'').replace('</head>','<link rel="stylesheet" data-reader href="'+prefix+'reader.css?v=79"></head>');

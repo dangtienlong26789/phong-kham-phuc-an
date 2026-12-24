@@ -28,7 +28,7 @@ import {fourth} from '../scripts/reading-fourth.mjs';
 assert.equal(Object.keys(fourth).length,8);
 for(const [id,t] of Object.entries(fourth)){
  const html=readFileSync(new URL('../dist/bai-viet/'+id+'.html',import.meta.url),'utf8');
- assert.equal(html.split('id="hoi-dap"')[1].split('</section>')[0].match(/<summary>/g).length,t.faq.length);
+ assert.equal(html.split('id="hoi-dap"')[1].split('</section>')[0].match(/<h3>/g).length,t.faq.length);
  if(id==='thai-may')assert.ok(html.includes('href="../dem-cu-dong-thai.html"'));
  if(id.startsWith('chuan-bi-do'))assert.equal(html.match(/type="checkbox"/g).length,27);
 }
@@ -36,7 +36,7 @@ import {fifth} from '../scripts/reading-fifth.mjs';
 assert.equal(Object.keys(fifth).length,10);
 for(const [id,t] of Object.entries(fifth)){
  const html=readFileSync(new URL('../dist/bai-viet/'+id+'.html',import.meta.url),'utf8');
- assert.equal(html.split('id="hoi-dap"')[1].split('</section>')[0].match(/<summary>/g).length,t.faq.length);
+ assert.equal(html.split('id="hoi-dap"')[1].split('</section>')[0].match(/<h3>/g).length,t.faq.length);
  if(t.heading)assert.ok(html.includes('<h2>'+t.heading+'</h2>')&&html.includes('href="#di-kham">'+t.heading));
  if(['hieu-sieu-am','nghiem-phap-duong-huyet'].includes(id))assert.ok(html.includes('secondary article-action'));
 }
@@ -44,7 +44,7 @@ import {sixth} from '../scripts/reading-sixth.mjs';
 assert.equal(Object.keys(sixth).length,10);
 for(const [id,t] of Object.entries(sixth)){
  const html=readFileSync(new URL('../dist/bai-viet/'+id+'.html',import.meta.url),'utf8');
- assert.equal(html.split('id="hoi-dap"')[1].split('</section>')[0].match(/<summary>/g).length,t.faq.length);
+ assert.equal(html.split('id="hoi-dap"')[1].split('</section>')[0].match(/<h3>/g).length,t.faq.length);
  if(id==='lich-uong-vi-chat'){
   assert.equal(html.split('id="tra-vien"')[1].split('</section>')[0].match(/<summary>/g).length,6);
   assert.ok(html.includes('06:00')&&html.includes('07:30'));
@@ -54,7 +54,7 @@ import {seventh} from '../scripts/reading-seventh.mjs';
 assert.equal(Object.keys(seventh).length,6);
 for(const [id,t] of Object.entries(seventh)){
  const html=readFileSync(new URL('../dist/bai-viet/'+id+'.html',import.meta.url),'utf8');
- assert.equal(html.split('id="hoi-dap"')[1].split('</section>')[0].match(/<summary>/g).length,t.faq.length);
+ assert.equal(html.split('id="hoi-dap"')[1].split('</section>')[0].match(/<h3>/g).length,t.faq.length);
  if(t.groups)assert.equal(html.split('id="tra-0"')[1].split('</section>')[0].match(/<summary>/g).length,6);
  if(t.steps)assert.ok(html.indexOf('id="thao-tac"')>html.indexOf('id="di-kham"')&&html.includes(t.steps[2]));
  if(id.startsWith('cham-soc-'))assert.ok(html.includes('href="tel:115"'));
@@ -63,6 +63,6 @@ import {eighth} from '../scripts/reading-eighth.mjs';
 assert.equal(Object.keys(eighth).length,7);
 for(const [id,t] of Object.entries(eighth)){
  const html=readFileSync(new URL('../dist/bai-viet/'+id+'.html',import.meta.url),'utf8');
- assert.equal(html.split('id="hoi-dap"')[1].split('</section>')[0].match(/<summary>/g).length,t.faq.length);
+ assert.equal(html.split('id="hoi-dap"')[1].split('</section>')[0].match(/<h3>/g).length,t.faq.length);
  if(t.groups)assert.equal(html.split('id="tra-0"')[1].split('</section>')[0].match(/<summary>/g).length,guides[id].rows.length);
 }

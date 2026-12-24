@@ -1,4 +1,7 @@
 import {articles} from '../content/knowledge-data.mjs';
+import {doctorQuestions} from '../content/doctor-questions.mjs';
+// Đoạn cảnh báo có lời khuyên đi khám hay chỉ là lưu ý chung?
+export const mustSee=x=>/115|cấp cứu|đánh giá (ngay|khẩn|sớm)|(khám|viện|khoa|y tế|bác sĩ|điều trị|115) (ngay|sớm|trong ngày)|cần (được )?(đánh giá|khám|liên hệ|đi khám)/i.test(x);
 const prompts={
  'nghet-mui-viem-mui-khi-mang-thai':['Nghẹt mũi, hắt hơi: do dị ứng, cảm lạnh hay do mang thai?','Nguyên nhân nghẹt mũi của tôi là gì?','Tôi có thể dùng loại thuốc xịt mũi nào, trong mấy ngày?','Khi nào tôi cần khám tai mũi họng?'],
  'do-mo-da-gay-tang':['NIPT nguy cơ thấp nhưng độ mờ da gáy tăng, mẹ cần hỏi gì?','Số đo này được đánh giá thế nào theo chiều dài đầu mông?','Ở tuổi thai hiện tại, gia đình còn những lựa chọn xét nghiệm nào?','Khi nào cần kiểm tra hình thái và tim thai?'],
@@ -10,7 +13,8 @@ const prompts={
  'gian-nao-that-ben-thai-nhi':['Não thất bên giãn nhẹ, mẹ cần so sánh điều gì giữa hai lần khám?','Mỗi bên đo được bao nhiêu và có thay đổi so với lần trước không?','Cần khảo sát thêm gì để tìm nguyên nhân?','Khi nào tái khám và cần chuyển kết quả nào cho bác sĩ nhi?']
 };
 export const ninth=Object.fromEntries(articles.filter(a=>a.extra).map(a=>{
- const [intro,...end]=prompts[a.id]??a.extra.prompts;
+ const own=doctorQuestions[a.id];
+ const [intro,...end]=own?[own[0]??a.extra.prompts[0],...own.slice(1)]:prompts[a.id]??a.extra.prompts;
  const {quick,myth,answer,questions}=a.extra;
- return [a.id,{intro,end,quick,myth,truth:answer,heading:a.extra.heading||'Lưu ý khi theo dõi',faq:questions}];
+ return [a.id,{intro,end,quick,myth,truth:answer,heading:a.extra.heading||(mustSee(a.attention)?'Khi nào cần đi khám?':'Lưu ý khi theo dõi'),faq:questions}];
 }));

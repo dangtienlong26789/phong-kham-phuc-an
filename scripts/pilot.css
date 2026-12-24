@@ -34,3 +34,4 @@
 .pilot p b{display:block;color:var(--ink)}
 .pilot p:last-child{margin-bottom:0}
 @media(max-width:780px){.pilot .methods{grid-template-columns:1fr}.readTools span{width:100%}.pilot .readTools button{flex:auto}}
+.pilot #doc-phieu h3,.pilot #hoi-dap h3{margin:1.3rem 0 .35rem;font-size:1.12rem;line-height:1.4}
