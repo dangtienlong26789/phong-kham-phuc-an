@@ -24,6 +24,7 @@ function showError(msg){$('age-error').textContent=msg||'';$('age-error').hidden
 function formDirty(){formEdited=true;if(!result&&!currentResult)return;result=null;currentResult=null;previewAge=null;$('browse-week').value='';checked.clear();render();$('age-caption').textContent='Thông tin đã thay đổi. Bấm Xem hành trình thai kỳ để cập nhật.';}
 function renderDashboard(){
  const age=getAge(), hasAge=age!==null;
+ if($('choice-age'))$('choice-age').textContent=currentResult?'Hôm nay '+Math.floor(currentResult.age/7)+' tuần '+currentResult.age%7+' ngày':'Tính tuổi thai, ngày dự sinh';
  $('trimester').textContent=hasAge?trimester(age):'Chưa nhập tuổi thai';
  $('result-label').textContent=result?'Tuần thai của mẹ':previewAge!==null?'Tuần thai đang xem':'Tuần thai của mẹ';
  $('age-display').textContent=hasAge?Math.floor(age/7)+' tuần'+(result?' '+age%7+' ngày':''):'Cùng bắt đầu nhé!';
