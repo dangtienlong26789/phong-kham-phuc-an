@@ -72,6 +72,7 @@ export const services=[
   description:'Nghiệm pháp dung nạp glucose tuần 24–28 tại Phòng khám Phúc An, Hà Đông: sáng thứ 7, Chủ nhật từ 6h30, chi phí 200.000 đồng, cách nhịn ăn và đặt lịch.',
   lead:'Phát hiện đái tháo đường thai kỳ, kể cả khi mẹ không có triệu chứng. Mẹ đến trước 9h sáng thứ 7 hoặc Chủ nhật.',
   facts:[['Thời điểm','Tuần 24–28 của thai kỳ'],['Sáng thứ 7, Chủ nhật','Có nhân viên từ 6h30'],['Giờ nên đến','Trước 9h sáng'],['Chi phí, gồm 3 lần lấy máu',price.glucose]],
+  arrive:{title:'Đến đúng giờ để kịp làm xét nghiệm',items:[['Sáng thứ 7, Chủ nhật','Đến trước 9h, có nhân viên từ 6h30','Nhịn ăn từ 21h hôm trước, chỉ uống nước lọc. Nên đến sớm để không phải nhịn lâu.'],['Buổi tối trong tuần','Không làm xét nghiệm này','Mẹ vẫn đến khám và hỏi bác sĩ được.']],notes:['Đặt lịch: mẹ chọn giờ trước 9h.','Không đặt được giờ sớm: mẹ cứ đến phòng khám sớm lấy số chờ, trước 9h. Không cần đặt giờ muộn hơn.']},
   hoursNote:'Nghiệm pháp đường huyết chỉ làm vào sáng thứ 7 và Chủ nhật, có nhân viên từ 6h30, mẹ nên đến trước 9h.',
   forWhom:['Mẹ ở tuần 24–28 của thai kỳ','Mẹ có nguy cơ cao, có thể được hẹn đánh giá sớm hơn','Mẹ có kết quả đường huyết bất thường cần tư vấn'],
   includes:['Lấy máu lúc đói, sau uống đường 1 giờ và 2 giờ','Theo dõi mẹ trong lúc chờ','Giải thích kết quả, tư vấn ăn uống và theo dõi nếu cần'],

@@ -62,3 +62,7 @@ assert.ok(birthPage.indexOf('Đến từ 16h30, trước 17h30')>0&&birthPage.in
 assert.ok(birthPage.includes('sổ hộ khẩu có công chứng')&&birthPage.includes('Giấy chuyển viện'));
 const glucosePage=read('dich-vu/nghiem-phap-duong-huyet.html');
 assert.ok(glucosePage.includes('Có nhân viên từ 6h30')&&!glucosePage.includes('7h sáng'));
+// Trang nghiệm pháp đường huyết: giờ đến nằm trước nút đặt lịch đầu tiên trong trang.
+const glucoseMain=glucosePage.slice(glucosePage.indexOf('<main'));
+assert.ok(glucoseMain.indexOf('Đến trước 9h, có nhân viên từ 6h30')>0&&glucoseMain.indexOf('Đến trước 9h, có nhân viên từ 6h30')<glucoseMain.indexOf('booking-cta'));
+assert.ok(glucoseMain.includes('sớm lấy số chờ'));

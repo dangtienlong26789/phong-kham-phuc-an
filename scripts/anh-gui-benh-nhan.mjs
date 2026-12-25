@@ -64,7 +64,7 @@ ${card('triSure First','Hội chứng <b>Down, Edwards, Patau</b>')}${card('triS
 <main><h1>Hướng dẫn xét nghiệm<br>tiểu đường thai kỳ</h1><div class="facts"><div><b>Tuần 24–28</b>của thai kỳ</div><div><b>Thứ 7, Chủ nhật</b>có nhân viên từ 6h30</div><div><b>Trước 9h</b>giờ nên đến</div></div>
 ${st(1,'Những ngày trước','Ăn uống bình thường, không tự kiêng tinh bột. Đang dùng thuốc thì hỏi phòng khám trước, không tự bỏ thuốc.')}
 ${st(2,'Tối hôm trước','Ăn tối xong <b>trước 21h</b>. Sau đó <b>chỉ uống nước lọc</b>, không ăn uống gì khác.')}
-${st(3,'Sáng hôm sau','Nhịn ăn sáng, đến phòng khám <b>trước 9h</b>. Nên đặt lịch giờ sớm; hết giờ sớm thì đến trước 9h lấy số chờ.')}
+${st(3,'Sáng hôm sau: đến trước 9h','Nhịn ăn sáng, nên đến sớm, có nhân viên từ 6h30. Không đặt được giờ sớm: <b>cứ đến sớm lấy số chờ</b>.')}
 ${st(4,'Tại phòng khám, khoảng 2,5–3 giờ','Lấy máu lúc đói, uống ly đường, lấy máu lại <b>sau 1 giờ và 2 giờ</b>. Trong lúc chờ: ngồi nghỉ, không ăn. Buồn nôn, mệt thì báo ngay.')}
 ${st(5,'Sau lần lấy máu cuối','Mẹ ăn uống lại bình thường, nên mang sẵn đồ ăn nhẹ.')}
 </main><footer><div class="i"><h3>Đặt lịch trước 9h sáng T7, CN</h3><p>Phòng khám Sản phụ khoa Phúc An<br>293 Quang Trung, Hà Đông, Hà Nội</p><p class="t">Gọi / Zalo: 09423 96669</p></div><div class="q"><div>@QR@</div>Quét mã xem chi tiết<br>và đặt lịch</div></footer>`},
