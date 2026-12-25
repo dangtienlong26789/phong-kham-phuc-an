@@ -12,6 +12,7 @@ import {services,serviceMain} from '../content/service-pages.mjs';
 import {priceSection} from '../content/prices.mjs';
 import {articleTitle,articleDescription} from '../content/page-titles.mjs';
 import {applyHomeServices} from './home-services.mjs';
+import {applyHolidayNotice} from './holiday-notice.mjs';
 import {applySiteFoundation} from './site-foundation.mjs';
 import {buildSearchIndex} from './search-index.mjs';
 import {buildWinter} from './winter-page.mjs';
@@ -116,5 +117,6 @@ for(const name of readdirSync(dist).filter(x=>x.endsWith('.html'))){
  writeFileSync(path,html);
 }
 applyHomeServices();
+applyHolidayNotice();
 applySiteFoundation();
 console.log('Built phase 2: '+articles.length+' article pages, '+categories.length+' topic clusters and '+services.length+' service pages.');

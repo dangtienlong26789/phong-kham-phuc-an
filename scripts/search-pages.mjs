@@ -16,7 +16,8 @@ const skipTags='script|style|svg|template|noscript';
 function parseMain(html){
  const main=html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1];
  if(!main)throw Error('Missing main content');
- const source=main.replace(new RegExp('<('+skipTags+')\\b[^>]*>[\\s\\S]*?<\\/\\1>','gi'),'').replace(/<!--[\s\S]*?-->/g,'');
+ // Thông báo ngày nghỉ chỉ dùng tạm nên không đưa vào tìm kiếm.
+ const source=main.replace(/<aside class="holiday-notice"[\s\S]*?<\/aside>/g,'').replace(new RegExp('<('+skipTags+')\\b[^>]*>[\\s\\S]*?<\\/\\1>','gi'),'').replace(/<!--[\s\S]*?-->/g,'');
  const root={tag:'main',attrs:{},children:[]};const stack=[root];
  for(const m of source.matchAll(/<\/?[a-zA-Z](?:[^>"']|"[^"]*"|'[^']*')*>|[^<]+|</g)){
   const token=m[0],tag=token.match(/^<\/?([\w-]+)/)?.[1]?.toLowerCase();
