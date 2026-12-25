@@ -1,4 +1,4 @@
-// Hình minh họa cách làm trong bài. Hình không chứa chữ; lời giải thích nằm ở chú thích để đọc được khi phóng chữ hoặc nghe bằng máy đọc.
+// Hình minh họa cách làm trong bài. Hình hầu như không chứa chữ; lời giải thích nằm ở chú thích để đọc được khi phóng chữ hoặc nghe bằng máy đọc.
 export const illustrations={
  'tu-the-ngu-khi-mang-thai':{heading:'Có bắt buộc nằm nghiêng trái suốt thai kỳ không?',panels:[
   ['ngu-nam-nghieng','Mẹ bầu nằm nghiêng, một gối đỡ dưới bụng và một gối kẹp giữa hai đầu gối.','<strong>Nằm nghiêng</strong>, bên trái hoặc bên phải đều được. Kê gối dưới bụng và giữa hai đầu gối cho đỡ mỏi.'],
@@ -22,18 +22,28 @@ export const illustrations={
    ['bu-be-ngang','Mẹ ngồi ghế, bé nằm ngang trước ngực, đầu bé tựa trên cánh tay mẹ cùng bên vú đang bú.','<strong>Bế ngang:</strong> đầu bé tựa trên cánh tay cùng bên vú đang bú.'],
    ['bu-be-cheo','Mẹ ngồi ghế, bé nằm ngang trước ngực, tay bên kia của mẹ đỡ lưng và cổ bé.','<strong>Bế chéo:</strong> tay bên kia đỡ lưng, cổ và vai bé.'],
    ['bu-om-bong','Bé nằm trên gối bên sườn mẹ, dưới cánh tay mẹ, đầu bé ở ngang vú.','<strong>Ôm bóng:</strong> bé nằm bên sườn mẹ, tránh vết mổ.'],
-   ['bu-nam-nghieng','Mẹ còn thức, nằm nghiêng; bé nằm nghiêng quay mặt vào vú mẹ.','<strong>Nằm nghiêng:</strong> chỉ khi mẹ tỉnh. Sau cữ, chuyển bé về chỗ ngủ riêng.']]}]
+   ['bu-nam-nghieng','Mẹ còn thức, nằm nghiêng; bé nằm nghiêng quay mặt vào vú mẹ.','<strong>Nằm nghiêng:</strong> chỉ khi mẹ tỉnh. Sau cữ, chuyển bé về chỗ ngủ riêng.']]}],
+ 'phan-biet-be-truon-con-go':[
+  {heading:'So sánh bé trườn, gò sinh lý và gò chuyển dạ',first:true,panels:[
+   ['go-be-truon','Bụng nhô lệch ở một bên rồi đổi sang bên khác. Biểu đồ theo thời gian: các cử động nhỏ, không có nhịp.','<strong>Bé trườn:</strong> bụng nhô lệch một chỗ, vị trí có thể đổi. Không theo nhịp.'],
+   ['go-sinh-ly','Cả bụng căng cứng rồi mềm lại. Biểu đồ theo thời gian: các cơn thấp bằng nhau, khoảng cách thất thường.','<strong>Gò sinh lý:</strong> bụng căng cứng rồi mềm lại. Nhịp thất thường, không tăng dần. Dưới 37 tuần mà gò lặp lại, liên hệ khoa sản ngay.'],
+   ['go-chuyen-da','Cả bụng căng cứng từng đợt rồi giãn. Biểu đồ theo thời gian: các cơn cao dần, dài dần và gần nhau dần.','<strong>Gò chuyển dạ:</strong> bụng cứng từng đợt. Cơn thường mạnh dần, dài dần và gần nhau hơn. Lúc mới bắt đầu có thể chưa rõ.']]},
+  {heading:'Đo khoảng cách giữa hai cơn thế nào?',panels:[
+   ['go-do-khoang-cach','Hai cơn gò trên trục thời gian: cơn đầu bắt đầu lúc 20:00, cơn sau bắt đầu lúc 20:05, khoảng cách là 5 phút.','Tính từ lúc <strong>bắt đầu</strong> cơn này đến lúc <strong>bắt đầu</strong> cơn sau. Trong ví dụ này là 5 phút.']]}]
 };
 export function addIllustration(html,id){
  for(const item of [illustrations[id]||[]].flat())html=place(html,id,item);
  return html;
 }
 function place(html,id,item){
- const at=html.search(new RegExp('<h3[^>]*>'+item.heading.replace(/[?.()]/g,'\\$&')+'</h3>'));
+ // Khung “đọc nhanh” có thể trùng tên với mục h3, nên chỉ tìm h2 khi hình đứng ngay dưới tiêu đề mục lớn.
+ const tag=item.first?'h2':'h3';
+ const at=html.search(new RegExp('<'+tag+'[^>]*>'+item.heading.replace(/[?.()]/g,'\\$&')+'</'+tag+'>'));
  let end=html.indexOf('</p>',at)+4;
  // Mục có danh sách hoặc nhiều đoạn: đặt hình ở cuối mục.
+ if(item.first)end=html.indexOf('</h',at)+5;
  if(item.small)end=at+4+html.slice(at+4).search(/<h3|<div class="related"/);
  if(at<0||end<at+4)throw Error('Không tìm thấy chỗ đặt hình trong bài '+id);
- const figure='<div class="minh-hoa'+(item.small?' hai-cot':'')+'">'+item.panels.map(([file,alt,caption])=>'<figure><img src="../images/minh-hoa/'+file+'.svg" alt="'+alt+'" width="320" height="210" loading="lazy"><figcaption>'+caption+'</figcaption></figure>').join('')+'</div>';
+ const figure='<div class="minh-hoa'+(item.small?' hai-cot':({1:' mot-hinh',3:' ba-hinh'})[item.panels.length]||'')+'">'+item.panels.map(([file,alt,caption])=>'<figure><img src="../images/minh-hoa/'+file+'.svg" alt="'+alt+'" width="320" height="210" loading="lazy"><figcaption>'+caption+'</figcaption></figure>').join('')+'</div>';
  return html.slice(0,end)+figure+html.slice(end);
 }

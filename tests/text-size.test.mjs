@@ -16,5 +16,5 @@ for(const p of pages)for(const [tag,file] of read(p).matchAll(/<img [^>]*images\
  n++;assert.match(tag,/ alt="[^"]{20,}"/,p);assert.match(tag,/width="320" height="210"/,p);
  assert.ok(existsSync(new URL('../images/minh-hoa/'+file,import.meta.url))||existsSync(new URL('../dist/images/minh-hoa/'+file,import.meta.url)),file);
 }
-assert.equal(n,20);
-console.log('PASS: cỡ chữ có ở mọi bài và 20 vị trí hình minh họa đủ mô tả.');
+assert.equal(n,24);
+console.log('PASS: cỡ chữ có ở mọi bài và 24 vị trí hình minh họa đủ mô tả.');

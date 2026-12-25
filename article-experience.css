@@ -69,3 +69,5 @@ html[data-co-chu="rat-lon"] .co-chu{zoom:.77}
 .minh-hoa.hai-cot{grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
 @media(max-width:650px){.minh-hoa.hai-cot figcaption{padding:.5rem .6rem .65rem;font-size:.92rem;line-height:1.45}}
 @media(max-width:340px){.minh-hoa.hai-cot{grid-template-columns:1fr}}
+.minh-hoa.mot-hinh{max-width:26rem}
+@media(min-width:900px){.minh-hoa.ba-hinh{grid-template-columns:repeat(3,minmax(0,1fr))}}
