@@ -60,7 +60,7 @@ export const illustrations={
    ['be-lom-nguc','Ngực bé lõm rõ giữa các xương sườn và dưới ức khi thở.','<strong>Khó thở rõ:</strong> ngực lõm khi thở, thở rên.'],
    ['be-co-giat','Tay chân bé giật liên tục, mặt nhăn.','<strong>Co giật.</strong>']]},
   {afterWarning:true,small:true,title:'Đưa bé đi cấp cứu ngay, không chờ lịch hẹn',panels:[
-   ['be-sot-lanh','Hai nhiệt kế: một chỉ từ 38°C trở lên, một chỉ nhiệt độ thấp.','<strong>Sốt từ 38°C</strong> hoặc <strong>lạnh bất thường</strong>, kể cả bé vẫn bú.'],
+   ['be-sot-lanh','Hai nhiệt kế: một chỉ từ 38°C trở lên, một chỉ nhiệt độ thấp.','<strong>Sốt từ 38°C</strong> hoặc <strong>lạnh bất thường</strong>, kể cả bé vẫn bú. Đo nách trên 37,5°C: liên hệ y tế ngay, không chờ sốt cao hơn.'],
    ['be-bo-bu','Bé ngậm miệng, không chịu bú bình.','<strong>Bỏ bú</strong> hoặc bú rất yếu.'],
    ['be-lu-du','Bé mềm nhũn trên tay người lớn, tay chân buông thõng.','<strong>Lừ đừ</strong>, mềm nhũn, khó đánh thức.'],
    ['be-vang-da','Da bé vàng toàn thân, cả lòng bàn tay và bàn chân.','<strong>Vàng da</strong> trong 24 giờ đầu, hoặc vàng đến lòng bàn tay, bàn chân.'],
