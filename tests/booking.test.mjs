@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {articles} from '../content/knowledge-data.mjs';
-import {inviteIds,isUrgentTopic,invite} from '../scripts/booking-invite.mjs';
+import {inviteIds,isUrgentTopic,invite,freeLine} from '../scripts/booking-invite.mjs';
 import {visitAction,reminderIcs} from '../dist/visit-reminder.mjs';
 import {MILESTONES} from '../dist/pregnancy-data.mjs';
 import {parseDate,iso} from '../dist/pregnancy-core.mjs';
@@ -14,6 +14,9 @@ for(const a of articles){
  assert.equal(box.length,1,a.id);assert.ok(box[0].includes('#dat-lich'),a.id);
  // Mọi khung đều nhắc không chờ lịch hẹn; bài nguy hiểm để lời nhắc này ở tiêu đề.
  assert.match(box[0],/không chờ lịch hẹn/i,a.id);
+ assert.equal(box[0].includes('#bang-gia'),!isUrgentTopic(a.id),a.id);
+ if(!isUrgentTopic(a.id))assert.ok(box[0].includes('<strong>'+freeLine(a)+'</strong>'),a.id);
+ if(a.cat==='phu-khoa')assert.ok(!box[0].includes('Khám thai và'),a.id);
  if(isUrgentTopic(a.id))assert.match(box[0],/<h2>Không chờ lịch hẹn/,a.id);
  else assert.ok(box[0].includes('<h2>'+invite(a).title+'</h2>'),a.id);
 }

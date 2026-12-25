@@ -41,6 +41,10 @@ const serviceOf=article=>{
  if(['nghiem-phap-duong-huyet','dai-thao-duong','dai-thao-duong-thai-ky-ngay-tet'].includes(article.id))return 'nghiem-phap-duong-huyet';
  return null;
 };
+// Khám thai miễn phí, còn khám phụ khoa có thu phí, nên chỉ bài thai kỳ mới ghi "Khám thai".
+const adviceOnly=new Set(['phu-khoa','tranh-thai','tien-hon-nhan','hau-san','sua-me']);
+const adviceOnlyIds=new Set(['sang-loc-ung-thu-vu','phat-hien-khoi-o-vu']);
+export const freeLine=article=>adviceOnly.has(article.cat)||adviceOnlyIds.has(article.id)?'Tư vấn miễn phí':article.cat==='hiem-muon'?'Khám và tư vấn miễn phí':'Khám thai và tư vấn miễn phí';
 export const isUrgentTopic=id=>urgentTopics.has(id);
 export function invite(article){
  if(isUrgentTopic(article.id))return null;
@@ -52,6 +56,6 @@ export function bookingBox(article){
  const actions='<div class="hero-actions"><a class="button primary booking-cta" href="../phong-kham-phuc-an.html#dat-lich">Đặt lịch khám</a><a class="button secondary" href="https://zalo.me/0942396669" target="_blank" rel="noopener noreferrer">Nhắn Zalo</a></div>';
  const x=invite(article);
  if(!x)return '<aside class="article-booking"><div><p class="kicker">Chỉ dành cho khám thường quy</p><h2>Không chờ lịch hẹn khi có dấu hiệu cấp cứu</h2><p>Có dấu hiệu nguy hiểm: đến cơ sở y tế ngay. Khi đã ổn định, mẹ có thể đặt lịch khám lại.</p></div>'+actions+'</aside>';
- return '<aside class="article-booking"><div><p class="kicker">Khám tại Phúc An</p><h2>'+x.title+'</h2><p>'+x.text+'</p>'+(serviceOf(article)?'<p class="booking-service"><a href="../dich-vu/'+serviceOf(article)+'.html">Xem buổi khám gồm những gì</a></p>':'')+'<p class="booking-hours"><span>293 Quang Trung, Hà Đông</span> <span>Thứ 2 – Thứ 6: 17:00 – 20:00</span> <span>Thứ 7 – Chủ nhật: 07:00 – 12:00</span></p></div>'+actions+'<p class="booking-safety">Có dấu hiệu nguy hiểm: đi viện ngay, không chờ lịch hẹn.</p></aside>';
+ return '<aside class="article-booking"><div><p class="kicker">Khám tại Phúc An</p><h2>'+x.title+'</h2><p>'+x.text+'</p><p class="booking-price"><strong>'+freeLine(article)+'</strong>. <a href="../phong-kham-phuc-an.html#bang-gia">Xem&nbsp;bảng&nbsp;giá</a></p>'+(serviceOf(article)?'<p class="booking-service"><a href="../dich-vu/'+serviceOf(article)+'.html">Xem buổi khám gồm những gì</a></p>':'')+'<p class="booking-hours"><span>293 Quang Trung, Hà Đông</span> <span>Thứ 2 – Thứ 6: 17:00 – 20:00</span> <span>Thứ 7 – Chủ nhật: 07:00 – 12:00</span></p></div>'+actions+'<p class="booking-safety">Có dấu hiệu nguy hiểm: đi viện ngay, không chờ lịch hẹn.</p></aside>';
 }
 export const inviteIds=[...urgentTopics,...Object.keys(byId)];
