@@ -1,4 +1,4 @@
-// Tạo bốn ảnh gửi bệnh nhân vào images/gui-benh-nhan/. Giá lấy từ content/prices.mjs và content/service-pages.mjs.
+// Tạo các ảnh gửi bệnh nhân và lịch khám khổ A4 để in vào images/gui-benh-nhan/. Chạy một phần: thêm tên ảnh vào cuối lệnh. Giá lấy từ content/prices.mjs và content/service-pages.mjs.
 // Các thư viện này không nằm trong kho. Chuẩn bị một thư mục riêng rồi chỉ đường dẫn tới đó:
 //   mkdir /tmp/anh && cd /tmp/anh && npm init -y && npm i @fontsource/baloo-2 @fontsource/be-vietnam-pro qrcode
 //   LIB=/tmp/anh node scripts/anh-gui-benh-nhan.mjs      (cần Playwright và Chromium)
@@ -28,7 +28,18 @@ const P=Object.fromEntries(services.find(x=>x.id==='sang-loc-truoc-sinh').packag
 const card=(n,t)=>{if(!P[n])throw n;return `<div class="k"><h2>${n}<span>${P[n]} đồng</span></h2><p>${t}</p></div>`};
 const st=(n,h,t)=>`<div class="s"><i>${n}</i><div><h2>${h}</h2><p>${t}</p></div></div>`;
 const header=`<header><img src="data:image/png;base64,${logo}"><div><div class="nm">Phòng khám <b>Sản phụ khoa</b> Phúc An</div><div class="dr"><b>ThS. BSCKII Đặng Tiến Long</b><br>Hiện công tác tại Bệnh viện Phụ Sản Hà Nội</div></div></header>`;
+const photo=b(fileURLToPath(new URL('images/phong-kham-phuc-an.jpg',root)));
+const BOOK='https://dangtienlong.vn/phong-kham-phuc-an.html#dat-lich';
+const hours='<div class="h"><div><h2>Thứ 2 – Thứ 6</h2><b>17h – 20h</b></div><div><h2>Thứ 7, Chủ nhật</h2><b>7h – 12h</b></div></div>';
+const hourCss=`.h{display:grid;grid-template-columns:1fr 1fr;gap:20px}.h div{background:#fff;border:4px solid #12807b;border-radius:26px;text-align:center;overflow:hidden}.h h2{background:#12807b;color:#fff;font:700 38px/1 Baloo;padding:15px 0 9px}.h b{display:block;font:800 76px/1 Baloo;color:#c22d74;padding:25px 0 13px;white-space:nowrap}.ph{background:url(data:image/jpeg;base64,${photo}) 40% 30%/cover;border-radius:26px}
+footer .ad{font:700 36px/1.25 Baloo}footer .t.t{font-size:62px;line-height:1.15}`;
 const images=[
+ {name:'lich-kham',height:1080,url:BOOK,css:hourCss+`main{padding:22px 44px}.top{display:grid;grid-template-columns:470px 1fr;gap:20px;height:352px}.fr{background:linear-gradient(110deg,#d93f87,#c22d74);color:#fff;border-radius:26px;padding:0 30px;display:flex;flex-direction:column;justify-content:center;text-align:center}.fr i{font:800 92px/1 Baloo;white-space:nowrap;padding-top:14px}.fr span{font:700 46px/1.15 Baloo}footer{padding:20px 52px}.q div{margin-bottom:5px}`,body:`
+<main><div class="top"><div class="ph"></div><div class="fr"><i>MIỄN PHÍ</i><span>Khám thai<br>và tư vấn</span></div></div>${hours}</main>
+<footer><div class="i"><p>Hotline / Zalo</p><p class="t">0942 396 669</p><p class="ad">293 Quang Trung, Hà Đông, Hà Nội</p><p>dangtienlong.vn</p></div><div class="q"><div>@QR@</div>Đặt lịch, xem giá</div></footer>`},
+ {name:'lich-kham-a4',height:1528,print:true,url:BOOK,css:hourCss+`main{padding:24px 44px 26px}h1{font:800 84px/1 Baloo;color:#12807b;text-align:center;padding-top:10px}.ph{height:352px;background-position:50% 30%}.h h2{font-size:44px}.h b{font-size:88px}.free{border-radius:26px;padding:20px 40px 16px}.free .big{font-size:96px}footer{padding:26px 52px}.q div{width:286px;height:286px}.q svg{width:270px;height:270px}.q{font-size:27px}footer .t.t{font-size:78px}.i p{font-size:32px}footer .i .ad{font-size:50px;line-height:1.15}`,body:`
+<main><h1>Lịch khám</h1>${hours}<div class="ph"></div><section class="free"><div class="big">MIỄN PHÍ</div><div class="ft">Khám thai và tư vấn<small>Siêu âm, xét nghiệm và dịch vụ khác theo bảng giá.</small></div></section></main>
+<footer><div class="i"><p>Hotline / Zalo</p><p class="t">0942 396 669</p><p class="ad">293 Quang Trung<br>Hà Đông, Hà Nội</p><p>dangtienlong.vn</p></div><div class="q"><div>@QR@</div>Quét mã để đặt lịch<br>và xem bảng giá</div></footer>`},
  {name:'bang-gia-phong-kham',height:2120,url:'https://dangtienlong.vn/phong-kham-phuc-an.html#dat-lich',css:``,body:`
 <section class="free"><div class="big">MIỄN PHÍ</div><div class="ft">Khám thai và tư vấn<small>Mẹ chỉ trả chi phí siêu âm, xét nghiệm và dịch vụ được thực hiện.</small></div></section>
 <main><div class="g"><h2>Siêu âm</h2>${row('Siêu âm thai dưới 11 tuần',p.early)}${row('Siêu âm thai từ 11 tuần',p.later)}${row('Siêu âm hình thái 4D',p.anatomy)}${row('Siêu âm phụ khoa',p.gynUltrasound)}${row('Siêu âm canh trứng',p.follicle)}</div>
@@ -72,15 +83,17 @@ ${st(4,'Nhận kết quả','Mẹ về nhà, bệnh viện sẽ báo để mẹ 
 <p class="w"><b>Ra nước ối, ra máu, đau bụng từng cơn hoặc thai máy giảm:</b> đến viện ngay, không chờ làm hồ sơ.</p></main><footer><div class="i"><h3>Nhắn phòng khám để được hướng dẫn</h3><p>Tiền hồ sơ áp dụng từ 30/3/2026, có thể thay đổi.<br>293 Quang Trung, Hà Đông, Hà Nội</p><p class="t">Gọi / Zalo: 09423 96669</p></div><div class="q"><div>@QR@</div>Quét mã<br>nhắn Zalo</div></footer>`},
 ];
 const browser=await chromium.launch();
-await Promise.all(images.map(async image=>{
+const only=process.argv.slice(2);
+await Promise.all(images.filter(image=>!only.length||only.includes(image.name)).map(async image=>{
  const qr=await QR.toString(image.url,{type:'svg',margin:1,errorCorrectionLevel:'M',color:{dark:'#0f4f4a'}});
- const page=await browser.newPage({viewport:{width:1080,height:image.height},deviceScaleFactor:2});
+ const page=await browser.newPage({viewport:{width:1080,height:image.height},deviceScaleFactor:image.print?2480/1080:2});
  await page.setContent('<!doctype html><html lang="vi"><meta charset="utf-8"><style>'+fonts+style(image.height)+image.css+'</style>'+header+image.body.replace('@QR@',()=>qr));
  await page.evaluate(()=>document.fonts.ready);
  // Nội dung dài hơn khung thì báo lỗi thay vì cắt mất chữ.
  const fits=await page.evaluate(()=>{const m=document.querySelector('main');return document.documentElement.scrollHeight<=innerHeight&&m.scrollHeight<=m.clientHeight+1;});
  if(!fits)throw Error('Nội dung tràn khung, cần tăng chiều cao: '+image.name);
  await page.screenshot({path:fileURLToPath(new URL(image.name+'.png',out))});
+ if(image.print)await page.pdf({path:fileURLToPath(new URL(image.name+'.pdf',out)),width:'210mm',height:'297mm',scale:793.8/1080,printBackground:true,pageRanges:'1'});
  console.log('Đã tạo '+image.name+'.png');
 }));
 await browser.close();
