@@ -13,6 +13,8 @@
 .symptom-links a:hover,.symptom-links a:focus-visible{border-color:#17685b;background:#eff8f4}
 .symptom-links .symptom-alert{border-color:#edc3c3;background:#fff6f5;color:#8c2432}
 .symptom-links .symptom-alert:hover,.symptom-links .symptom-alert:focus-visible{border-color:#a5303c;background:#fdeceb}
+.symptom-links .symptom-soon{border-color:#e2c27a;background:#fff8e6;color:#6b4300}
+.symptom-links .symptom-soon:hover,.symptom-links .symptom-soon:focus-visible{border-color:#8a5200;background:#ffefc7}
 .fold-button{display:none}
 @media screen and (max-width:650px){
  body .home-main .section{margin-top:1.5rem}

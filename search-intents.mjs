@@ -25,6 +25,14 @@ const fell=(q,raw)=>{
  if(hasAccent(s)&&/(?:^|\s)(?:ngã|té)(?=\s|$)/.test(s))return true;
  return FALL.test(q)&&!/ngả|ngà|tê|đáp|đắp/.test(s);
 };
+// Mẹ bị ngứa da (bỏ dấu thì "ngứa" trùng "ngừa", "ngửa"); không tính ngứa vùng kín, mắt, mũi, họng, vết mổ, hoặc bé bị ngứa.
+const itchy=(q,raw)=>{
+ const s=String(raw??q).toLowerCase().normalize('NFC');
+ if(!w('ngua').test(q)||(/ngừa|ngửa/.test(s)&&!/ngứa/.test(s)))return false;
+ if(!/ngứa/.test(s)&&w('nam ngua|phong ngua|ngua thai|chich ngua|tiem ngua|ngan ngua|thuoc ngua thai').test(q))return false;
+ if(w('vung kin|am dao|am ho|phu khoa|khi hu|huyet trang|hau mon|co be|mat bi ngua|ngua mat|ngua mui|ngua hong|ngua co hong|ngua tai|ngua rang|ngua dau|da dau|num vu|dau vu|ngua vu|vet mo|vet khau|seo').test(q))return false;
+ return !w('so sinh|(?:be|tre|con|chau)(?: nha| cua)?(?: em| toi| minh)?(?: hay)?(?: bi)? (?:ngua|noi man|noi me day)').test(q);
+};
 const BLEED=w('ra mau|ra huyet|chay mau|mau am dao|xuat huyet am dao|bang huyet|ra it mau|ra chut mau|mau bao|mau hong|mau nau|dich nau|dich hong');
 const BLEEDNOT=w('rang|loi|mui|num vu|hau mon|ron|mau cam|tri');
 const WATER=w('ri oi|ro oi|vo oi|ri nuoc|ra nuoc|chay nuoc oi|ra nuoc oi|nuoc oi ra|ri nuoc oi|ro nuoc oi|be oi|ra nuoc am dao');
@@ -75,7 +83,7 @@ const INTENTS=[
  [q=>BABY.test(q)&&!PREG.test(q)&&w('sot|ha than nhiet|lanh nguoi').test(q),['sot-ha-than-nhiet-so-sinh','dau-hieu-nguy-hiem-so-sinh']],
  [q=>BABY.test(q)&&!PREG.test(q)&&w('kho tho|tho nhanh|kho khe|tho rit|khut khit|nghet mui').test(q),['tho-kho-khe-tho-nhanh-so-sinh']],
  [q=>BABY.test(q)&&!PREG.test(q)&&w('co giat|tim tai|tim moi|tim nguoi|lo do|li bi|ngu li bi|ngung tho|kho danh thuc').test(q),['dau-hieu-nguy-hiem-so-sinh']],
- [w('vang da'),['vang-da-so-sinh']],[w('tro sua|oc sua|non tro|tro|oc'),['non-tro-so-sinh']],
+ [(q,raw)=>w('vang da').test(q)&&!itchy(q,raw),['vang-da-so-sinh']],[w('tro sua|oc sua|non tro|tro|oc'),['non-tro-so-sinh']],
  [w('ghen mat|ri mat|dau mat|do ghen'),['tre-so-sinh-nhieu-ri-mat']],[w('rung ron|cham soc ron|ve sinh ron|ron tre|ron be|ron uot'),['cham-soc-ron-tre-so-sinh']],
  [w('phan be|phan xanh|di ngoai phan|mau phan|phan su|hoa ca hoa cai'),['phan-tre-so-sinh']],[w('tam be|tam cho be|ham ta|ham|cham soc da be'),['tam-va-cham-soc-da-so-sinh']],
  // Sữa mẹ
@@ -94,7 +102,7 @@ const INTENTS=[
  [w('chong mat|hoa mat|choang|xay xam|tut huyet ap'),['chong-mat-choang-khi-mang-thai']],
  [w('ngat|ngat xiu|xiu'),['chong-mat-choang-khi-mang-thai']],
  [w('kho tho|hut hoi|dau nguc|tuc nguc'),['kho-tho-khi-mang-thai']],[w('hoi hop|tim dap nhanh|danh trong nguc'),['hoi-hop-tim-dap-nhanh-khi-mang-thai']],
- [w('ngua tay|ngua chan|ngua long ban|ngua bung|ngua nguoi|ngua toan than|ngua khap nguoi|u mat|ngua ban dem'),['u-mat-thai-ky']],
+ [(q,raw)=>itchy(q,raw)||w('u mat').test(q),['u-mat-thai-ky']],
  [w('ngua vung kin|ngua am dao|khi hu|huyet trang|dich am dao|nam am dao|nam vung kin|ra dich'),['viem-am-dao-thai-ky','khi-hu-ngua-am-dao']],
  [w('dai buot|dai rat|tieu buot|tieu rat|viem duong tiet nieu|nhiem trung tieu|dai dat|tieu dat'),['tieu-buot','nhiem-khuan-tiet-nieu-thai-ky']],
  [q=>w('sot xuat huyet|dengue').test(q),['sot-xuat-huyet-thai-ky']],
@@ -169,6 +177,8 @@ const ALERTS={
  pain:{title:'Đau bụng khi mang thai: khi nào đi ngay?',text:'Đau dữ dội, đau liên tục, đau lệch một bên, kèm ra máu, choáng, hoặc có cơn gò đều khi chưa đủ 37 tuần: đến khoa sản ngay. Ngất hoặc lả người: gọi 115.',link:'./index.html#canh-bao',label:'Xem dấu hiệu cảnh báo'},
  head:{title:'Có thể là tiền sản giật: khi nào đi ngay?',text:'Đang mang thai hoặc mới sinh mà đau đầu dữ dội, nhìn mờ hoặc phù đột ngột mặt, tay: đến bệnh viện ngay. Huyết áp đo được cao hơn ngưỡng bác sĩ đã dặn cũng cần báo ngay. Co giật hoặc ngất: gọi 115.',link:bv('tien-san-giat'),label:'Nhận biết tiền sản giật'},
  fever:{title:'Sốt từ 38°C hoặc nôn không giữ được nước: đi khám ngay',text:'Mẹ bầu hoặc mẹ mới sinh sốt từ 38°C cần đi khám ngay, kể cả khi uống thuốc đã hạ sốt. Nôn nhiều không giữ được nước cũng vậy. Khó thở, lơ mơ hoặc ngất: gọi 115.',link:bv('cum-va-sot-thai-ky'),label:'Sốt khi mang thai'},
+ // Mức khám trong ngày, không phải cấp cứu: khung vàng, không có nút 115.
+ itch:{level:'soon',title:'Mẹ bầu bị ngứa: khi nào cần đi khám trong ngày?',text:'Ngứa nhiều ở lòng bàn tay, lòng bàn chân, ngứa tăng về đêm hoặc ngứa mà da không nổi ban: đi khám sản trong ngày để thử acid mật và men gan, vì có thể là ứ mật thai kỳ. Bé ít đạp, vàng da, vàng mắt, đau bụng dữ dội hoặc rất mệt: đến viện ngay.',link:bv('u-mat-thai-ky'),label:'Đọc về ứ mật thai kỳ'},
  chest:{title:'Khó thở rõ, đau ngực, ngất hoặc co giật: gọi 115',text:'Gọi cấp cứu 115 hoặc đến khoa cấp cứu ngay; nhờ người ở bên cạnh hỗ trợ.',link:'./index.html#canh-bao',label:'Xem dấu hiệu cảnh báo'}
 };
 export function alertFor(query){
@@ -178,22 +188,25 @@ export function alertFor(query){
  if(notMoving(q,raw))return ALERTS.move;
  const inBelly=PREG.test(q)||w('thai').test(q);
  if(BABY.test(q)&&!inBelly&&!w('cho con bu|cho be bu').test(q)&&BABYSICK.test(q))return w('vang da').test(q)&&!w('bo bu|sot|li bi|lo do').test(q)?ALERTS.jaundice:ALERTS.baby;
- if(w('vang da').test(q)&&!inBelly)return ALERTS.jaundice;
+ if(w('vang da').test(q)&&!inBelly&&!itchy(q,raw))return ALERTS.jaundice;
  if(BLEED.test(q)&&!BLEEDNOT.test(q)&&!MENO.test(q)&&!w('kinh').test(q))return POST.test(q)?ALERTS.postbleed:ALERTS.bleed;
  if(WATER.test(q)&&!w('hut|vat|sua|mat').test(q))return ALERTS.water;
  if(CHEST.test(q)&&!w('nghet mui').test(q))return ALERTS.chest;
  if(HEAD.test(q)&&!w('du phong|phong ngua|sang loc').test(q))return ALERTS.head;
  if(PAIN.test(q)&&!w('kinh').test(q)&&!POST.test(q))return ALERTS.pain;
  if(FEVER.test(q)&&!w('sot ruot').test(q))return ALERTS.fever;
+ if((itchy(q,raw)||w('u mat').test(q))&&!POST.test(q))return ALERTS.itch;
  return null;
 }
 export function alertNode(doc,alert){
+ const soon=alert.level==='soon',c=soon?{bg:'#fff8e6',line:'#e2c27a',edge:'#b7791f',ink:'#6b4300',body:'#4a3713',main:'#8a5200'}:{bg:'#fff0f0',line:'#e3a9a9',edge:'#b3261e',ink:'#8c1d18',body:'#4d2024',main:'#b3261e'};
  const box=doc.createElement('section');box.className='search-alert';box.setAttribute('role','alert');
- box.style.cssText='background:#fff0f0;border:1px solid #e3a9a9;border-left:6px solid #b3261e;border-radius:14px;padding:1rem 1.1rem;margin:1rem 0;color:#6d1620';
- const h=doc.createElement('h2');h.textContent=alert.title;h.style.cssText='font-size:1.15rem;line-height:1.35;margin:0 0 .4rem;color:#8c1d18';
- const p=doc.createElement('p');p.textContent=alert.text;p.style.cssText='margin:0 0 .8rem;color:#4d2024';
+ box.style.cssText='background:'+c.bg+';border:1px solid '+c.line+';border-left:6px solid '+c.edge+';border-radius:14px;padding:1rem 1.1rem;margin:1rem 0;color:'+c.body;
+ const h=doc.createElement('h2');h.textContent=alert.title;h.style.cssText='font-size:1.15rem;line-height:1.35;margin:0 0 .4rem;color:'+c.ink;
+ const p=doc.createElement('p');p.textContent=alert.text;p.style.cssText='margin:0 0 .8rem;color:'+c.body;
  const row=doc.createElement('div');row.style.cssText='display:flex;flex-wrap:wrap;gap:.6rem';
- const link=(href,label,main)=>{const a=doc.createElement('a');a.href=href;a.textContent=label;a.style.cssText='flex:1 1 9rem;display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:.4rem .9rem;border-radius:12px;font-weight:700;text-decoration:none;border:1px solid #b3261e;'+(main?'background:#b3261e;color:#fff':'background:#fff;color:#8c1d18');return a;};
- row.append(link('tel:115','Gọi cấp cứu 115',true),link(alert.link,alert.label,false));
+ const link=(href,label,main)=>{const a=doc.createElement('a');a.href=href;a.textContent=label;a.style.cssText='flex:1 1 9rem;display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:.4rem .9rem;border-radius:12px;font-weight:700;text-decoration:none;border:1px solid '+c.main+';'+(main?'background:'+c.main+';color:#fff':'background:#fff;color:'+c.ink);return a;};
+ if(soon)row.append(link(alert.link,alert.label,true),link('./index.html#canh-bao','Xem dấu hiệu cần đi ngay',false));
+ else row.append(link('tel:115','Gọi cấp cứu 115',true),link(alert.link,alert.label,false));
  box.append(h,p,row);return box;
 }

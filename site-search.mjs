@@ -1,5 +1,5 @@
-import {rankResults,excerpt} from './site-search-core.mjs?v=4';
-import {alertFor,alertNode} from './search-intents.mjs?v=2';
+import {rankResults,excerpt} from './site-search-core.mjs?v=5';
+import {alertFor,alertNode} from './search-intents.mjs?v=3';
 const pages=[
  ['chinh-sach.html','Biên tập và quyền riêng tư'],
  ['kien-thuc.html','Thư viện kiến thức'],['index.html','Theo dõi thai kỳ'],['chuan-bi-sinh.html','Chuẩn bị đi sinh & sau sinh'],['dem-cu-dong-thai.html','Đếm cử động thai'],['duong-huyet-thai-ky.html','Đường huyết thai kỳ'],['so-theo-doi.html','Sổ theo dõi'],['bach-phan-vi.html','Công cụ bách phân vị thai'],['phong-kham-phuc-an.html','Phòng khám Phúc An']

@@ -8,11 +8,12 @@ assert.equal(choices.match(/<a /g).length,4);
 for(const [,href] of choices.matchAll(/href="([^"]+)"/g))assert.ok(href[0]==='#'?html.includes('id="'+href.slice(1)+'"'):existsSync(new URL(href,dist)),href);
 // Ô đỏ phải mở ra trang có khung cảnh báo; mọi ô phải có bài đọc đứng đầu.
 const records=[...JSON.parse(read('page-search-index.json')),...JSON.parse(read('article-search-index.json'))];
-const symptoms=[...html.matchAll(/<a( class="symptom-alert")? href="\.\/tim-kiem\.html\?q=([^"]+)"/g)];
+const symptoms=[...html.matchAll(/<a( class="symptom-(?:alert|soon)")? href="\.\/tim-kiem\.html\?q=([^"]+)"/g)];
 assert.equal(symptoms.length,12);
 for(const [,red,q] of symptoms){
  const query=q.replaceAll('+',' ');
  assert.equal(Boolean(alertFor(query)),Boolean(red),query);
+ assert.equal(alertFor(query)?.level==='soon',Boolean(red?.includes('soon')),query);
  assert.ok(rankResults(records,query)[0].url.startsWith('./bai-viet/'),query);
 }
 for(const id of ['thai-ky','lich-kham','thai-may'])assert.ok(new RegExp('<section (?=[^>]*id="'+id+'")(?=[^>]*home-fold)').test(html)&&html.includes('aria-controls="'+id+'"'),id);

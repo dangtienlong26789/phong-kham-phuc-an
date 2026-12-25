@@ -27,5 +27,8 @@ alert('ra máu sau sinh','sau sinh');alert('rỉ ối','ối');alert('ra nước
 alert('co giật','115');alert('khó thở','115');alert('bé bỏ bú','Bé sơ sinh');alert('bé sốt','Bé sơ sinh');alert('vàng da','vàng da');
 alert('đau bụng dữ dội','Đau bụng');alert('bầu sốt 39 độ','38°C');for(const q of ['bà bầu bị ngã','ngã cầu thang','nga xe may','va đập bụng','té ngồi','ngã có ảnh hưởng đến em bé không'])alert(q,'bị ngã');
 alert('muốn tự tử','làm hại');alert('không muốn sống nữa','làm hại');
+for(const q of ['ngứa','ngua','ngứa tay','ngứa lòng bàn chân','bầu bị ngứa','ngứa về đêm','ngứa khắp người','ngứa bụng','ngứa vàng da','ngứa có ảnh hưởng đến em bé không','bà bầu nổi mẩn ngứa','ứ mật thai kỳ','ngua long ban tay','da bị ngứa khi mang thai']){alert(q,'bị ngứa');assert.equal(alertFor(q).level,'soon');assert.ok(rankResults(records,q)[0].url.includes('u-mat'),q);}
+alert('ngứa và ra máu','ra máu');alert('ngứa bé ít đạp','cử động');
+for(const q of ['ngứa vùng kín','ngứa âm đạo','bé bị ngứa','trẻ sơ sinh nổi mẩn ngứa','ngứa mũi','ngứa họng','ngứa vết mổ','chích ngừa','chich ngua','phòng ngừa tiền sản giật','ngừa thai','nam ngua','nằm ngửa khi ngủ','ngứa sau sinh'])assert.equal(alertFor(q),null,q);
 for(const q of ['thai máy','uống thuốc dùng mấy viên','giảm mấy cân','máy hút sữa','máy bay','từ từ','tư thế ngủ','trĩ','đau bụng kinh','chảy máu chân răng','ra máu sau mãn kinh','nghén','ăn dứa','mất sữa','sữa ra ít','cho con bú','dự phòng tiền sản giật','NIPT','đặt lịch','ngã ba Quang Trung','bé bị ngã','ngả lưng','bị tê tay','nằm ngửa','bệnh viện không đáp ứng',''])assert.equal(alertFor(q),null,q);
 console.log('PASS: everyday wording, danger alerts without false alarms.');
