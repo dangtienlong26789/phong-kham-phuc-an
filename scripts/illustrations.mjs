@@ -1,5 +1,33 @@
 // Hình minh họa cách làm trong bài. Chữ và số trong hình (nếu có) luôn được nhắc lại ở chú thích, để đọc được khi phóng chữ hoặc nghe bằng máy đọc.
 export const illustrations={
+ 'tac-voi-tu-cung-va-chup-hsg':{heading:'Vòi tử cung có vai trò gì?',note:'Hình là sơ đồ đơn giản, không đúng tỷ lệ thật.',panels:[
+  ['tu-cung-cau-tao','Sơ đồ tử cung nhìn từ phía trước: buồng tử cung ở giữa, hai vòi tử cung hai bên, buồng trứng dưới đầu vòi, cổ tử cung và âm đạo ở dưới.','<strong>Vòi tử cung</strong> nối buồng tử cung với vùng gần buồng trứng. Trứng và tinh trùng gặp nhau ở đây. Phía dưới là cổ tử cung và âm đạo.']]},
+ 'polyp-co-tu-cung-va-buong-tu-cung':{heading:'Polyp là gì?',note:'Hình là sơ đồ đơn giản, không đúng tỷ lệ thật.',panels:[
+  ['polyp-co-tu-cung','Sơ đồ tử cung: polyp có cuống mọc từ cổ tử cung, thò xuống âm đạo.','<strong>Polyp ở cổ tử cung:</strong> thường nhìn thấy khi khám bằng mỏ vịt.'],
+  ['polyp-buong-tu-cung','Sơ đồ tử cung: polyp mọc từ thành bên trong buồng tử cung.','<strong>Polyp ở buồng tử cung:</strong> mọc từ niêm mạc bên trong, thường phát hiện qua siêu âm.']]},
+ 'viem-lo-tuyen-co-tu-cung':{heading:'Lộ tuyến cổ tử cung là gì?',small:true,note:'Hình là sơ đồ đơn giản. Nhìn bằng mắt không đủ để kết luận; mẹ vẫn cần khám và tầm soát đúng lịch.',panels:[
+  ['co-tu-cung-binh-thuong','Cổ tử cung nhìn từ phía âm đạo: mặt ngoài màu hồng đều, lỗ nhỏ ở giữa.','<strong>Không có lộ tuyến:</strong> mặt ngoài màu hồng đều.'],
+  ['co-tu-cung-lo-tuyen','Cổ tử cung nhìn từ phía âm đạo: vùng đỏ, lấm tấm hạt quanh lỗ cổ tử cung.','<strong>Lộ tuyến:</strong> vùng đỏ quanh lỗ cổ tử cung.']]},
+ 'u-xo-tu-cung-ngoai-thai-ky':{heading:'U xơ tử cung là gì?',note:'Hình là sơ đồ đơn giản, không đúng tỷ lệ thật.',panels:[
+  ['u-xo-vi-tri','Sơ đồ tử cung có ba khối u xơ: một khối lồi vào buồng tử cung, một khối nằm trong lớp cơ, một khối lồi ra mặt ngoài.','<strong>Dưới niêm mạc</strong> (đỏ): lồi vào buồng tử cung. <strong>Trong cơ</strong> (vàng nâu): nằm trong thành tử cung. <strong>Dưới thanh mạc</strong> (xanh): lồi ra mặt ngoài.']]},
+ 'u-xo-tu-cung-thai-ky':{heading:'U xơ có ảnh hưởng thai không?',note:'Hình là sơ đồ đơn giản, vẽ tử cung khi chưa mang thai để dễ nhìn vị trí.',panels:[
+  ['u-xo-vi-tri','Sơ đồ tử cung có ba khối u xơ: một khối lồi vào buồng tử cung, một khối nằm trong lớp cơ, một khối lồi ra mặt ngoài.','<strong>Ba vị trí thường gặp:</strong> dưới niêm mạc (đỏ), trong cơ (vàng nâu) và dưới thanh mạc (xanh).']]},
+ 'rau-bam-thap-rau-tien-dao':{heading:'Hai khái niệm này khác nhau thế nào?',note:'Hình là sơ đồ đơn giản. Vị trí bánh rau cần được xác định bằng siêu âm và có thể thay đổi theo tuổi thai.',panels:[
+  ['rau-bam-binh-thuong','Sơ đồ tử cung mang thai: bánh rau bám ở phía trên, xa cổ tử cung.','<strong>Rau bám bình thường:</strong> bánh rau nằm cao, xa cổ tử cung.'],
+  ['rau-bam-thap','Sơ đồ tử cung mang thai: mép bánh rau ở gần cổ tử cung nhưng chưa che lỗ trong.','<strong>Rau bám thấp:</strong> mép rau ở gần lỗ trong cổ tử cung nhưng không che.'],
+  ['rau-tien-dao','Sơ đồ tử cung mang thai: bánh rau che kín lối ra ở cổ tử cung.','<strong>Rau tiền đạo:</strong> bánh rau che lỗ trong cổ tử cung.']]},
+ 'thai-ngoai-tu-cung':{heading:'Thai ngoài tử cung là gì?',note:'Hình là sơ đồ đơn giản. Có dấu hiệu nghi ngờ thì đi khám ngay, không tự đoán vị trí thai.',panels:[
+  ['thai-ngoai-vi-tri','Sơ đồ tử cung: vị trí làm tổ bình thường ở buồng tử cung màu xanh; các vị trí bất thường màu đỏ ở vòi tử cung, buồng trứng, vết mổ cũ và cổ tử cung.','<strong>Màu xanh:</strong> vị trí bình thường. <strong>Màu đỏ:</strong> vị trí bất thường, hay gặp nhất là vòi tử cung. Các vị trí ít gặp hơn: buồng trứng, vết mổ cũ và cổ tử cung.']]},
+ 'tan-mau-bam-sinh-thalassemia-thai-ky':{heading:'Khi nào bé có nguy cơ mắc bệnh?',note:'Tỷ lệ này tính lại từ đầu ở mỗi lần mang thai, không phải cứ bốn bé thì một bé mắc bệnh.',panels:[
+  ['di-truyen-gen-lan','Sơ đồ di truyền: bố và mẹ cùng mang gen; bé có 25% không mang gen, 50% mang gen, 25% mắc bệnh.','<strong>Bố và mẹ cùng mang gen:</strong> mỗi bé có 25% không mang gen, 50% mang gen và 25% mắc bệnh. Vạch đỏ là gen bệnh, vạch xanh là gen bình thường.']]},
+ 'ba-giai-doan-chuyen-da':{heading:'Giai đoạn một là gì?',small:true,note:'Hình là sơ đồ đơn giản. Ở mẹ từng sinh, cổ tử cung có thể xóa và mở cùng lúc.',panels:[
+  ['ctc-1-dong','Cổ tử cung còn dài và đóng, đầu bé ở phía trên.','<strong>1. Chưa xóa, còn đóng:</strong> cổ tử cung dài.'],
+  ['ctc-2-xoa','Cổ tử cung ngắn và mỏng lại, mới mở hé.','<strong>2. Xóa:</strong> cổ tử cung ngắn và mỏng dần.'],
+  ['ctc-3-mo','Cổ tử cung mỏng, mở rộng hơn, đầu bé xuống thấp.','<strong>3. Mở:</strong> lỗ cổ tử cung rộng dần theo cơn gò.'],
+  ['ctc-4-mo-het','Cổ tử cung mở hết, đầu bé đi qua.','<strong>4. Mở hết,</strong> khoảng 10 cm: bắt đầu giai đoạn hai.']]},
+ 'chi-so-bishop':{heading:'Bishop đánh giá những gì?',small:true,note:'Hình là sơ đồ đơn giản, không đúng tỷ lệ thật.',panels:[
+  ['ctc-1-dong','Cổ tử cung còn dài và đóng, đầu bé ở phía trên.','<strong>Còn dài và đóng:</strong> điểm thường thấp.'],
+  ['ctc-3-mo','Cổ tử cung mỏng, mở rộng hơn, đầu bé xuống thấp.','<strong>Đã mỏng và mở, đầu bé xuống thấp:</strong> điểm cao hơn.']]},
  'tu-the-ngu-khi-mang-thai':{heading:'Có bắt buộc nằm nghiêng trái suốt thai kỳ không?',panels:[
   ['ngu-nam-nghieng','Mẹ bầu nằm nghiêng, một gối đỡ dưới bụng và một gối kẹp giữa hai đầu gối.','<strong>Nằm nghiêng</strong>, bên trái hoặc bên phải đều được. Kê gối dưới bụng và giữa hai đầu gối cho đỡ mỏi.'],
   ['ngu-xoay-sang-ben','Mẹ bầu đang nằm ngửa, mũi tên chỉ hướng xoay người sang bên.','<strong>Tỉnh dậy thấy mình nằm ngửa?</strong> Mẹ không cần hoảng hốt, chỉ cần xoay sang bên rồi ngủ tiếp.']]},
