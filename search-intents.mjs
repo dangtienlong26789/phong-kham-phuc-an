@@ -81,7 +81,28 @@ const babyOut=q=>{
  const s=q.replace(/(?:^| )(?:(?:tung|moi|nhieu|may) con|con (?:go|dau|ho))(?= |$)/g,' ');
  return BABY.test(s)&&!inBelly(q)&&!w('trong bung|cho con bu|cho be bu').test(q);
 };
+// Hỏi giá thì đưa thẳng tới trang có giá. "gia" không dấu còn nằm trong "gia đình", "đánh giá" nên chỉ nhận ở đầu hoặc cuối câu.
+const PRICE=q=>w('bao nhieu tien|gia bao nhieu|chi phi|bang gia|bao gia|het bao nhieu|gia tien|bao nhieu mot lan').test(q)||/^gia (?!dinh|tang)|(?<!danh|quoc) gia$/.test(q);
+const GYNTEST=w('soi co tu cung|hpv|pap|thinprep|soi dich|dich am dao|kham phu khoa|benh xa hoi|benh lay|pcr');
 const INTENTS=[
+ [q=>PRICE(q)&&GYNTEST.test(q),['./dich-vu/kham-phu-khoa.html','./phong-kham-phuc-an.html#bang-gia']],
+ [q=>PRICE(q)&&w('sieu am|4d|5d|canh trung|nang noan|monitoring|monitor').test(q),['./phong-kham-phuc-an.html#bang-gia','./dich-vu/sieu-am-san-phu-khoa.html']],
+ [q=>PRICE(q)&&w('duong huyet|tieu duong|dai thao duong|uong duong|dung nap').test(q),['./dich-vu/nghiem-phap-duong-huyet.html','./phong-kham-phuc-an.html#bang-gia']],
+ [q=>PRICE(q)&&w('hiem muon|vo sinh|kich trung').test(q),['./dich-vu/tu-van-hiem-muon.html','./phong-kham-phuc-an.html#bang-gia']],
+ [w('double test|triple test|double|triple|dup test|xet nghiem down|sang loc down|combined test|papp a'),['./dich-vu/sang-loc-truoc-sinh.html','nipt']],
+ [w('lo tuyen|viem lo tuyen|dot co tu cung|dot lo tuyen'),['viem-lo-tuyen-co-tu-cung','./dich-vu/kham-phu-khoa.html']],
+ [(q,raw)=>w('sui mao ga|mun coc sinh duc|chlamydia|benh lau|lau cau|vi khuan lau|benh xa hoi|std|sti|(?:benh )?lay (?:truyen )?qua (?:duong )?tinh duc').test(q)||/(?:^|\s)lậu(?=\s|$)/i.test(String(raw??'').normalize('NFC')),['benh-lay-qua-duong-tinh-duc','./dich-vu/kham-phu-khoa.html']],
+ [w('thinprep|pap smear|xet nghiem pap'),['tam-soat-ung-thu-co-tu-cung','./dich-vu/kham-phu-khoa.html']],
+ [w('kham (?:may|bao nhieu) lan|kham thai (?:may|bao nhieu) lan|lich kham thai'),['./index.html#lich-kham','./dich-vu/kham-va-theo-doi-thai.html']],
+ [w('kham thai o dau|phong kham thai|kham thai o ha dong|kham thai ha dong'),['./dich-vu/kham-va-theo-doi-thai.html','./phong-kham-phuc-an.html']],
+ [w('kham (?:thu 7|thu bay|chu nhat|buoi toi|cuoi tuan|ngoai gio)|(?:thu 7|thu bay|chu nhat|cuoi tuan) co kham|mo cua chu nhat'),['./phong-kham-phuc-an.html#thong-tin','./phong-kham-phuc-an.html#dat-lich']],
+ [w('kham (?:lai )?sau sinh|kham hau san|tai kham sau sinh|tai kham sau mo'),['./dich-vu/cham-soc-sau-sinh.html','cham-soc-sau-sinh-thuong','cham-soc-sau-sinh-mo']],
+ [w('truoc cuoi|tien hon nhan|kham truoc khi cuoi|kham suc khoe sinh san'),['kham-tien-hon-nhan','./dich-vu/tu-van-truoc-mang-thai.html']],
+ [w('iui|bom tinh trung'),['bom-tinh-trung-iui','./dich-vu/tu-van-hiem-muon.html']],
+ [w('kich trung|kich thich trung|kich thich buong trung|kich rung trung'),['kich-thich-rung-trung-theo-doi-nang','./dich-vu/tu-van-hiem-muon.html','hoi-chung-qua-kich-buong-trung']],
+ [w('chay monitor|chay monitoring|monitoring|monitor|do tim thai'),['theo-doi-tim-thai-ctg-chuyen-da','./phong-kham-phuc-an.html#bang-gia']],
+ [q=>!BABY.test(q.replace(/^(?:be|con) (?=\d+ tuan nang)/,''))&&w('thai (?:nhi )?\\d{1,2} tuan (?:thi )?(?:nang|can nang)[a-z ]*|can nang thai nhi|thai nhi nang[a-z ]*|bang can nang thai').test(q),['./bach-phan-vi.html','hieu-sieu-am','sai-so-can-nang-thai']],
+ [w('mo lay thai lan (?:2|hai|3|ba)|mo de lan (?:hai|3|ba)|mo lan (?:hai|3|ba)'),['mang-thai-lai-sau-mo-lay-thai','sinh-thuong-sau-mo-lay-thai-vbac']],
  [(q,raw)=>fell(q,raw)||w('bao luc').test(q),['nga-va-dap-bung-khi-mang-thai']],
  [oneLeg,['huyet-khoi-thai-ky','phu-chan-cuoi-thai-ky']],
  [foulLochia,['san-dich-sau-sinh','sot-sau-sinh']],

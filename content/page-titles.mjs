@@ -2,6 +2,7 @@
 const suffix=' · Đồng hành cùng mẹ và bé';
 export const TITLE_MAX=65;
 export const shortTitles={
+ 'benh-lay-qua-duong-tinh-duc':'Chlamydia, lậu, sùi mào gà: dấu hiệu, khi nào xét nghiệm?',
  'thuoc-uong-va-tiem-tranh-thai':'Thuốc uống và thuốc tiêm tránh thai: phụ nữ cần biết gì?',
  'mang-thai-khi-co-benh-man-tinh':'Chuẩn bị mang thai khi có bệnh tuyến giáp, đái tháo đường',
  'giang-mai-thai-ky':'Giang mai khi mang thai: xét nghiệm và phòng lây sang con',

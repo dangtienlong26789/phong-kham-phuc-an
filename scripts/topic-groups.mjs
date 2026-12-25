@@ -41,9 +41,9 @@ const groups={
  ],
  'phu-khoa':[
   ['Kinh nguyệt và ra máu bất thường',['cham-kinh-mat-kinh-que-thu-am-tinh','rong-kinh-ra-mau-bat-thuong','dau-bung-kinh']],
-  ['Khí hư, ngứa và khối sưng vùng kín',['khi-hu-ngua-am-dao','lichen-xo-hoa-am-ho','nang-va-ap-xe-tuyen-bartholin']],
+  ['Khí hư, ngứa và khối sưng vùng kín',['khi-hu-ngua-am-dao','benh-lay-qua-duong-tinh-duc','lichen-xo-hoa-am-ho','nang-va-ap-xe-tuyen-bartholin']],
   ['Tử cung, buồng trứng và vùng chậu',['u-xo-tu-cung-ngoai-thai-ky','nang-buong-trung-ngoai-thai-ky','lac-noi-mac-trong-co-tu-cung','viem-tieu-khung']],
-  ['HPV và cổ tử cung',['tam-soat-ung-thu-co-tu-cung','hpv-duong-tinh','soi-va-sinh-thiet-co-tu-cung','cin-ton-thuong-tien-ung-thu-co-tu-cung','cham-soc-sau-leep-khoet-chop']],
+  ['HPV và cổ tử cung',['tam-soat-ung-thu-co-tu-cung','viem-lo-tuyen-co-tu-cung','hpv-duong-tinh','soi-va-sinh-thiet-co-tu-cung','cin-ton-thuong-tien-ung-thu-co-tu-cung','cham-soc-sau-leep-khoet-chop']],
   ['Khối ở vú và sàng lọc ung thư vú',['phat-hien-khoi-o-vu','sang-loc-ung-thu-vu']],
   ['Mãn kinh',['tien-man-kinh-va-man-kinh','ra-mau-sau-man-kinh']],
   ['Són tiểu và sa tử cung',['tieu-khong-tu-chu-o-phu-nu','sa-tang-co-quan-vung-chau']],

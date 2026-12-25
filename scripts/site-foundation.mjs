@@ -52,7 +52,7 @@ function discoverPages(){
  return found;
 }
 
-const clean=s=>s.replace(/<link rel="canonical"[^>]*>\s*/g,'')
+const clean=s=>s.replace(/<script type="application\/ld\+json" data-site-crumbs>[\s\S]*?<\/script>/g,'').replace(/<link rel="canonical"[^>]*>\s*/g,'')
  .replace(/<link rel="sitemap"[^>]*>\s*/g,'')
  .replace(/<meta (?:property|name)="(?:og:[^"]+|twitter:[^"]+)"[^>]*>\s*/g,'')
  .replace(/<script type="application\/ld\+json" data-site-seo>[\s\S]*?<\/script>\s*/g,'')
@@ -60,8 +60,16 @@ const clean=s=>s.replace(/<link rel="canonical"[^>]*>\s*/g,'')
 const attr=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 const json=s=>JSON.stringify(s).replace(/</g,'\\u003c');
 
-const safetyDate=file=>safetyArticles.find(a=>file==='bai-viet/'+a.id+'.html')?.sourceDate.split('/').reverse().join('-');
+const safetyDate=file=>[...safetyArticles,...[...gynArticles,...prenatal].filter(a=>a.batch==='dec25')].find(a=>file==='bai-viet/'+a.id+'.html')?.sourceDate.split('/').reverse().join('-');
 const articleDate=file=>safetyDate(file)||(file==='bai-viet/nghet-mui-viem-mui-khi-mang-thai.html'||[...winterArticles,...tetArticles,...safetyArticles].some(a=>file==='bai-viet/'+a.id+'.html')?'2026-12-24':[...gynArticles,...commonArticles].some(a=>file==='bai-viet/'+a.id+'.html')?'2026-12-19':[...laborBirthArticles,...newbornArticles,...breastfeedingArticles,...preconceptionArticles,...infertilityArticles,...artArticles,...followupArticles].some(a=>file==='bai-viet/'+a.id+'.html')?'2026-12-18':['organs12','thoraco10','placenta12','diagnostics8','faq10','pregnancy13'].includes(prenatal.find(a=>file==='bai-viet/'+a.id+'.html')?.batch)||['bai-viet/thieu-mau.html','bai-viet/sinh-non.html'].includes(file)?'2026-12-18':prenatal.some(a=>a.batch&&file==='bai-viet/'+a.id+'.html')?'2026-12-17':'2026-12-16');
+// Đường dẫn phân cấp cho Google, lấy từ thanh đường dẫn có sẵn trong trang.
+function crumbSchema(html,file,url){
+ const nav=html.match(/<nav class="breadcrumbs"[^>]*>([\s\S]*?)<\/nav>/)?.[1];if(!nav||!file.includes('/'))return '';
+ const text=x=>x.replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').trim();
+ const items=[...nav.matchAll(/<a href="([^"]+)">([\s\S]*?)<\/a>/g)].map(([,href,name])=>({name:text(name),item:new URL(href,url).href.replace(/\/index\.html$/,'/')}));
+ items.push({name:text(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1]||''),item:url});
+ return '<script type="application/ld+json" data-site-crumbs>'+json({'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:items.map((x,i)=>({'@type':'ListItem',position:i+1,...x}))})+'</script>';
+}
 function schemaFor(file,title,description,url,modified){
  if([...early,...prenatal,...laborBirthArticles,...newbornArticles,...breastfeedingArticles,...preconceptionArticles,...infertilityArticles,...artArticles,...followupArticles,...gynArticles,...commonArticles,...winterArticles,...tetArticles,...safetyArticles].some(a=>file==='bai-viet/'+a.id+'.html'))return {'@context':'https://schema.org','@type':'MedicalWebPage',name:title,url,description,inLanguage:'vi-VN',datePublished:articleDate(file),dateModified:modified,isPartOf:{'@type':'WebSite',name:'Đồng hành cùng mẹ và bé',url:origin+'/'}};
  if(file==='chinh-sach.html')return {'@context':'https://schema.org','@type':'WebPage',name:title,url,description,inLanguage:'vi-VN',dateModified:'2026-12-16'};
@@ -97,7 +105,7 @@ export function applySiteFoundation(){
    '<meta property="og:image" content="'+ogImage+'"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="1280">'+
    '<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="'+attr(title)+'">'+
    '<meta name="twitter:description" content="'+attr(description)+'"><meta name="twitter:image" content="'+ogImage+'">'+
-   '<script type="application/ld+json" data-site-seo>'+json(schemaFor(file,title,description,url,modified))+'</script>';
+   '<script type="application/ld+json" data-site-seo>'+json(schemaFor(file,title,description,url,modified))+'</script>'+crumbSchema(html,file,url);
   html=html.replace('</head>',social+'</head>');
   if(cfg.index){html=html.replace('</body>','<script type="module" src="'+prefix+'site-events.mjs?v=62" data-site-events></script></body>');indexed.push({url,lastmod:file.startsWith('dich-vu/')?'2026-12-25':['mua-dong.html','tet.html','chu-de/dinh-duong.html','chu-de/hoi-dap.html','chu-de/benh-ly.html'].includes(file)?'2026-12-24':['kien-thuc.html','chu-de/phu-khoa.html','chu-de/hoi-dap.html','chu-de/tranh-thai.html','index.html'].includes(file)?'2026-12-19':['chu-de/xet-nghiem.html','chu-de/benh-ly.html','chu-de/chuyen-da.html','chu-de/tien-hon-nhan.html','chu-de/hiem-muon.html','index.html'].includes(file)?'2026-12-18':modified});}
   writeFileSync(path,html);

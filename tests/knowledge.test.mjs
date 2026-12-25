@@ -5,7 +5,7 @@ import {readFileSync} from 'node:fs';
 const ids=new Set(articles.map(a=>a.id));
 assert.equal(ids.size,articles.length);
 assert.equal(categories.length,14);
-assert.equal(articles.length,296);
+assert.equal(articles.length,298);
 for(const a of articles){
  assert.match(a.id,/^[a-z0-9-]+$/);
  assert.ok(categories.some(c=>c.id===a.cat));

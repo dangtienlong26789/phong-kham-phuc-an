@@ -1,6 +1,8 @@
 // “Ba câu mẹ có thể hỏi bác sĩ” viết riêng cho từng bài.
 // Mỗi dòng: [câu mở đầu phần đọc nhanh (null = giữ câu cũ), câu 1, câu 2, câu 3].
 export const doctorQuestions={
+ 'viem-lo-tuyen-co-tu-cung':['Được báo lộ tuyến, chị có cần lo không?','Tôi có viêm thật không, và do nguyên nhân nào?','Kết quả HPV và tế bào học của tôi thế nào?','Nếu không đốt thì có hại gì không?'],
+ 'benh-lay-qua-duong-tinh-duc':['Không có triệu chứng thì có thể mắc bệnh không?','Tôi nên xét nghiệm những bệnh nào?','Bạn tình của tôi cần khám và điều trị ra sao?','Khi nào tôi cần xét nghiệm lại?'],
  'sieu-am-nhieu-co-hai':['Siêu âm nhiều lần có hại cho bé không?','Lần siêu âm này nhằm kiểm tra điều gì?','Thai kỳ của tôi cần siêu âm vào những mốc nào?','Nếu bỏ một lần siêu âm thì có thiếu thông tin quan trọng không?'],
  'sieu-am-2d-3d-4d-5d':['Có cần chọn siêu âm 5D để khám kỹ hơn không?','Lần khám này tôi cần loại siêu âm nào?','Các mặt cắt cần thiết của bé đã xem đủ chưa?','Có phần nào chưa quan sát rõ và cần xem lại không?'],
  'sai-so-can-nang-thai':['Cân nặng trên phiếu siêu âm có thể lệch bao nhiêu?','Cân nặng ước tính của bé ở bách phân vị bao nhiêu?','So với lần trước, bé tăng trưởng có đều không?','Con số này có làm thay đổi kế hoạch sinh không?'],
