@@ -1,4 +1,4 @@
-// Hình minh họa cách làm trong bài. Hình hầu như không chứa chữ; lời giải thích nằm ở chú thích để đọc được khi phóng chữ hoặc nghe bằng máy đọc.
+// Hình minh họa cách làm trong bài. Chữ và số trong hình (nếu có) luôn được nhắc lại ở chú thích, để đọc được khi phóng chữ hoặc nghe bằng máy đọc.
 export const illustrations={
  'tu-the-ngu-khi-mang-thai':{heading:'Có bắt buộc nằm nghiêng trái suốt thai kỳ không?',panels:[
   ['ngu-nam-nghieng','Mẹ bầu nằm nghiêng, một gối đỡ dưới bụng và một gối kẹp giữa hai đầu gối.','<strong>Nằm nghiêng</strong>, bên trái hoặc bên phải đều được. Kê gối dưới bụng và giữa hai đầu gối cho đỡ mỏi.'],
@@ -29,7 +29,18 @@ export const illustrations={
    ['go-sinh-ly','Cả bụng căng cứng rồi mềm lại. Biểu đồ theo thời gian: các cơn thấp bằng nhau, khoảng cách thất thường.','<strong>Gò sinh lý:</strong> bụng căng cứng rồi mềm lại. Nhịp thất thường, không tăng dần. Dưới 37 tuần mà gò lặp lại, liên hệ khoa sản ngay.'],
    ['go-chuyen-da','Cả bụng căng cứng từng đợt rồi giãn. Biểu đồ theo thời gian: các cơn cao dần, dài dần và gần nhau dần.','<strong>Gò chuyển dạ:</strong> bụng cứng từng đợt. Cơn thường mạnh dần, dài dần và gần nhau hơn. Lúc mới bắt đầu có thể chưa rõ.']]},
   {heading:'Đo khoảng cách giữa hai cơn thế nào?',panels:[
-   ['go-do-khoang-cach','Hai cơn gò trên trục thời gian: cơn đầu bắt đầu lúc 20:00, cơn sau bắt đầu lúc 20:05, khoảng cách là 5 phút.','Tính từ lúc <strong>bắt đầu</strong> cơn này đến lúc <strong>bắt đầu</strong> cơn sau. Trong ví dụ này là 5 phút.']]}]
+   ['go-do-khoang-cach','Hai cơn gò trên trục thời gian: cơn đầu bắt đầu lúc 20:00, cơn sau bắt đầu lúc 20:05, khoảng cách là 5 phút.','Tính từ lúc <strong>bắt đầu</strong> cơn này đến lúc <strong>bắt đầu</strong> cơn sau. Trong ví dụ này là 5 phút.']]}],
+ 'bao-quan-ra-dong-sua-me':[
+  {heading:'Sữa mới vắt bảo quản bao lâu?',small:true,panels:[
+   ['sua-nhiet-do-phong','Bình sữa để trên bàn cạnh nhiệt kế: tối đa 4 giờ khi phòng không quá 25°C.','<strong>Nhiệt độ phòng:</strong> tối đa 4 giờ. Phòng nóng hơn 25°C, làm lạnh sữa sớm, không chờ đủ 4 giờ.'],
+   ['sua-ngan-mat','Bình sữa trong ngăn mát tủ lạnh khoảng 4°C: tối đa 4 ngày.','<strong>Ngăn mát:</strong> tối đa 4 ngày. Đặt sữa sâu bên trong tủ.'],
+   ['sua-ngan-dong','Bình sữa trong ngăn đông âm 18°C hoặc lạnh hơn: tốt nhất trong 6 tháng.','<strong>Ngăn đông:</strong> tốt nhất trong 6 tháng, tối đa 12 tháng.'],
+   ['sua-tui-giu-lanh','Túi giữ lạnh có bình sữa nằm giữa các túi đá đông: tối đa 24 giờ.','<strong>Túi giữ lạnh có đá đông:</strong> tối đa 24 giờ nếu luôn giữ lạnh.']]},
+  {heading:'Rã đông và hâm thế nào?',small:true,panels:[
+   ['sua-ra-dong-ngan-mat','Bình sữa đông được chuyển xuống ngăn mát: dùng trong 24 giờ sau khi rã đông hoàn toàn.','<strong>Rã đông trong ngăn mát:</strong> dùng trong 24 giờ, tính từ lúc sữa tan hoàn toàn.'],
+   ['sua-ngam-nuoc-am','Bình sữa đậy kín ngâm trong chậu nước ấm: dùng trong 2 giờ sau khi hâm.','<strong>Ngâm nước ấm:</strong> đậy kín bình hoặc túi. Sữa đã hâm, dùng trong 2 giờ.'],
+   ['sua-khong-vi-song','Bình sữa trong lò vi sóng và nồi đang sôi trên bếp, có dấu không nên làm.','<strong>Không</strong> dùng lò vi sóng, không đun sôi.'],
+   ['sua-khong-cap-dong-lai','Bình sữa đã rã đông và mũi tên đưa trở lại ngăn đông, có dấu không nên làm.','<strong>Không</strong> cấp đông lại sữa đã rã đông.']]}]
 };
 export function addIllustration(html,id){
  for(const item of [illustrations[id]||[]].flat())html=place(html,id,item);
