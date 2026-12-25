@@ -1,5 +1,6 @@
 import {readFileSync} from 'node:fs';
 import {pilotAssets} from './pilot.mjs';
+import {addIllustration} from './illustrations.mjs';
 import {articles} from '../content/knowledge-data.mjs';
 const client=readFileSync(new URL('pilot-client.js',import.meta.url),'utf8');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -31,6 +32,9 @@ function standardReader(html,a){
  html=html.replace(shareScript,'').replace('</body>','<script>'+client+'</script></body>').replace('</head>',pilotAssets+'</head>');
  return html;
 }
+// Cỡ chữ mẹ đã chọn được áp dụng trước khi vẽ trang để chữ không nhảy.
+const textSizeHead='<script>try{const c=localStorage.getItem("dong-hanh-co-chu");if(c==="lon"||c==="rat-lon")document.documentElement.dataset.coChu=c}catch{}</script><noscript><style>.co-chu{display:none!important}</style></noscript>';
+const textSize='<div class="co-chu" role="group" aria-label="Cỡ chữ bài viết"><span aria-hidden="true">Cỡ chữ</span>'+[['vua','Vừa'],['lon','Lớn'],['rat-lon','Rất lớn']].map(([id,name])=>'<button type="button" data-co="'+id+'" aria-pressed="'+(id==='vua')+'">'+name+'</button>').join('')+'</div>';
 export function improveArticle(html,file){
  if(!file.startsWith('bai-viet/'))return html;
  if(html.includes('data-article-experience'))return html;
@@ -49,9 +53,11 @@ export function improveArticle(html,file){
  if(!tools||!instant)throw Error('Missing reading tools '+file);
  html=html.replace(tools,'').replace(instant,()=>instant+tools);
  html=html.replace(bodyStart,bodyStart+nav);
+ html=addIllustration(html,a.id).replace('</header><div class="article-body',textSize+'</header><div class="article-body');
+ if(!html.includes('class="co-chu"'))throw Error('Missing article header '+file);
  const relatedEnd=html.match(/<section class="article-related"[^>]*>[\s\S]*?<\/section>/)?.[0];
  if(!relatedEnd)throw Error('Missing related '+file);
  const category='<p class="article-category-more"><a href="../chu-de/'+esc(a.cat)+'.html">Xem thêm bài trong chuyên đề</a></p>';
  html=html.replace(relatedEnd,relatedEnd.replace('</section>',category+'</section>'));
- return html.replace('</head>','<link rel="stylesheet" href="../article-experience.css?v=2"></head>').replace('</body>','<script type="module" src="../article-experience.mjs?v=1"></script></body>');
+ return html.replace('</head>',textSizeHead+'<link rel="stylesheet" href="../article-experience.css?v=3"></head>').replace('</body>','<script type="module" src="../article-experience.mjs?v=2"></script></body>');
 }

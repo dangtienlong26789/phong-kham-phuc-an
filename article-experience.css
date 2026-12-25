@@ -48,3 +48,21 @@
  .article-quick-nav a[href="#doc-nhanh"]{display:none}
  .article-page .pilot .instant{margin:.2rem 0 .8rem}
 }
+/* Cỡ chữ bài viết: phóng cả phần bài, chữ tự xuống dòng, không phải kéo ngang. */
+html[data-co-chu="lon"] .article-page{zoom:1.15}
+html[data-co-chu="rat-lon"] .article-page{zoom:1.3}
+/* Hàng nút giữ nguyên kích thước để không chạy khỏi ngón tay khi đổi cỡ. */
+html[data-co-chu="lon"] .co-chu{zoom:.87}
+html[data-co-chu="rat-lon"] .co-chu{zoom:.77}
+.co-chu{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin-top:.7rem}
+.co-chu span{font-size:.88rem;color:#4d665e;font-weight:600;margin-right:.15rem}
+.co-chu button{min-height:44px;padding:.3rem .8rem;border:1px solid #b9d6ca;border-radius:10px;background:#fff;color:#155d4d;font:inherit;font-size:.9rem;font-weight:650;cursor:pointer}
+.co-chu button[aria-pressed="true"]{background:#17685b;border-color:#17685b;color:#fff}
+.co-chu button:focus-visible{outline:3px solid #367f71;outline-offset:2px}
+@supports not (zoom:1.1){.co-chu{display:none}}
+@media print{.co-chu{display:none}html[data-co-chu] .article-page{zoom:1}}
+/* Hình minh họa cách làm */
+.minh-hoa{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.8rem;margin:.9rem 0 1.2rem}
+.minh-hoa figure{margin:0;border:1px solid #d3e4dc;border-radius:16px;background:#fff;overflow:hidden}
+.minh-hoa img{display:block;width:100%;height:auto;border-radius:0}
+.minh-hoa figcaption{padding:.65rem .85rem .8rem;font-size:.98rem;line-height:1.55;color:#24443b}
