@@ -76,7 +76,7 @@ ${st(5,'Sau lần lấy máu cuối','Mẹ ăn uống lại bình thường, nê
 <section class="free"><div class="big">MIỄN PHÍ</div><div class="ft" style="font-size:39px">Khám, tư vấn, làm hộ hồ sơ<small>Phòng khám không thu thêm phí.</small></div></section>
 <main><h1>Làm hồ sơ sinh Bệnh viện<br>Phụ Sản Hà Nội tại phòng khám</h1><div class="facts"><div><b>Tuần 35–37</b>thời điểm làm</div><div><b>Không chờ</b>làm xong mẹ về luôn</div><div><b>Tra online</b>bệnh viện báo kết quả</div></div>
 ${st(1,'Mẹ chuẩn bị','<b>Bản photo CCCD gắn chip</b>. Thẻ BHYT: ngày đi sinh mới cần.')}
-${st(2,'Chọn giờ đến và nhịn ăn','<b>T7, CN mở từ 7h:</b> nhịn ăn sáng, nên đến sớm.<br><b>T2 – T6, 16h30 đến trước 17h30:</b> ăn trưa xong thì không ăn gì nữa, nhịn ăn <b>ít nhất 4 tiếng</b>.')}
+${st(2,'Chọn giờ đến và nhịn ăn','<b>T7, CN có nhân viên từ 6h30:</b> nhịn ăn sáng, nên đến sớm.<br><b>T2 – T6, 16h30 đến trước 17h30:</b> ăn trưa xong thì không ăn gì nữa, nhịn ăn <b>ít nhất 4 tiếng</b>.')}
 ${st(3,'Làm tại phòng khám','<b>Lấy máu trước, ăn nhẹ,</b> rồi siêu âm, monitoring, kê khai.')}
 ${st(4,'Nhận kết quả','Mẹ về nhà, bệnh viện sẽ báo để mẹ tra kết quả online.')}
 <div class="pr" style="gap:10px 16px"><div style="grid-column:1/-1">Tiền hồ sơ sinh, đã gồm xét nghiệm liên cầu B<b style="font-size:54px">${price.birthFile}</b></div><p style="grid-column:1/-1;font-size:26px;line-height:1.42;text-align:center">Tiền hồ sơ gửi toàn bộ về bệnh viện, <b style="display:inline;font:700 26px BV;color:inherit">chưa gồm</b> dịch vụ tại phòng khám:<br><b style="display:inline;font:700 28px BV">siêu âm ${price.later}, monitoring ${price.ctg}</b></p></div>
