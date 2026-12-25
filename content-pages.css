@@ -24,3 +24,12 @@
 .service-section .service-packages{list-style:none;padding:0;margin:1rem 0;display:grid;gap:.6rem}.service-section .service-packages li{display:grid;grid-template-columns:1fr auto;gap:.15rem .8rem;margin:0;padding:.75rem .9rem;border:1px solid var(--line);border-radius:12px}.service-packages li>span:last-child{grid-column:1/-1;color:var(--muted)}.package-price{font-weight:700;color:var(--teal)}
 @media(max-width:760px){.service-facts{grid-template-columns:1fr 1fr}}
 .service-price-link{margin:.2rem 0 1rem}
+/* Giờ đến làm hồ sơ sinh, đặt ngay trên nút đặt lịch. */
+.service-arrive{margin-top:1.1rem;padding:.95rem 1.1rem;border:1px solid #e2c27a;border-radius:14px;background:#fff8e6;max-width:760px}
+.service-arrive h2{font-size:1.15rem;line-height:1.3;margin:0 0 .6rem;color:#6b4300}
+.service-arrive dl{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin:0}
+.service-arrive dl>div{background:#fff;border:1px solid #eedcae;border-radius:11px;padding:.65rem .8rem}
+.service-arrive dt{font-size:.95rem;color:#4d4326}
+.service-arrive dd{margin:.1rem 0 0}.service-arrive dd strong{display:block;font-size:1.1rem;line-height:1.35;color:#173b3a}.service-arrive dd span{display:block;font-size:.95rem;line-height:1.45;color:#4d4326}
+.service-arrive p{margin:.65rem 0 0;font-size:.95rem;line-height:1.5;color:#4d4326}
+@media(max-width:760px){.service-arrive{padding:.85rem .8rem}.service-arrive dl{grid-template-columns:1fr}.service-facts>div:last-child:nth-child(odd){grid-column:1/-1}}
