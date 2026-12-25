@@ -114,9 +114,14 @@ export const illustrations={
  'it-sua-me':{heading:'Vì sao nguồn sữa có thể giảm?',small:true,panels:[
   ['bu-4-ngam-sau','Ngậm sâu: miệng bé phủ cả phần quầng vú, cằm sát vú.','<strong>Ngậm sâu:</strong> miệng ngậm cả phần quầng vú, cằm sát vú.'],
   ['bu-ngam-nong','Ngậm nông: miệng bé chỉ ngậm núm vú, má hóp, cằm cách xa vú.','<strong>Ngậm nông:</strong> chỉ ngậm núm vú. Bé khó nhận đủ sữa và nguồn sữa có thể giảm.']]},
- 'cham-soc-sau-sinh-mo':{heading:'Tư thế nào giúp cho bú mà ít tì lên bụng?',small:true,panels:[
+ 'cham-soc-sau-sinh-mo':[
+  {heading:'Lần đầu xuống giường cần chú ý gì?',small:true,note:'Lần đầu chỉ xuống giường khi bác sĩ cho phép và có người hỗ trợ bên cạnh.',panels:[
+   ['giuong-1-nam-nghieng','Mẹ nằm nghiêng trên giường, gối hơi co, mũi tên chỉ hướng xoay người.','<strong>1. Xoay nghiêng người</strong> sang bên.'],
+   ['giuong-2-chong-tay','Mẹ thả hai chân xuống mép giường, chống tay xuống giường để nâng người lên.','<strong>2. Đưa chân ra mép giường</strong>, dùng tay chống dậy.'],
+   ['giuong-3-ngoi-day','Mẹ ngồi thẳng ở mép giường, hai tay tựa xuống giường.','<strong>3. Ngồi vững.</strong> Còn chóng mặt hoặc chân chưa vững thì chưa đứng dậy, gọi người hỗ trợ.']]},
+  {heading:'Tư thế nào giúp cho bú mà ít tì lên bụng?',small:true,panels:[
   ['bu-om-bong','Bé nằm trên gối bên sườn mẹ, dưới cánh tay mẹ, đầu bé ở ngang vú.','<strong>Ôm bóng:</strong> bé nằm bên sườn mẹ, không tì lên vết mổ.'],
-  ['bu-nam-nghieng','Mẹ còn thức, nằm nghiêng; bé nằm nghiêng quay mặt vào vú mẹ.','<strong>Nằm nghiêng:</strong> chỉ khi mẹ tỉnh và có người hỗ trợ. Sau cữ, chuyển bé về chỗ ngủ riêng.']]},
+  ['bu-nam-nghieng','Mẹ còn thức, nằm nghiêng; bé nằm nghiêng quay mặt vào vú mẹ.','<strong>Nằm nghiêng:</strong> chỉ khi mẹ tỉnh và có người hỗ trợ. Sau cữ, chuyển bé về chỗ ngủ riêng.']]}],
  'dau-lung-dau-khung-chau-thai-ky':{heading:'Mẹ có thể làm gì tại nhà?',panels:[
   ['ngu-nam-nghieng','Mẹ bầu nằm nghiêng, một gối đỡ dưới bụng và một gối kẹp giữa hai đầu gối.','<strong>Khi nằm nghiêng</strong>, kê gối giữa hai đầu gối. Có thể thêm một gối mỏng đỡ dưới bụng.']]},
  've-que-du-xuan-khi-mang-thai':{heading:'Đi ô tô đường dài thế nào cho an toàn?',small:true,panels:[
