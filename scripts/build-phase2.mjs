@@ -9,6 +9,7 @@ import {enrichPage,scanStyle} from './prenatal-reader.mjs';
 import {readFileSync,writeFileSync,mkdirSync,readdirSync,rmSync} from 'node:fs';
 import {articles,categories,REVIEW_DATE} from '../content/knowledge-data.mjs';
 import {services,serviceMain} from '../content/service-pages.mjs';
+import {priceSection} from '../content/prices.mjs';
 import {articleTitle} from '../content/page-titles.mjs';
 import {applySiteFoundation} from './site-foundation.mjs';
 import {buildSearchIndex} from './search-index.mjs';
@@ -76,7 +77,7 @@ for(const c of categories){
 }
 
 for(const s of services){
- const html='<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="description" content="'+esc(s.description)+'"><meta name="theme-color" content="#edf5f2"><title>'+esc(s.seoTitle)+'</title><link rel="stylesheet" href="../pregnancy.css"><link rel="stylesheet" href="../content-pages.css?v=6"></head><body>'+header+serviceMain(s)+footer+'</body></html>';
+ const html='<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="description" content="'+esc(s.description)+'"><meta name="theme-color" content="#edf5f2"><title>'+esc(s.seoTitle)+'</title><link rel="stylesheet" href="../pregnancy.css"><link rel="stylesheet" href="../content-pages.css?v=7"></head><body>'+header+serviceMain(s)+footer+'</body></html>';
  writeFileSync(new URL('dich-vu/'+s.id+'.html',dist),html);
 }
 
@@ -105,7 +106,7 @@ writeFileSync(searchPage,readFileSync(searchPage,'utf8').replace(/src="\.\/site-
 
 const clinicPath=new URL('phong-kham-phuc-an.html',dist);let clinic=readFileSync(clinicPath,'utf8');
 const serviceSection='<section class="section" id="dich-vu"><div class="section-head"><p class="kicker">Dịch vụ phòng khám</p><h2>Chăm sóc theo từng nhu cầu</h2><p>Xem trước nội dung thăm khám và những điều cần chuẩn bị.</p></div><div class="service-links">'+services.map(s=>'<a class="card" href="./dich-vu/'+s.id+'.html"><h3>'+esc(s.title)+'</h3><p>'+esc(s.lead)+'</p><span>Tìm hiểu dịch vụ →</span></a>').join('')+'</div></section>';
-if(!clinic.includes('id="dich-vu"'))clinic=clinic.replace('<!--SERVICES-->',serviceSection);
+if(!clinic.includes('id="dich-vu"'))clinic=clinic.replace('<!--SERVICES-->',priceSection+serviceSection);
 writeFileSync(clinicPath,clinic);
 
 for(const name of readdirSync(dist).filter(x=>x.endsWith('.html'))){

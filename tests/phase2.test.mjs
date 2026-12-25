@@ -42,7 +42,7 @@ assert.equal((topicSection.match(/href="\.\/chu-de\//g)||[]).length,categories.l
 for(const c of categories)assert.ok(topicSection.includes('href="./chu-de/'+c.id+'.html"'),c.id);
 const clinic=read('phong-kham-phuc-an.html');
 assert.ok(clinic.includes('id="dich-vu"'));
-assert.equal((clinic.match(/\.\/dich-vu\//g)||[]).length,7);
+assert.equal((clinic.match(/<a class="card" href="\.\/dich-vu\//g)||[]).length,7);
 const clinicCss=read('clinic.css');
 assert.match(clinicCss,/\.service-links\{display:grid;grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
 assert.match(clinicCss,/@media\(max-width:620px\)\{[^}]*\.service-links\{grid-template-columns:1fr\}/);
