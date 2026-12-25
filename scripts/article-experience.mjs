@@ -35,6 +35,8 @@ function standardReader(html,a){
 // Cỡ chữ mẹ đã chọn được áp dụng trước khi vẽ trang để chữ không nhảy.
 const textSizeHead='<script>try{const c=localStorage.getItem("dong-hanh-co-chu");if(c==="lon"||c==="rat-lon")document.documentElement.dataset.coChu=c}catch{}</script><noscript><style>.co-chu{display:none!important}</style></noscript>';
 const textSize='<div class="co-chu" role="group" aria-label="Cỡ chữ bài viết"><span aria-hidden="true">Cỡ chữ</span>'+[['vua','Vừa'],['lon','Lớn'],['rat-lon','Rất lớn']].map(([id,name])=>'<button type="button" data-co="'+id+'" aria-pressed="'+(id==='vua')+'">'+name+'</button>').join('')+'</div>';
+// Số 115 trong khung cảnh báo bấm vào là gọi được; số đã có liên kết thì giữ nguyên.
+const callable115=box=>box.split(/(<a\b[\s\S]*?<\/a>|<[^>]+>)/).map(part=>part.startsWith('<')?part:part.replace(/(?<!\d)115(?!\d)/g,'<a href="tel:115">115</a>')).join('');
 export function improveArticle(html,file){
  if(!file.startsWith('bai-viet/'))return html;
  if(html.includes('data-article-experience'))return html;
@@ -59,5 +61,6 @@ export function improveArticle(html,file){
  if(!relatedEnd)throw Error('Missing related '+file);
  const category='<p class="article-category-more"><a href="../chu-de/'+esc(a.cat)+'.html">Xem thêm bài trong chuyên đề</a></p>';
  html=html.replace(relatedEnd,relatedEnd.replace('</section>',category+'</section>'));
- return html.replace('</head>',textSizeHead+'<link rel="stylesheet" href="../article-experience.css?v=6"></head>').replace('</body>','<script type="module" src="../article-experience.mjs?v=2"></script></body>');
+ html=html.replace(/<(aside|section)\b[^>]*id="di-kham"[\s\S]*?<\/\1>/,callable115);
+ return html.replace('</head>',textSizeHead+'<link rel="stylesheet" href="../article-experience.css?v=7"></head>').replace('</body>','<script type="module" src="../article-experience.mjs?v=2"></script></body>');
 }
