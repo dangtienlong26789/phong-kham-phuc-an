@@ -60,7 +60,8 @@ const clean=s=>s.replace(/<link rel="canonical"[^>]*>\s*/g,'')
 const attr=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 const json=s=>JSON.stringify(s).replace(/</g,'\\u003c');
 
-const articleDate=file=>file==='bai-viet/nghet-mui-viem-mui-khi-mang-thai.html'||[...winterArticles,...tetArticles,...safetyArticles].some(a=>file==='bai-viet/'+a.id+'.html')?'2026-12-24':[...gynArticles,...commonArticles].some(a=>file==='bai-viet/'+a.id+'.html')?'2026-12-19':[...laborBirthArticles,...newbornArticles,...breastfeedingArticles,...preconceptionArticles,...infertilityArticles,...artArticles,...followupArticles].some(a=>file==='bai-viet/'+a.id+'.html')?'2026-12-18':['organs12','thoraco10','placenta12','diagnostics8','faq10','pregnancy13'].includes(prenatal.find(a=>file==='bai-viet/'+a.id+'.html')?.batch)||['bai-viet/thieu-mau.html','bai-viet/sinh-non.html'].includes(file)?'2026-12-18':prenatal.some(a=>a.batch&&file==='bai-viet/'+a.id+'.html')?'2026-12-17':'2026-12-16';
+const safetyDate=file=>safetyArticles.find(a=>file==='bai-viet/'+a.id+'.html')?.sourceDate.split('/').reverse().join('-');
+const articleDate=file=>safetyDate(file)||(file==='bai-viet/nghet-mui-viem-mui-khi-mang-thai.html'||[...winterArticles,...tetArticles,...safetyArticles].some(a=>file==='bai-viet/'+a.id+'.html')?'2026-12-24':[...gynArticles,...commonArticles].some(a=>file==='bai-viet/'+a.id+'.html')?'2026-12-19':[...laborBirthArticles,...newbornArticles,...breastfeedingArticles,...preconceptionArticles,...infertilityArticles,...artArticles,...followupArticles].some(a=>file==='bai-viet/'+a.id+'.html')?'2026-12-18':['organs12','thoraco10','placenta12','diagnostics8','faq10','pregnancy13'].includes(prenatal.find(a=>file==='bai-viet/'+a.id+'.html')?.batch)||['bai-viet/thieu-mau.html','bai-viet/sinh-non.html'].includes(file)?'2026-12-18':prenatal.some(a=>a.batch&&file==='bai-viet/'+a.id+'.html')?'2026-12-17':'2026-12-16');
 function schemaFor(file,title,description,url,modified){
  if([...early,...prenatal,...laborBirthArticles,...newbornArticles,...breastfeedingArticles,...preconceptionArticles,...infertilityArticles,...artArticles,...followupArticles,...gynArticles,...commonArticles,...winterArticles,...tetArticles,...safetyArticles].some(a=>file==='bai-viet/'+a.id+'.html'))return {'@context':'https://schema.org','@type':'MedicalWebPage',name:title,url,description,inLanguage:'vi-VN',datePublished:articleDate(file),dateModified:modified,isPartOf:{'@type':'WebSite',name:'Đồng hành cùng mẹ và bé',url:origin+'/'}};
  if(file==='chinh-sach.html')return {'@context':'https://schema.org','@type':'WebPage',name:title,url,description,inLanguage:'vi-VN',dateModified:'2026-12-16'};
@@ -87,7 +88,7 @@ export function applySiteFoundation(){
   html=headExtras(enhance(html,file,prefix),prefix);
   html=improveArticle(html,file);
   // Các bài dùng khuôn đọc chung được trình bày lại ngày 24/12/2026.
-  const modified=html.includes('class="pilot"')?'2026-12-24':articleDate(file);
+  const modified=html.includes('class="pilot"')?safetyDate(file)||'2026-12-24':articleDate(file);
   const social='<link rel="canonical" href="'+url+'">'+
    '<link rel="sitemap" type="application/xml" href="'+prefix+'sitemap.xml">'+
    '<meta property="og:locale" content="vi_VN"><meta property="og:type" content="'+cfg.type+'">'+
