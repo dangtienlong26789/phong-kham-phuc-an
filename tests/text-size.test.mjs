@@ -17,4 +17,5 @@ for(const p of pages)for(const [tag,file] of read(p).matchAll(/<img [^>]*images\
  assert.ok(existsSync(new URL('../images/minh-hoa/'+file,import.meta.url))||existsSync(new URL('../dist/images/minh-hoa/'+file,import.meta.url)),file);
 }
 assert.equal(n,32);
+assert.ok(read('bai-viet/bao-quan-ra-dong-sua-me.html').includes('</figure></div><p><strong>Các mốc này dành cho bé khỏe, đủ tháng.'));
 console.log('PASS: cỡ chữ có ở mọi bài và 32 vị trí hình minh họa đủ mô tả.');

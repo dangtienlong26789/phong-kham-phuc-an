@@ -31,7 +31,7 @@ export const illustrations={
   {heading:'Đo khoảng cách giữa hai cơn thế nào?',panels:[
    ['go-do-khoang-cach','Hai cơn gò trên trục thời gian: cơn đầu bắt đầu lúc 20:00, cơn sau bắt đầu lúc 20:05, khoảng cách là 5 phút.','Tính từ lúc <strong>bắt đầu</strong> cơn này đến lúc <strong>bắt đầu</strong> cơn sau. Trong ví dụ này là 5 phút.']]}],
  'bao-quan-ra-dong-sua-me':[
-  {heading:'Sữa mới vắt bảo quản bao lâu?',small:true,panels:[
+  {heading:'Sữa mới vắt bảo quản bao lâu?',small:true,note:'Các mốc này dành cho bé khỏe, đủ tháng. Bé non tháng hoặc đang bệnh: làm theo hướng dẫn của khoa Sơ sinh.',panels:[
    ['sua-nhiet-do-phong','Bình sữa để trên bàn cạnh nhiệt kế: tối đa 4 giờ khi phòng không quá 25°C.','<strong>Nhiệt độ phòng:</strong> tối đa 4 giờ. Phòng nóng hơn 25°C, làm lạnh sữa sớm, không chờ đủ 4 giờ.'],
    ['sua-ngan-mat','Bình sữa trong ngăn mát tủ lạnh khoảng 4°C: tối đa 4 ngày.','<strong>Ngăn mát:</strong> tối đa 4 ngày. Đặt sữa sâu bên trong tủ.'],
    ['sua-ngan-dong','Bình sữa trong ngăn đông âm 18°C hoặc lạnh hơn: tốt nhất trong 6 tháng.','<strong>Ngăn đông:</strong> tốt nhất trong 6 tháng, tối đa 12 tháng.'],
@@ -55,6 +55,6 @@ function place(html,id,item){
  if(item.first)end=html.indexOf('</h',at)+5;
  if(item.small)end=at+4+html.slice(at+4).search(/<h3|<div class="related"/);
  if(at<0||end<at+4)throw Error('Không tìm thấy chỗ đặt hình trong bài '+id);
- const figure='<div class="minh-hoa'+(item.small?' hai-cot':({1:' mot-hinh',3:' ba-hinh'})[item.panels.length]||'')+'">'+item.panels.map(([file,alt,caption])=>'<figure><img src="../images/minh-hoa/'+file+'.svg" alt="'+alt+'" width="320" height="210" loading="lazy"><figcaption>'+caption+'</figcaption></figure>').join('')+'</div>';
+ const figure='<div class="minh-hoa'+(item.small?' hai-cot':({1:' mot-hinh',3:' ba-hinh'})[item.panels.length]||'')+'">'+item.panels.map(([file,alt,caption])=>'<figure><img src="../images/minh-hoa/'+file+'.svg" alt="'+alt+'" width="320" height="210" loading="lazy"><figcaption>'+caption+'</figcaption></figure>').join('')+'</div>'+(item.note?'<p><strong>'+item.note+'</strong></p>':'');
  return html.slice(0,end)+figure+html.slice(end);
 }
