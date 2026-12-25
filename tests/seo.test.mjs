@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync,readdirSync} from 'node:fs';
 import {articles,categories} from '../content/knowledge-data.mjs';
 const read=file=>readFileSync(new URL('../dist/'+file,import.meta.url),'utf8');
 const publicPages=['chinh-sach.html','index.html','kien-thuc.html','phong-kham-phuc-an.html','bach-phan-vi.html','dem-cu-dong-thai.html','duong-huyet-thai-ky.html','chuan-bi-sinh.html','mua-dong.html','tet.html'];
@@ -18,7 +18,12 @@ assert.ok(read('index.html').includes(articles.length+' bài hướng dẫn'));
 const knowledge=read('kien-thuc.html');
 assert.ok(knowledge.indexOf('id="search-controls"')<knowledge.indexOf('aria-labelledby="quick-title"'));
 assert.equal((knowledge.match(/class="quick-card/g)||[]).length,11);
-assert.ok(!/googletagmanager|google-analytics|plausible|umami/i.test(knowledge));
+// Trang HTML không được nhúng sẵn mã thống kê: GA4 chỉ do site-events.mjs tải sau khi mẹ đồng ý.
+// Thẻ Content-Security-Policy có nêu tên miền Google là danh sách cho phép, không phải mã theo dõi, nên bỏ ra trước khi kiểm.
+const withoutPolicy=html=>html.replace(/<meta http-equiv="Content-Security-Policy"[^>]*>/gi,'');
+const htmlFiles=['.','bai-viet','chu-de','dich-vu'].flatMap(dir=>readdirSync(new URL('../dist/'+dir+'/',import.meta.url)).filter(name=>name.endsWith('.html')).map(name=>dir==='.'?name:dir+'/'+name));
+assert.ok(htmlFiles.length>300);
+for(const file of htmlFiles)assert.ok(!/googletagmanager|google-analytics|plausible|umami|gtag\(/i.test(withoutPolicy(read(file))),file);
 const analytics=read('site-events.mjs');
 assert.match(analytics,/G-9JJ1HLQTGR/);
 assert.match(analytics,/CONSENT_GRANTED/);
