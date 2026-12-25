@@ -8,6 +8,7 @@ const byId={};
 const set=(ids,title,text)=>ids.split(' ').forEach(id=>{byId[id]={title,text};});
 set('ngoi-mong ngoi-ngang','Kiểm tra lại ngôi thai cùng bác sĩ Long',phieu);
 set('sieu-am-hinh-thai sieu-am-binh-thuong-van-co-di-tat sieu-am-tim-thai-chuyen-sau','Đặt lịch siêu âm và tư vấn hình thái thai',phieu);
+set('tan-mau-bam-sinh-thalassemia-thai-ky','Hỏi bác sĩ về xét nghiệm Thalassemia','Mang theo phiếu công thức máu gần nhất của hai vợ chồng, nếu có.');
 set('nipt','Khám và tư vấn NIPT tại Phúc An','Không cần nhịn ăn, làm được trong mọi giờ khám. Mang theo phiếu siêu âm gần nhất.');
 set('so-sanh-xet-nghiem-di-truyen-thai choc-oi sinh-thiet-gai-rau nipt-thap-sieu-am-bat-thuong do-mo-da-gay-tang','Hỏi bác sĩ về lựa chọn sàng lọc phù hợp',phieu);
 set('hieu-sieu-am sai-so-can-nang-thai thai-nho vong-dau-vong-bung-thai vong-dau-thai-nho vong-dau-thai-lon xuong-dui-ngan','Kiểm tra sự phát triển của bé',phieu);
@@ -42,7 +43,7 @@ const serviceByCat={'hoi-dap':'kham-va-theo-doi-thai','benh-ly':'kham-va-theo-do
 export const serviceOf=article=>{
  if(article.id==='lich-tiem-truoc-mang-thai')return 'tu-van-truoc-mang-thai';
  if(article.cat==='hiem-muon')return 'tu-van-hiem-muon';
- if(['nipt','so-sanh-xet-nghiem-di-truyen-thai','choc-oi','sinh-thiet-gai-rau','nipt-thap-sieu-am-bat-thuong','do-mo-da-gay-tang','sieu-am-hinh-thai'].includes(article.id))return 'sang-loc-truoc-sinh';
+ if(['nipt','tan-mau-bam-sinh-thalassemia-thai-ky','mang-thai-sau-35-tuoi','so-sanh-xet-nghiem-di-truyen-thai','choc-oi','sinh-thiet-gai-rau','nipt-thap-sieu-am-bat-thuong','do-mo-da-gay-tang','sieu-am-hinh-thai'].includes(article.id))return 'sang-loc-truoc-sinh';
  if(['nghiem-phap-duong-huyet','dai-thao-duong','dai-thao-duong-thai-ky-ngay-tet'].includes(article.id))return 'nghiem-phap-duong-huyet';
  if(['chuan-bi-do-di-sinh-ha-noi','chi-phi-di-sinh-ha-noi','lien-cau-nhom-b-gbs'].includes(article.id))return 'lam-ho-so-sinh';
  if(ultrasoundIds.has(article.id))return 'sieu-am-san-phu-khoa';

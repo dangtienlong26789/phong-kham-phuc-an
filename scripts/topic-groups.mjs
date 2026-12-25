@@ -8,7 +8,7 @@ const groups={
  'benh-ly':[
   ['Dọa sinh non, vỡ ối non, thai ngoài tử cung',['sinh-non','vo-oi-non-pprom','thai-ngoai-tu-cung']],
   ['Huyết áp và tiền sản giật',['tien-san-giat','sang-loc-du-phong-tien-san-giat']],
-  ['Đường huyết và tuyến giáp',['dai-thao-duong','dai-thao-duong-thai-ky-ngay-tet','tuyen-giap-thai-ky']],
+  ['Cân nặng, đường huyết và tuyến giáp',['thua-can-beo-phi-khi-mang-thai','dai-thao-duong','dai-thao-duong-thai-ky-ngay-tet','tuyen-giap-thai-ky']],
   ['Gan và mật',['vang-da-khi-mang-thai','u-mat-thai-ky','viem-gan-b-thai-ky','viem-gan-c-thai-ky']],
   ['Cúm, cảm lạnh, ho và hen',['cum-va-sot-thai-ky','cam-lanh-khi-mang-thai','ho-dau-hong-khi-mang-thai','thuoc-cam-thuoc-ho-khi-mang-thai','covid-19-thai-ky','hen-phe-quan-thai-ky']],
   ['Sốt xuất huyết, thủy đậu, rubella, liên cầu B',['sot-xuat-huyet-thai-ky','thuy-dau-thai-ky','rubella-thai-ky','lien-cau-nhom-b-gbs']],
@@ -16,7 +16,7 @@ const groups={
   ['Đường tiết niệu',['nhiem-khuan-tiet-nieu-thai-ky','soi-tiet-nieu-thai-ky']],
   ['Dạ dày và ngộ độc thức ăn',['trao-nguoc-da-day','ngo-doc-thuc-pham']],
   ['Phù chân, tê tay',['phu-chan-cuoi-thai-ky','hoi-chung-ong-co-tay']],
-  ['Thiếu máu, tiểu cầu và huyết khối',['thieu-mau','giam-tieu-cau-thai-ky','huyet-khoi-thai-ky']],
+  ['Thiếu máu, tan máu bẩm sinh, huyết khối',['thieu-mau','tan-mau-bam-sinh-thalassemia-thai-ky','giam-tieu-cau-thai-ky','huyet-khoi-thai-ky']],
   ['Tử cung, buồng trứng và túi thai',['tu-dich-duoi-mang-dem','u-xo-tu-cung-thai-ky','nang-buong-trung-thai-ky']],
   ['Thai nhỏ, thai quá ngày',['thai-nho','thai-qua-ngay-du-sinh']]
  ],
@@ -32,7 +32,7 @@ const groups={
   ['Da, tóc và móng',['my-pham-cham-soc-da-thai-ky','mun-trung-ca-thai-ky','nam-da-sam-da-thai-ky','nhuom-toc-uon-toc-thai-ky','lam-mong-tay-thai-ky']],
   ['Sinh hoạt hằng ngày và quan hệ vợ chồng',['quan-he-khi-mang-thai-va-sau-sinh','tam-nuoc-nong-xong-hoi-thai-ky','chong-muoi-khi-mang-thai','hoa-chat-tay-rua-thai-ky']],
   ['Chuẩn bị sinh',['chuan-bi-do-di-sinh-ha-noi','danh-gia-sinh-thuong-hay-mo','loc-oi']],
-  ['Mới biết có thai',['thu-thai-hai-vach']]
+  ['Mới biết có thai, mẹ trên 35 tuổi',['thu-thai-hai-vach','mang-thai-sau-35-tuoi']]
  ],
  'xet-nghiem':[
   ['Xét nghiệm máu và nước tiểu',['xet-nghiem-ban-dau','nipt','nghiem-phap-duong-huyet','nhom-mau-rh']],
@@ -42,7 +42,7 @@ const groups={
  'phu-khoa':[
   ['Kinh nguyệt và ra máu bất thường',['cham-kinh-mat-kinh-que-thu-am-tinh','rong-kinh-ra-mau-bat-thuong','dau-bung-kinh']],
   ['Khí hư, ngứa và khối sưng vùng kín',['khi-hu-ngua-am-dao','benh-lay-qua-duong-tinh-duc','lichen-xo-hoa-am-ho','nang-va-ap-xe-tuyen-bartholin']],
-  ['Tử cung, buồng trứng và vùng chậu',['u-xo-tu-cung-ngoai-thai-ky','nang-buong-trung-ngoai-thai-ky','lac-noi-mac-trong-co-tu-cung','viem-tieu-khung']],
+  ['Tử cung, buồng trứng và vùng chậu',['polyp-co-tu-cung-va-buong-tu-cung','u-xo-tu-cung-ngoai-thai-ky','nang-buong-trung-ngoai-thai-ky','lac-noi-mac-trong-co-tu-cung','viem-tieu-khung']],
   ['HPV và cổ tử cung',['tam-soat-ung-thu-co-tu-cung','viem-lo-tuyen-co-tu-cung','hpv-duong-tinh','soi-va-sinh-thiet-co-tu-cung','cin-ton-thuong-tien-ung-thu-co-tu-cung','cham-soc-sau-leep-khoet-chop']],
   ['Khối ở vú và sàng lọc ung thư vú',['phat-hien-khoi-o-vu','sang-loc-ung-thu-vu']],
   ['Mãn kinh',['tien-man-kinh-va-man-kinh','ra-mau-sau-man-kinh']],

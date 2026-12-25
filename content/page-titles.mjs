@@ -2,6 +2,9 @@
 const suffix=' · Đồng hành cùng mẹ và bé';
 export const TITLE_MAX=65;
 export const shortTitles={
+ 'tan-mau-bam-sinh-thalassemia-thai-ky':'Tan máu bẩm sinh Thalassemia khi mang thai: xét nghiệm gì?',
+ 'thua-can-beo-phi-khi-mang-thai':'Mẹ bầu thừa cân, béo phì: nguy cơ và cách theo dõi',
+ 'polyp-co-tu-cung-va-buong-tu-cung':'Polyp cổ tử cung, polyp buồng tử cung: khi nào cần cắt?',
  'benh-lay-qua-duong-tinh-duc':'Chlamydia, lậu, sùi mào gà: dấu hiệu, khi nào xét nghiệm?',
  'thuoc-uong-va-tiem-tranh-thai':'Thuốc uống và thuốc tiêm tránh thai: phụ nữ cần biết gì?',
  'mang-thai-khi-co-benh-man-tinh':'Chuẩn bị mang thai khi có bệnh tuyến giáp, đái tháo đường',

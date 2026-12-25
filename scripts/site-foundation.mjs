@@ -1,3 +1,4 @@
+import {decemberArticles} from '../content/december.mjs';
 import {commonArticles} from '../content/common-questions.mjs';
 import {winterArticles} from '../content/winter.mjs';
 import {tetArticles} from '../content/tet.mjs';
@@ -60,7 +61,7 @@ const clean=s=>s.replace(/<script type="application\/ld\+json" data-site-crumbs>
 const attr=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 const json=s=>JSON.stringify(s).replace(/</g,'\\u003c');
 
-const safetyDate=file=>[...safetyArticles,...[...gynArticles,...prenatal].filter(a=>a.batch==='dec25')].find(a=>file==='bai-viet/'+a.id+'.html')?.sourceDate.split('/').reverse().join('-');
+const safetyDate=file=>[...safetyArticles,...[...gynArticles,...prenatal,...decemberArticles].filter(a=>a.batch==='dec25')].find(a=>file==='bai-viet/'+a.id+'.html')?.sourceDate.split('/').reverse().join('-');
 const articleDate=file=>safetyDate(file)||(file==='bai-viet/nghet-mui-viem-mui-khi-mang-thai.html'||[...winterArticles,...tetArticles,...safetyArticles].some(a=>file==='bai-viet/'+a.id+'.html')?'2026-12-24':[...gynArticles,...commonArticles].some(a=>file==='bai-viet/'+a.id+'.html')?'2026-12-19':[...laborBirthArticles,...newbornArticles,...breastfeedingArticles,...preconceptionArticles,...infertilityArticles,...artArticles,...followupArticles].some(a=>file==='bai-viet/'+a.id+'.html')?'2026-12-18':['organs12','thoraco10','placenta12','diagnostics8','faq10','pregnancy13'].includes(prenatal.find(a=>file==='bai-viet/'+a.id+'.html')?.batch)||['bai-viet/thieu-mau.html','bai-viet/sinh-non.html'].includes(file)?'2026-12-18':prenatal.some(a=>a.batch&&file==='bai-viet/'+a.id+'.html')?'2026-12-17':'2026-12-16');
 // Đường dẫn phân cấp cho Google, lấy từ thanh đường dẫn có sẵn trong trang.
 function crumbSchema(html,file,url){
@@ -71,7 +72,7 @@ function crumbSchema(html,file,url){
  return '<script type="application/ld+json" data-site-crumbs>'+json({'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:items.map((x,i)=>({'@type':'ListItem',position:i+1,...x}))})+'</script>';
 }
 function schemaFor(file,title,description,url,modified){
- if([...early,...prenatal,...laborBirthArticles,...newbornArticles,...breastfeedingArticles,...preconceptionArticles,...infertilityArticles,...artArticles,...followupArticles,...gynArticles,...commonArticles,...winterArticles,...tetArticles,...safetyArticles].some(a=>file==='bai-viet/'+a.id+'.html'))return {'@context':'https://schema.org','@type':'MedicalWebPage',name:title,url,description,inLanguage:'vi-VN',datePublished:articleDate(file),dateModified:modified,isPartOf:{'@type':'WebSite',name:'Đồng hành cùng mẹ và bé',url:origin+'/'}};
+ if([...early,...prenatal,...laborBirthArticles,...newbornArticles,...breastfeedingArticles,...preconceptionArticles,...infertilityArticles,...artArticles,...followupArticles,...decemberArticles,...gynArticles,...commonArticles,...winterArticles,...tetArticles,...safetyArticles].some(a=>file==='bai-viet/'+a.id+'.html'))return {'@context':'https://schema.org','@type':'MedicalWebPage',name:title,url,description,inLanguage:'vi-VN',datePublished:articleDate(file),dateModified:modified,isPartOf:{'@type':'WebSite',name:'Đồng hành cùng mẹ và bé',url:origin+'/'}};
  if(file==='chinh-sach.html')return {'@context':'https://schema.org','@type':'WebPage',name:title,url,description,inLanguage:'vi-VN',dateModified:'2026-12-16'};
  if(file==='index.html')return {'@context':'https://schema.org','@type':'WebSite',name:'Đồng hành cùng mẹ và bé',url:origin+'/',description,inLanguage:'vi-VN',publisher:{'@type':'Person',name:'ThS. BSCKII Đặng Tiến Long'}};
  if(file==='phong-kham-phuc-an.html')return {'@context':'https://schema.org','@type':'MedicalClinic',name:'Phòng khám Sản phụ khoa Phúc An',url,address:{'@type':'PostalAddress',streetAddress:'293 Quang Trung',addressLocality:'Hà Đông',addressRegion:'Hà Nội',addressCountry:'VN'},telephone:'+84942396669',medicalSpecialty:'Obstetric',founder:{'@type':'Physician',name:'ThS. BSCKII Đặng Tiến Long'}};

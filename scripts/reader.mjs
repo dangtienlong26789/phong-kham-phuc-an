@@ -1,7 +1,8 @@
+import {decemberArticles} from '../content/december.mjs';
 import {safetyArticles as safety} from '../content/safety.mjs';
 import {gynArticles} from '../content/gynecology.mjs';
 import {prenatal} from '../content/prenatal.mjs';
-const safetyArticles=[...safety,...[...gynArticles,...prenatal].filter(a=>a.batch==='dec25')];
+const safetyArticles=[...safety,...[...gynArticles,...prenatal,...decemberArticles].filter(a=>a.batch==='dec25')];
 import {early} from '../content/early.mjs';
 import {readFileSync,writeFileSync} from 'node:fs';
 const dist=new URL('../dist/',import.meta.url);

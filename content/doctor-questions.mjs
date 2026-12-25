@@ -1,6 +1,10 @@
 // “Ba câu mẹ có thể hỏi bác sĩ” viết riêng cho từng bài.
 // Mỗi dòng: [câu mở đầu phần đọc nhanh (null = giữ câu cũ), câu 1, câu 2, câu 3].
 export const doctorQuestions={
+ 'tan-mau-bam-sinh-thalassemia-thai-ky':['Tan máu bẩm sinh có thể ảnh hưởng đến bé thế nào?','MCV và MCH của tôi có gợi ý mang gen không?','Chồng tôi cần xét nghiệm gì, ở đâu?','Nếu cả hai cùng mang gen, bước tiếp theo là gì?'],
+ 'mang-thai-sau-35-tuoi':['Trên 35 tuổi, mẹ cần chuẩn bị gì?','Ngoài tuổi, tôi có yếu tố nguy cơ nào khác không?','Tôi có cần dự phòng tiền sản giật không?','Tôi cần siêu âm thêm vào những mốc nào?'],
+ 'thua-can-beo-phi-khi-mang-thai':['Mẹ thừa cân cần để ý điều gì?','Mức tăng cân phù hợp với tôi là bao nhiêu?','Tôi có cần làm xét nghiệm đường huyết sớm không?','Tôi có cần thuốc phòng huyết khối hoặc tiền sản giật không?'],
+ 'polyp-co-tu-cung-va-buong-tu-cung':['Có polyp thì có phải cắt ngay không?','Polyp của tôi nằm ở đâu và to bao nhiêu?','Tôi nên cắt hay theo dõi, vì sao?','Kết quả xét nghiệm polyp có gì cần lưu ý?'],
  'viem-lo-tuyen-co-tu-cung':['Được báo lộ tuyến, chị có cần lo không?','Tôi có viêm thật không, và do nguyên nhân nào?','Kết quả HPV và tế bào học của tôi thế nào?','Nếu không đốt thì có hại gì không?'],
  'benh-lay-qua-duong-tinh-duc':['Không có triệu chứng thì có thể mắc bệnh không?','Tôi nên xét nghiệm những bệnh nào?','Bạn tình của tôi cần khám và điều trị ra sao?','Khi nào tôi cần xét nghiệm lại?'],
  'sieu-am-nhieu-co-hai':['Siêu âm nhiều lần có hại cho bé không?','Lần siêu âm này nhằm kiểm tra điều gì?','Thai kỳ của tôi cần siêu âm vào những mốc nào?','Nếu bỏ một lần siêu âm thì có thiếu thông tin quan trọng không?'],

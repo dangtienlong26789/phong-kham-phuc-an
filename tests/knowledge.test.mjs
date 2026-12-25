@@ -5,7 +5,7 @@ import {readFileSync} from 'node:fs';
 const ids=new Set(articles.map(a=>a.id));
 assert.equal(ids.size,articles.length);
 assert.equal(categories.length,14);
-assert.equal(articles.length,298);
+assert.equal(articles.length,302);
 for(const a of articles){
  assert.match(a.id,/^[a-z0-9-]+$/);
  assert.ok(categories.some(c=>c.id===a.cat));
@@ -23,7 +23,7 @@ assert.deepEqual(match('tiem-chung','q3','tdap'),['lich-tiem-thai-ky','vaccine-t
 assert.ok(match('all','q2','dai thao duong').includes('nghiem-phap-duong-huyet'));
 assert.ok(match('all','q2','thai chậm tăng trưởng').includes('thai-nho'));
 assert.equal(match('all','all','zzzzzz').length,0);
-assert.deepEqual(match('all','pre'),['lich-tiem-truoc-mang-thai','kham-tien-hon-nhan',...articles.filter(a=>['preconception8','infertility8','art8','followup8'].includes(a.batch)).map(a=>a.id)]);
+assert.deepEqual(match('all','pre'),['lich-tiem-truoc-mang-thai','kham-tien-hon-nhan',...articles.filter(a=>['preconception8','infertility8','art8','followup8'].includes(a.batch)||a.batch==='dec25'&&a.stages.includes('pre')).map(a=>a.id)]);
 assert.equal(match('tien-hon-nhan','pre').length,9);
 assert.ok(match('tien-hon-nhan','pre','amh').includes('amh-du-tru-buong-trung'));
 assert.ok(match('tien-hon-nhan','pre','que thu rung trung').includes('que-thu-rung-trung'));
@@ -199,3 +199,5 @@ const pregInfection=articles.filter(a=>a.batch==='pregInfection8');
 assert.equal(pregInfection.length,8);
 for(const a of pregInfection)assert.ok(match('benh-ly','q1',a.title).includes(a.id),a.id);
 for(const [q,id] of [['sot xuat huyet','sot-xuat-huyet-thai-ky'],['thuy dau','thuy-dau-thai-ky'],['rubella','rubella-thai-ky'],['herpes sinh duc','herpes-sinh-duc-thai-ky'],['giang mai','giang-mai-thai-ky'],['HIV','hiv-thai-ky'],['viem gan c','viem-gan-c-thai-ky'],['covid-19','covid-19-thai-ky']])assert.ok(match('all','all',q).includes(id),q);
+// Bài viết ngày 25/12/2026 phải gửi đúng ngày cho Google.
+for(const a of articles.filter(a=>a.batch==='dec25'))assert.ok(readFileSync(new URL('../dist/bai-viet/'+a.id+'.html',import.meta.url),'utf8').includes('"dateModified":"2026-12-25"'),a.id+' sai ngày cập nhật');

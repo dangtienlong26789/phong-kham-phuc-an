@@ -85,6 +85,10 @@ const babyOut=q=>{
 const PRICE=q=>w('bao nhieu tien|gia bao nhieu|chi phi|bang gia|bao gia|het bao nhieu|gia tien|bao nhieu mot lan').test(q)||/^gia (?!dinh|tang)|(?<!danh|quoc) gia$/.test(q);
 const GYNTEST=w('soi co tu cung|hpv|pap|thinprep|soi dich|dich am dao|kham phu khoa|benh xa hoi|benh lay|pcr');
 const INTENTS=[
+ [w('thalassemia|thalassaemia|thalass|tan mau bam sinh|thieu mau di truyen|mang gen tan mau'),['tan-mau-bam-sinh-thalassemia-thai-ky','./dich-vu/sang-loc-truoc-sinh.html']],
+ [w('polyp|polip|polyp co tu cung|polyp (?:buong|long) tu cung'),['polyp-co-tu-cung-va-buong-tu-cung']],
+ [w('(?:mang thai|co thai|sinh con|bau|co bau)(?: con)? (?:o |sau |tren |ngoai )?(?:tuoi )?(?:35|36|37|38|39|4[0-5])(?: tuoi)?|me (?:bau )?lon tuoi|(?:35|40) tuoi (?:mang thai|co thai|sinh con|co bau)'),['mang-thai-sau-35-tuoi','tuoi-va-kha-nang-sinh-san']],
+ [q=>!BABY.test(q)&&w('beo phi|thua can|(?:me )?bau beo').test(q),['thua-can-beo-phi-khi-mang-thai','tang-can-khi-mang-thai']],
  [q=>PRICE(q)&&GYNTEST.test(q),['./dich-vu/kham-phu-khoa.html','./phong-kham-phuc-an.html#bang-gia']],
  [q=>PRICE(q)&&w('sieu am|4d|5d|canh trung|nang noan|monitoring|monitor').test(q),['./phong-kham-phuc-an.html#bang-gia','./dich-vu/sieu-am-san-phu-khoa.html']],
  [q=>PRICE(q)&&w('duong huyet|tieu duong|dai thao duong|uong duong|dung nap').test(q),['./dich-vu/nghiem-phap-duong-huyet.html','./phong-kham-phuc-an.html#bang-gia']],
