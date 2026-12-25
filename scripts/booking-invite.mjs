@@ -39,6 +39,7 @@ const serviceOf=article=>{
  if(article.cat==='hiem-muon')return 'tu-van-hiem-muon';
  if(['nipt','so-sanh-xet-nghiem-di-truyen-thai','choc-oi','sinh-thiet-gai-rau','nipt-thap-sieu-am-bat-thuong','do-mo-da-gay-tang','sieu-am-hinh-thai'].includes(article.id))return 'sang-loc-truoc-sinh';
  if(['nghiem-phap-duong-huyet','dai-thao-duong','dai-thao-duong-thai-ky-ngay-tet'].includes(article.id))return 'nghiem-phap-duong-huyet';
+ if(['chuan-bi-do-di-sinh-ha-noi','chi-phi-di-sinh-ha-noi','lien-cau-nhom-b-gbs'].includes(article.id))return 'lam-ho-so-sinh';
  return null;
 };
 // Khám thai miễn phí, còn khám phụ khoa có thu phí, nên chỉ bài thai kỳ mới ghi "Khám thai".
@@ -56,6 +57,6 @@ export function bookingBox(article){
  const actions='<div class="hero-actions"><a class="button primary booking-cta" href="../phong-kham-phuc-an.html#dat-lich">Đặt lịch khám</a><a class="button secondary" href="https://zalo.me/0942396669" target="_blank" rel="noopener noreferrer">Nhắn Zalo</a></div>';
  const x=invite(article);
  if(!x)return '<aside class="article-booking"><div><p class="kicker">Chỉ dành cho khám thường quy</p><h2>Không chờ lịch hẹn khi có dấu hiệu cấp cứu</h2><p>Có dấu hiệu nguy hiểm: đến cơ sở y tế ngay. Khi đã ổn định, mẹ có thể đặt lịch khám lại.</p></div>'+actions+'</aside>';
- return '<aside class="article-booking"><div><p class="kicker">Khám tại Phúc An</p><h2>'+x.title+'</h2><p>'+x.text+'</p><p class="booking-price"><strong>'+freeLine(article)+'</strong>. <a href="../phong-kham-phuc-an.html#bang-gia">Xem&nbsp;bảng&nbsp;giá</a></p>'+(serviceOf(article)?'<p class="booking-service"><a href="../dich-vu/'+serviceOf(article)+'.html">Xem buổi khám gồm những gì</a></p>':'')+'<p class="booking-hours"><span>293 Quang Trung, Hà Đông</span> <span>Thứ 2 – Thứ 6: 17:00 – 20:00</span> <span>Thứ 7 – Chủ nhật: 07:00 – 12:00</span></p></div>'+actions+'<p class="booking-safety">Có dấu hiệu nguy hiểm: đi viện ngay, không chờ lịch hẹn.</p></aside>';
+ return '<aside class="article-booking"><div><p class="kicker">Khám tại Phúc An</p><h2>'+x.title+'</h2><p>'+x.text+'</p><p class="booking-price"><strong>'+freeLine(article)+'</strong>. <a href="../phong-kham-phuc-an.html#bang-gia">Xem&nbsp;bảng&nbsp;giá</a></p>'+(serviceOf(article)?'<p class="booking-service"><a href="../dich-vu/'+serviceOf(article)+'.html">'+(serviceOf(article)==='lam-ho-so-sinh'?'Làm hồ sơ sinh tại Phúc An':'Xem buổi khám gồm những gì')+'</a></p>':'')+'<p class="booking-hours"><span>293 Quang Trung, Hà Đông</span> <span>Thứ 2 – Thứ 6: 17:00 – 20:00</span> <span>Thứ 7 – Chủ nhật: 07:00 – 12:00</span></p></div>'+actions+'<p class="booking-safety">Có dấu hiệu nguy hiểm: đi viện ngay, không chờ lịch hẹn.</p></aside>';
 }
 export const inviteIds=[...urgentTopics,...Object.keys(byId)];

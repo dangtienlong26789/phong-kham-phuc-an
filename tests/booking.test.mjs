@@ -20,7 +20,7 @@ for(const a of articles){
  if(isUrgentTopic(a.id))assert.match(box[0],/<h2>Không chờ lịch hẹn/,a.id);
  else assert.ok(box[0].includes('<h2>'+invite(a).title+'</h2>'),a.id);
 }
-for(const [id,service] of [['nipt','sang-loc-truoc-sinh'],['nghiem-phap-duong-huyet','nghiem-phap-duong-huyet'],['bom-tinh-trung-iui','tu-van-hiem-muon']]){assert.ok(read('bai-viet/'+id+'.html').includes('../dich-vu/'+service+'.html'),id);assert.ok(read('dich-vu/'+service+'.html').includes('<h1>'));}
+for(const [id,service] of [['nipt','sang-loc-truoc-sinh'],['nghiem-phap-duong-huyet','nghiem-phap-duong-huyet'],['bom-tinh-trung-iui','tu-van-hiem-muon'],['chi-phi-di-sinh-ha-noi','lam-ho-so-sinh']]){assert.ok(read('bai-viet/'+id+'.html').includes('../dich-vu/'+service+'.html'),id);assert.ok(read('dich-vu/'+service+'.html').includes('<h1>'));}
 const today=parseDate('2026-12-25');
 for(let age=0;age<=300;age++)for(const m of MILESTONES){
  const dueDay=today+280-age,a=visitAction(m,{age,dueDay,today});
