@@ -172,7 +172,30 @@ export const illustrations={
    ['binh-2-tam-dung','Bé quay mặt đi, bình sữa được đưa ra, có biểu tượng tạm dừng.','<strong>Tạm dừng</strong> khi bé nghỉ, ho, tràn sữa hoặc quay đi.']]},
   {heading:'Dấu hiệu no',small:true,panels:[
    ['binh-3-no-thi-dung','Bé nhắm mắt, thả lỏng tay, đã nhả núm; trong bình vẫn còn sữa.','<strong>Bé nhả núm, thả lỏng tay:</strong> dừng bú, dù bình còn sữa.'],
-   ['binh-4-khong-ke-binh','Bé nằm một mình, bình sữa được kê trên gối để tự chảy vào miệng.','<strong>Không kê bình</strong>, không để bé bú một mình hoặc ngậm bình khi ngủ.']]}]
+   ['binh-4-khong-ke-binh','Bé nằm một mình, bình sữa được kê trên gối để tự chảy vào miệng.','<strong>Không kê bình</strong>, không để bé bú một mình hoặc ngậm bình khi ngủ.']]}],
+ 'chuot-rut-bap-chan-khi-mang-thai':[
+  {heading:'Khi đang bị chuột rút nên làm gì?',small:true,panels:[
+   ['chuot-rut-1-keo-mui-chan','Chân duỗi trên giường, bắp chân đang đau; mũi tên chỉ hướng kéo các ngón chân về phía cẳng chân.','<strong>Duỗi chân, từ từ hướng ngón chân</strong> về phía cẳng chân. Không cố khi quá đau.'],
+   ['phu-mot-chan','Một chân sưng to và đỏ hơn hẳn chân kia.','<strong>Đau kéo dài kèm sưng, nóng đỏ một chân:</strong> không xoa bóp, đi khám ngay.']]},
+  {heading:'Làm gì để giảm tái phát?',panels:[
+   ['chuot-rut-2-co-chan','Chân duỗi trên giường, bàn chân gập lên rồi duỗi xuống theo mũi tên hai chiều.','<strong>Trước khi ngủ:</strong> gập và duỗi cổ chân nhẹ nhàng.']]}],
+ 'hoi-chung-ong-co-tay':[
+  {heading:'Tê những ngón nào thường gặp?',panels:[
+   ['co-tay-1-vung-te','Lòng bàn tay với vùng tê tô đỏ: ngón cái, ngón trỏ, ngón giữa và nửa ngón áp út phía ngón giữa. Ngón út không tê.','<strong>Vùng tê thường gặp (màu đỏ):</strong> ngón cái, ngón trỏ, ngón giữa và nửa ngón áp út. Ngón út thường không tê.']]},
+  {heading:'Đeo nẹp và dùng điện thoại thế nào?',small:true,panels:[
+   ['co-tay-2-nep-thang','Nẹp giữ cổ tay thẳng, các ngón tay để tự do.','<strong>Nên:</strong> nẹp giữ cổ tay thẳng, ngón tay vẫn cử động được. Không siết chặt.'],
+   ['co-tay-3-khong-gap','Cổ tay gập xuống, có dấu đau ở chỗ gập.','<strong>Tránh:</strong> gập cổ tay lâu khi ngủ, làm việc hoặc dùng điện thoại.']]}],
+ 'tach-co-thang-bung-sau-sinh':{heading:'Ra khỏi giường hoặc bế bé thế nào?',small:true,panels:[
+  ['giuong-1-nam-nghieng','Mẹ nằm nghiêng trên giường, gối hơi co, mũi tên chỉ hướng xoay người.','<strong>1. Nghiêng người sang bên</strong>, không bật ngồi thẳng dậy.'],
+  ['giuong-2-chong-tay','Mẹ thả hai chân xuống mép giường, chống tay xuống giường để nâng người lên.','<strong>2. Đưa chân ra mép giường</strong>, chống tay để ngồi lên.'],
+  ['giuong-3-ngoi-day','Mẹ ngồi thẳng ở mép giường, hai tay tựa xuống giường.','<strong>3. Ngồi vững</strong>, hết chóng mặt rồi mới đứng dậy.'],
+  ['giuong-4-be-sat-nguoi','Mẹ ôm bé sát ngực và thở ra.','<strong>Khi bế bé:</strong> giữ bé sát người, thở ra khi nâng.']]},
+ 'ngoi-mong':{heading:'Ngôi mông là gì?',small:true,note:'Hình là sơ đồ đơn giản. Ngôi thai cần được bác sĩ xác định khi khám hoặc siêu âm; mẹ không tự nắn bụng để xoay bé.',panels:[
+  ['ngoi-mong','Sơ đồ tử cung: đầu bé ở phía trên, mông bé hướng xuống cổ tử cung.','<strong>Ngôi mông:</strong> mông hoặc chân bé hướng về phía cổ tử cung.'],
+  ['ngoi-dau','Sơ đồ tử cung: đầu bé ở phía dưới, hướng xuống cổ tử cung.','<strong>Ngôi đầu:</strong> đầu bé hướng xuống. Nhiều bé tự đổi sang ngôi này khi thai chưa đủ tháng.']]},
+ 'ngoi-ngang':{heading:'Ngôi ngang là gì?',small:true,note:'Hình là sơ đồ đơn giản. Đã biết thai ngôi ngang mà vỡ ối hoặc chuyển dạ: đến viện ngay. Thấy dây rốn ở âm đạo: gọi <a class="goi-115" href="tel:115">115</a>.',panels:[
+  ['ngoi-ngang','Sơ đồ tử cung: bé nằm ngang, không có phần nào áp sát cổ tử cung.','<strong>Ngôi ngang:</strong> bé nằm ngang, đầu và mông không áp sát cổ tử cung.'],
+  ['ngoi-dau','Sơ đồ tử cung: đầu bé ở phía dưới, hướng xuống cổ tử cung.','<strong>Ngôi đầu:</strong> đầu bé hướng xuống cổ tử cung.']]}
 };
 export function addIllustration(html,id){
  const items=[illustrations[id]||[]].flat(),lead=items.filter(x=>x.afterWarning);
