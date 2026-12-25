@@ -94,8 +94,14 @@ export const illustrations={
   ['be-lu-du','Bé mềm nhũn trên tay người lớn, tay chân buông thõng.','<strong>Lừ đừ</strong>, khó đánh thức.'],
   ['phan-bac-mau','Tã mở có phân màu trắng xám, nhạt như màu đất sét.','<strong>Phân bạc màu</strong>, trắng hoặc xám.']],
   note:'Nhìn màu da không biết được mức bilirubin. Vàng da mới xuất hiện hoặc tăng sau khi ra viện: liên hệ cơ sở Nhi trong ngày.'},
- 'cham-soc-ron-tre-so-sinh':{heading:'Vì sao viêm rốn cần khám ngay?',panels:[
-  ['be-ron-do','Vùng da quanh rốn đỏ lan rộng và có mủ.','<strong>Da quanh rốn đỏ lan</strong>, sưng nóng, có mủ hoặc mùi hôi: đưa bé đi khám ngay, không chờ bé sốt.']]},
+ 'cham-soc-ron-tre-so-sinh':[
+  {heading:'Ba bước khi thay tã',first:true,small:true,panels:[
+   ['ron-1-quan-sat','Kính lúp soi cuống rốn khô, vùng da quanh rốn bình thường.','<strong>1. Rửa tay rồi nhìn</strong> da quanh rốn. Rốn sạch và khô thì không cần lau thêm.'],
+   ['ron-2-lau-tham-kho','Tay người lớn dùng gạc sạch thấm khô cạnh chân rốn bé.','<strong>2. Dính phân hoặc nước tiểu:</strong> rửa nhẹ phần bẩn rồi thấm khô bằng gạc sạch.'],
+   ['ron-3-gap-ta','Mép tã được gấp xuống, nằm thấp hơn cuống rốn.','<strong>3. Gấp mép tã dưới rốn</strong>, để rốn thoáng, không băng kín.'],
+   ['ron-4-khong-keo-boi','Hai ngón tay kéo cuống rốn, bên cạnh là lọ thuốc sát khuẩn, có dấu gạch chéo.','<strong>Không kéo cuống rốn</strong>, không tự bôi cồn hoặc thuốc.']]},
+  {heading:'Vì sao viêm rốn cần khám ngay?',panels:[
+  ['be-ron-do','Vùng da quanh rốn đỏ lan rộng và có mủ.','<strong>Da quanh rốn đỏ lan</strong>, sưng nóng, có mủ hoặc mùi hôi: đưa bé đi khám ngay, không chờ bé sốt.']]}],
  'non-tro-so-sinh':[
   {heading:'Nằm nghiêng hay kê gối có tốt không?',small:true,panels:[
    ['be-ngu-an-toan','Bé nằm ngửa trong nôi trống, nệm phẳng, không có đồ vật nào khác.','<strong>Nên:</strong> bé nằm ngửa trên mặt phẳng cứng, kể cả khi hay trớ sữa.'],
@@ -137,7 +143,36 @@ export const illustrations={
  'phu-chan-cuoi-thai-ky':{heading:'Cứ phù là bị tiền sản giật?',small:true,note:'Hình chỉ giúp mẹ nhận ra khác biệt, không thay được đo huyết áp. Tiền sản giật có thể không gây phù.',panels:[
   ['phu-hai-chan','Hai cổ chân phù nhẹ, đều nhau, lúc mặt trời lặn.','<strong>Hai chân phù nhẹ, đều</strong>, tăng dần về chiều, không đau: thường là phù sinh lý. Vẫn cần theo dõi huyết áp.'],
   ['phu-mot-chan','Một chân sưng to và đỏ hơn hẳn chân kia.','<strong>Một chân sưng đau</strong>, nóng đỏ: đi khám ngay. Không xoa bóp chân này.'],
-  ['phu-mat-tay','Mặt mẹ phù quanh mắt, bàn tay và các ngón tay phù.','<strong>Phù mặt, tay đột ngột</strong> hoặc tăng nhanh: đến cơ sở sản khoa ngay.']]}
+  ['phu-mat-tay','Mặt mẹ phù quanh mắt, bàn tay và các ngón tay phù.','<strong>Phù mặt, tay đột ngột</strong> hoặc tăng nhanh: đến cơ sở sản khoa ngay.']]},
+ 'tien-san-giat':[
+  {afterWarning:true,small:true,title:'Có một trong các dấu hiệu này: đến cơ sở sản khoa ngay, kể cả sau sinh',note:'Co giật, ngất hoặc khó thở nặng: gọi <a class="goi-115" href="tel:115">115</a>. Tiền sản giật cũng có thể không gây triệu chứng, nên mẹ vẫn cần đo huyết áp và khám đúng lịch.',panels:[
+   ['tsg-dau-dau','Mẹ nhắm mắt nhăn mặt vì đau đầu, quanh đầu có các tia đỏ.','<strong>Đau đầu</strong> dữ dội hoặc dai dẳng.'],
+   ['tsg-nhin-mo','Một con mắt nhìn hình người bị nhòe, có các chấm sáng.','<strong>Nhìn mờ</strong> hoặc thấy chớp sáng.'],
+   ['tsg-dau-thuong-vi','Vùng đau đỏ ở phía trên bụng bầu, lệch sang bên phải của mẹ.','<strong>Đau vùng thượng vị</strong> hoặc dưới sườn phải.'],
+   ['phu-mat-tay','Mặt mẹ phù quanh mắt, bàn tay và các ngón tay phù.','<strong>Phù mặt, tay</strong> đột ngột.'],
+   ['vien-kho-tho-choang','Mẹ bầu ngồi ghế, tay đặt lên ngực, vẻ mặt khó chịu.','<strong>Khó thở.</strong>'],
+   ['ha-4-nguong','Hai khung: từ 140 hoặc từ 90 gọi khoa sản trong ngày; từ 160 hoặc từ 110 cấp cứu ngay.','<strong>Số trên từ 160 hoặc số dưới từ 110:</strong> cấp cứu ngay. Từ 140 hoặc từ 90: liên hệ khoa sản ngay trong ngày.']]},
+  {heading:'Được hướng dẫn đo tại nhà thì ghi gì?',small:true,title:'Đo huyết áp tại nhà',note:'Dùng máy đo bắp tay phù hợp cho thai kỳ, vòng bít vừa tay. Đang có dấu hiệu nguy hiểm thì đi khám ngay, không chờ đo lại.',panels:[
+   ['ha-1-ngoi-nghi','Mẹ bầu ngồi tựa lưng vào ghế, hai chân đặt trên sàn, đồng hồ ghi 5 phút.','<strong>1. Ngồi yên 5 phút.</strong> Lưng tựa ghế, hai chân đặt trên sàn.'],
+   ['ha-2-tay-ngang-tim','Mẹ đặt tay lên bàn, vòng bít quấn ở bắp tay ngang mức tim, nối với máy đo.','<strong>2. Đặt tay lên bàn</strong>, vòng bít ở bắp tay, ngang mức tim.'],
+   ['ha-3-ghi-lai','Máy đo hiện 118 và 76, sổ ghi 118/76 lúc 20:00.','<strong>3. Ghi đủ hai số và giờ đo.</strong> Số trong hình chỉ là ví dụ.']]}],
+ 'vat-hut-sua-me':{heading:'Vắt bằng tay như thế nào?',small:true,panels:[
+  ['vat-1-dat-tay','Ngón cái ở trên, ngón trỏ ở dưới bầu vú, cách núm vú một khoảng.','<strong>1. Đặt ngón cái và ngón trỏ</strong> đối diện nhau, cách núm vú vài cm.'],
+  ['vat-2-an-ve-nguc','Hai mũi tên chỉ hướng các ngón tay ấn về phía lồng ngực.','<strong>2. Ấn nhẹ</strong> về phía lồng ngực.'],
+  ['vat-3-ep-roi-tha','Hai ngón tay ép lại gần nhau, sữa nhỏ vào cốc.','<strong>3. Ép nhịp nhàng rồi thả.</strong> Không kéo, không bóp mạnh núm vú.'],
+  ['vat-4-doi-vi-tri','Các điểm đặt ngón tay nằm vòng quanh quầng vú, mũi tên chỉ hướng xoay.','<strong>4. Đổi vị trí</strong> quanh quầng vú. Thấy đau thì giảm lực.']]},
+ 'tre-so-sinh-nhieu-ri-mat':{heading:'Cách lau ghèn trong lúc thu xếp khám',first:true,small:true,panels:[
+  ['mat-1-lam-am-gac','Bàn tay đã rửa sạch; ống nước muối 0,9% nhỏ lên miếng gạc.','<strong>1. Rửa tay, làm ẩm gạc sạch</strong> bằng nước muối sinh lý 0,9% vô khuẩn dùng cho mắt.'],
+  ['mat-2-lau-tu-trong-ra','Bé nhắm mắt; mũi tên chỉ hướng lau từ góc mắt gần mũi ra phía ngoài.','<strong>2. Lau nhẹ từ góc gần mũi ra ngoài</strong> khi bé nhắm mắt. Không cạy ghèn.'],
+  ['mat-3-doi-gac','Hai mắt bé, mỗi mắt có một miếng gạc riêng đánh số 1 và 2.','<strong>3. Mỗi mắt, mỗi lượt</strong> dùng một miếng gạc mới.'],
+  ['mat-4-do-sung','Một mắt bé đỏ, mi sưng và có nhiều mủ vàng.','<strong>Mắt đỏ, mi sưng, nhiều mủ:</strong> đưa bé đến bệnh viện ngay.']]},
+ 'bu-binh-dap-ung':[
+  {heading:'Tư thế và tốc độ',small:true,panels:[
+   ['binh-1-be-dung','Bé được bế hơi dựng, đầu và cổ được đỡ, bình sữa nghiêng vừa phải.','<strong>Bế bé hơi dựng</strong>, đỡ đầu và cổ. Bình nghiêng vừa phải để sữa không chảy quá nhanh.'],
+   ['binh-2-tam-dung','Bé quay mặt đi, bình sữa được đưa ra, có biểu tượng tạm dừng.','<strong>Tạm dừng</strong> khi bé nghỉ, ho, tràn sữa hoặc quay đi.']]},
+  {heading:'Dấu hiệu no',small:true,panels:[
+   ['binh-3-no-thi-dung','Bé nhắm mắt, thả lỏng tay, đã nhả núm; trong bình vẫn còn sữa.','<strong>Bé nhả núm, thả lỏng tay:</strong> dừng bú, dù bình còn sữa.'],
+   ['binh-4-khong-ke-binh','Bé nằm một mình, bình sữa được kê trên gối để tự chảy vào miệng.','<strong>Không kê bình</strong>, không để bé bú một mình hoặc ngậm bình khi ngủ.']]}]
 };
 export function addIllustration(html,id){
  const items=[illustrations[id]||[]].flat(),lead=items.filter(x=>x.afterWarning);
@@ -146,8 +181,10 @@ export function addIllustration(html,id){
  return html;
 }
 function afterWarning(html,id,items){
- const from=html.indexOf('<aside id="di-kham"'),to=html.indexOf('</aside>',from)+8;
- if(from<0||to<8)throw Error('Không tìm thấy khung cảnh báo trong bài '+id);
+ // Bài có ba mức cảnh báo dùng <section id="di-kham"> bao quanh; các bài khác dùng một <aside>.
+ const tag=html.includes('<aside id="di-kham"')?'aside':'section',close='</'+tag+'>';
+ const from=html.indexOf('<'+tag+' id="di-kham"'),to=html.indexOf(close,from)+close.length;
+ if(from<0||to<=close.length)throw Error('Không tìm thấy khung cảnh báo trong bài '+id);
  return html.slice(0,to)+items.map(figures).join('')+html.slice(to);
 }
 function place(html,id,item){

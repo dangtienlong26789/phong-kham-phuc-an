@@ -688,7 +688,7 @@ export const articles=[
  A('tien-san-giat','benh-ly',['q2','q3'],'Tiền sản giật: nhận biết sớm','Một biến chứng liên quan tăng huyết áp, thường xuất hiện từ sau 20 tuần và có thể xảy ra sau sinh.',
  ['Tăng huyết áp có thể không gây triệu chứng. Bác sĩ cần đánh giá các dấu hiệu tổn thương cơ quan, nước tiểu và sức khỏe thai; có thể mắc tiền sản giật mà không có protein niệu.'],
  ['Đo huyết áp và khám đúng lịch; nếu được hướng dẫn đo tại nhà, ghi lại kết quả và báo bác sĩ theo ngưỡng đã hẹn.','Không tự uống aspirin, thuốc hạ áp hoặc tự điều chỉnh liều.'],
- 'Đau đầu dai dẳng/dữ dội, nhìn mờ/chớp sáng, đau vùng thượng vị hoặc dưới sườn phải, phù mặt/tay đột ngột, khó thở cần đánh giá ngay. Co giật hoặc ngất: cấp cứu.',['pe','warning','moh'],'tăng huyết áp phù đau đầu hoa mắt tsg preeclampsia',true,['phu-chan-cuoi-thai-ky']),
+ 'Đau đầu dai dẳng/dữ dội, nhìn mờ/chớp sáng, đau vùng thượng vị hoặc dưới sườn phải, phù mặt/tay đột ngột, khó thở cần đánh giá ngay. Co giật hoặc ngất: cấp cứu.',['pe','edemaHomeBP','warning','moh'],'tăng huyết áp phù đau đầu hoa mắt tsg preeclampsia',true,['phu-chan-cuoi-thai-ky']),
  A('thai-nho','benh-ly',['q2','q3'],'Thai nhỏ và thai chậm tăng trưởng','Thai nhỏ so với tuổi có thể chỉ nhỏ do thể trạng, hoặc có nguy cơ không đạt được tiềm năng phát triển.',
  ['EFW hoặc chu vi bụng thấp hơn P10 trên đường chuẩn thường là dấu hiệu cần xem xét. Chẩn đoán thai chậm tăng trưởng (FGR) cần kết hợp số đo, diễn tiến, Doppler và bối cảnh.'],
  ['Trao đổi với bác sĩ về chuẩn tham chiếu, tuổi thai, xu hướng tăng trưởng và lịch siêu âm tiếp theo.','Hỏi rõ ngày siêu âm và Doppler lần tới, đến đúng hẹn dù thấy khỏe. Không cố ăn thật nhiều và không mua sản phẩm quảng cáo “tăng cân thai”.'],
