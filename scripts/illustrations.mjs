@@ -49,7 +49,7 @@ export const illustrations={
    ['vien-thai-may-giam','Bàn chân bé mờ dần trong bụng mẹ, biểu đồ cử động thưa dần.','<strong>Bé máy ít đi</strong> hoặc khác mọi ngày.'],
    ['vien-dau-lien-tuc','Bụng đau, biểu đồ cho thấy cơn đau kéo dài không có lúc nghỉ.','<strong>Đau liên tục</strong>, bụng không mềm lại như cơn gò, hoặc <strong>muốn rặn</strong>.'],
    ['vien-kho-tho-choang','Mẹ bầu ngồi ghế, tay đặt lên ngực, vẻ mặt khó chịu và chóng mặt.','<strong>Khó thở, choáng</strong> hoặc co giật.'],
-   ['vien-goi-115','Xe cấp cứu có số 115.','<strong>Gọi 115</strong> nếu bé sắp ra hoặc mẹ không thể đi lại an toàn.']]},
+   ['vien-goi-115','Xe cấp cứu có số 115.','<strong>Gọi 115</strong> nếu mẹ co giật, ngất, bé sắp ra hoặc mẹ không thể đi lại an toàn.']]},
   {heading:'Cơn gò thế nào thì nên liên hệ nơi dự sinh?',panels:[
    ['go-chuyen-da','Bụng căng cứng từng đợt rồi giãn. Biểu đồ theo thời gian: các cơn cao dần, dài dần và gần nhau dần.','<strong>Cơn gò mạnh dần, dài dần và đều hơn:</strong> liên hệ nơi dự sinh. Nhà xa, từng sinh nhanh, có sẹo mổ cũ hoặc thai nguy cơ cao: gọi ngay khi cơn gò bắt đầu đều.']],
    note:'Chưa đủ 37 tuần mà có gò đều, nặng vùng chậu hoặc đau kiểu hành kinh: đi khám ngay, không tự chờ ở nhà.'}]
