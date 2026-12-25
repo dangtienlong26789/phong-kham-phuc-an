@@ -8,7 +8,7 @@ for(const a of articles){
  assert.equal(s.split('class="co-chu"').length,2,a.id);
  assert.equal((s.match(/data-co="/g)||[]).length,3,a.id);
  assert.ok(s.indexOf('dong-hanh-co-chu')<s.indexOf('<body'),a.id+': áp dụng cỡ chữ trước khi vẽ trang');
- assert.equal(s.includes('class="minh-hoa"'),a.id in illustrations,a.id);
+ assert.equal(s.includes('class="minh-hoa'),a.id in illustrations,a.id);
 }
 const pages=[...Object.keys(illustrations).map(id=>'bai-viet/'+id+'.html'),'dem-cu-dong-thai.html'];
 let n=0;
@@ -16,5 +16,5 @@ for(const p of pages)for(const [tag,file] of read(p).matchAll(/<img [^>]*images\
  n++;assert.match(tag,/ alt="[^"]{20,}"/,p);assert.match(tag,/width="320" height="210"/,p);
  assert.ok(existsSync(new URL('../images/minh-hoa/'+file,import.meta.url))||existsSync(new URL('../dist/images/minh-hoa/'+file,import.meta.url)),file);
 }
-assert.equal(n,10);
-console.log('PASS: cỡ chữ có ở mọi bài và 10 hình minh họa đủ mô tả.');
+assert.equal(n,20);
+console.log('PASS: cỡ chữ có ở mọi bài và 20 vị trí hình minh họa đủ mô tả.');

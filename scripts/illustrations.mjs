@@ -8,14 +8,32 @@ export const illustrations={
   ['day-an-toan-sai','Dây ngang thắt qua giữa bụng bầu và không có dây chéo trước ngực.','<strong>Sai:</strong> dây ngang đè lên bụng, dây chéo luồn ra sau lưng.']]},
  'giac-ngu-an-toan-so-sinh':{heading:'Chỗ ngủ nên như thế nào?',panels:[
   ['be-ngu-an-toan','Bé nằm ngửa trong nôi trống, nệm phẳng, không có đồ vật nào khác.','<strong>An toàn:</strong> bé nằm ngửa trên nệm phẳng, trong nôi không có đồ vật nào khác.'],
-  ['be-ngu-do-vat-mem','Bé nằm trong nôi có gối, chăn, gấu bông và đệm quây.','<strong>Không an toàn:</strong> trong nôi có gối, chăn lỏng, thú bông hoặc đệm quây.']]}
+  ['be-ngu-do-vat-mem','Bé nằm trong nôi có gối, chăn, gấu bông và đệm quây.','<strong>Không an toàn:</strong> trong nôi có gối, chăn lỏng, thú bông hoặc đệm quây.']]},
+ 'khop-ngam-tu-the-bu-me':[
+  {heading:'Bốn bước tạo khớp ngậm',small:true,panels:[
+   ['bu-1-mui-ngang-num-vu','Mũi bé ở ngang tầm núm vú, miệng bé còn khép.','<strong>1.</strong> Đặt mũi bé ngang núm vú.'],
+   ['bu-2-mieng-mo-rong','Bé hơi ngửa đầu, miệng mở rộng trước núm vú.','<strong>2.</strong> Chờ bé mở miệng thật rộng.'],
+   ['bu-3-cam-cham-truoc','Mũi tên chỉ hướng đưa bé vào vú, cằm bé đi vào trước.','<strong>3.</strong> Đưa bé vào vú, cằm vào trước. Đỡ cổ và vai, không ấn đầu.'],
+   ['bu-4-ngam-sau','Miệng bé ngậm sâu cả phần quầng vú, cằm sát vú.','<strong>4.</strong> Bé ngậm sâu, môi hướng ra ngoài, cằm sát vú.']]},
+  {heading:'Nhận biết ngậm chưa đúng',small:true,panels:[
+   ['bu-4-ngam-sau','Ngậm sâu: miệng bé phủ cả phần quầng vú, cằm sát vú.','<strong>Đúng:</strong> miệng ngậm cả phần quầng vú, cằm sát vú.'],
+   ['bu-ngam-nong','Ngậm nông: miệng bé chỉ ngậm núm vú, má hóp, cằm cách xa vú.','<strong>Chưa đúng:</strong> chỉ ngậm núm vú, má hóp, cằm xa vú.']]},
+  {heading:'Chọn tư thế nào?',small:true,panels:[
+   ['bu-be-ngang','Mẹ ngồi ghế, bé nằm ngang trước ngực, đầu bé tựa trên cánh tay mẹ cùng bên vú đang bú.','<strong>Bế ngang:</strong> đầu bé tựa trên cánh tay cùng bên vú đang bú.'],
+   ['bu-be-cheo','Mẹ ngồi ghế, bé nằm ngang trước ngực, tay bên kia của mẹ đỡ lưng và cổ bé.','<strong>Bế chéo:</strong> tay bên kia đỡ lưng, cổ và vai bé.'],
+   ['bu-om-bong','Bé nằm trên gối bên sườn mẹ, dưới cánh tay mẹ, đầu bé ở ngang vú.','<strong>Ôm bóng:</strong> bé nằm bên sườn mẹ, tránh vết mổ.'],
+   ['bu-nam-nghieng','Mẹ còn thức, nằm nghiêng; bé nằm nghiêng quay mặt vào vú mẹ.','<strong>Nằm nghiêng:</strong> chỉ khi mẹ tỉnh. Sau cữ, chuyển bé về chỗ ngủ riêng.']]}]
 };
 export function addIllustration(html,id){
- const item=illustrations[id];
- if(!item)return html;
+ for(const item of [illustrations[id]||[]].flat())html=place(html,id,item);
+ return html;
+}
+function place(html,id,item){
  const at=html.search(new RegExp('<h3[^>]*>'+item.heading.replace(/[?.()]/g,'\\$&')+'</h3>'));
- const end=html.indexOf('</p>',at)+4;
- if(at<0||end<4)throw Error('Không tìm thấy chỗ đặt hình trong bài '+id);
- const figure='<div class="minh-hoa">'+item.panels.map(([file,alt,caption])=>'<figure><img src="../images/minh-hoa/'+file+'.svg" alt="'+alt+'" width="320" height="210" loading="lazy"><figcaption>'+caption+'</figcaption></figure>').join('')+'</div>';
+ let end=html.indexOf('</p>',at)+4;
+ // Mục có danh sách hoặc nhiều đoạn: đặt hình ở cuối mục.
+ if(item.small)end=at+4+html.slice(at+4).search(/<h3|<div class="related"/);
+ if(at<0||end<at+4)throw Error('Không tìm thấy chỗ đặt hình trong bài '+id);
+ const figure='<div class="minh-hoa'+(item.small?' hai-cot':'')+'">'+item.panels.map(([file,alt,caption])=>'<figure><img src="../images/minh-hoa/'+file+'.svg" alt="'+alt+'" width="320" height="210" loading="lazy"><figcaption>'+caption+'</figcaption></figure>').join('')+'</div>';
  return html.slice(0,end)+figure+html.slice(end);
 }
