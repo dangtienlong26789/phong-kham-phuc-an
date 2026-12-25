@@ -187,6 +187,7 @@ const INTENTS=[
  [w('de khong dau|sinh khong dau|gay te|mang cung'),['giam-dau-chuyen-da-ngoai-mang-cung']],
  [w('vet mo|sau mo de|sau sinh mo|sau de mo'),['cham-soc-sau-sinh-mo']],[w('khau tang sinh mon|vet khau|rach tang sinh mon'),['dau-vet-khau-tang-sinh-mon']],
  [w('do di sinh|gio do|di de mang gi|di sinh mang gi|do di de|chuan bi do'),['chuan-bi-do-di-sinh-ha-noi','./chuan-bi-sinh.html']],
+ [w('bang gia|gia sieu am|gia kham|gia xet nghiem|gia dich vu|chi phi kham|kham bao nhieu tien|sieu am bao nhieu tien|kham het bao nhieu'),['./phong-kham-phuc-an.html#bang-gia']],
  [w('chi phi sinh|chi phi de|gia de|gia sinh|vien phi|bao nhieu tien'),['chi-phi-di-sinh-ha-noi']],
  // Ăn uống, sinh hoạt
  [w('an dua|dua thom|trai thom|rau ngot|du du|rau ram|ngai cuu|kieng gi|kieng cu|khong nen an|kieng an'),['kieng-khem-dan-gian','thuc-pham-an-toan']],
@@ -210,6 +211,8 @@ const INTENTS=[
  [w('chuan bi mang thai|muon co con|muon co bau|chuan bi co bau|truoc khi mang thai|tha bau'),['chuan-bi-mang-thai']],
  [w('noi hach vu|cuc o vu|cuc cung o vu|u vu|hach o vu|khoi o vu|cuc o nguc'),['phat-hien-khoi-o-vu']],
  // Phòng khám
+ [w('ho so sinh|lam ho so|ho so de|ho so di sinh|ho so di de|dang ky sinh|dang ky de'),['./dich-vu/lam-ho-so-sinh.html','chuan-bi-do-di-sinh-ha-noi']],
+ [w('gia nipt|goi nipt|chi phi nipt|nipt bao nhieu tien'),['./dich-vu/sang-loc-truoc-sinh.html','nipt']],
  [w('gia kham|dia chi|gio mo cua|gio kham|dat lich|dat hen|lien he|so dien thoai|phong kham|bac si long|o dau|gio lam viec'),['./phong-kham-phuc-an.html','./phong-kham-phuc-an.html#dat-lich']]
 ];
 const STARTS=[0,4,9,14,18,24,28,33,36,38];

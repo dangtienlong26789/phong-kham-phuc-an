@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {rankResults} from '../dist/site-search-core.mjs';
+import {services} from '../content/service-pages.mjs';
 import {alertFor} from '../dist/search-intents.mjs';
 const read=f=>readFileSync(new URL('../dist/'+f,import.meta.url),'utf8');
 const records=[...JSON.parse(read('page-search-index.json')),...JSON.parse(read('article-search-index.json'))];
@@ -48,4 +49,7 @@ for(const q of ['sản dịch có mùi hôi','sản dịch hôi','san dich hoi',
 for(const q of ['ra máo','raumau'])alert(q,'ra máu');alert('thai mấy ít','cử động');alert('sưng một chân khó thở','115');alert('sản dịch hôi sốt','mùi hôi');
 for(const q of ['ngạt mũi','ngat mui','nghẹt mũi','đau đầu ti','đau đầu vú','phù chân','phù chân phải làm sao','phù chân phải làm gì','sưng hai chân','sản dịch hơi nhiều','sản dịch không hôi','sản dịch','siêu âm có đốm sáng trong tim thai','ra mồ hôi ướt quần áo','chảy nước mũi','bụng bé cứng','sắp sinh cần chuẩn bị gì','chuột rúc','bé bị nấc','tiêu chảy','thai mấy tuần thì đẻ','mấy tuần thì đẻ'])assert.equal(alertFor(q),null,q+' → '+alertFor(q)?.title);
 for(const [q,want] of Object.entries({'tăng bao nhiêu cân':'tang-can','bầu tăng mấy ký':'tang-can','tang bao nhieu can':'tang-can','tăng cân nhanh':'tang-can','bé tăng cân chậm':'khop-ngam','chưa có tim thai':'thu-thai-hai-vach','thai lưu':'say-thai-thai-luu','vợ chồng gần nhau khi bầu':'quan-he','tiêu chảy':'ngo-doc','uống kháng sinh':'/thuoc.html','đi làm răng':'cham-soc-rang','són tiểu':'tieu-khong-tu-chu','đen nách':'nam-da','bao nhiêu tuần thì đẻ':'thai-qua-ngay','bao lâu có kinh lại':'kinh-nguyet-tro-lai','bé bị nấc':'non-tro','bé mấy ngày không ị':'phan-tre','bé nghẹt mũi':'tho-kho-khe','nghẹt mũi':'nghet-mui','nổi mẩn đỏ ở bé':'tam-va-cham-soc-da','xổ mũi':'cam-lanh','nghẹc mũi':'nghet-mui','chuột rúc':'chuot-rut','chọt ối':'choc-oi','khamthai':'#lich-kham','cơn gò gần nhau':'phan-biet-be-truon','sưng một bên chân':'huyet-khoi','cho con bú bị tiêu chảy':'ngo-doc'}))assert.ok(rankResults(records,q)[0]?.url.includes(want),q+' → '+rankResults(records,q)[0]?.url);
+// Trang dịch vụ phải tìm được: gõ đúng tên thì hiện trong 3 kết quả đầu.
+for(const s of services)assert.ok(rankResults(records,s.title).slice(0,3).some(r=>r.url==='./dich-vu/'+s.id+'.html'),s.title);
+for(const [q,want] of Object.entries({'hồ sơ sinh':'lam-ho-so-sinh','ho so sinh':'lam-ho-so-sinh','làm hồ sơ sinh ở đâu':'lam-ho-so-sinh','đăng ký sinh':'lam-ho-so-sinh','bảng giá':'#bang-gia','giá siêu âm':'#bang-gia','khám bao nhiêu tiền':'#bang-gia','giá nipt':'sang-loc-truoc-sinh'})){const top=rankResults(records,q)[0]?.url||'';assert.ok(top.includes(want),q+' → '+top);}
 console.log('PASS: everyday wording, danger alerts without false alarms.');

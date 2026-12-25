@@ -3,6 +3,7 @@ import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {STAGES,MILESTONES,WARNINGS} from '../dist/pregnancy-data.mjs';
 import {CHECKLIST} from '../dist/journal-core.mjs';
+import {services} from '../content/service-pages.mjs';
 const dist=new URL('../dist/',import.meta.url);
 export const pages=[
  ['chinh-sach.html','Biên tập và quyền riêng tư'],['index.html','Theo dõi thai kỳ'],['mua-dong.html','Mẹ bầu khỏe mùa đông'],['tet.html','Mẹ bầu đón Tết'],['chuan-bi-sinh.html','Chuẩn bị đi sinh & sau sinh'],['dem-cu-dong-thai.html','Đếm cử động thai'],['duong-huyet-thai-ky.html','Đường huyết thai kỳ'],['so-theo-doi.html','Sổ theo dõi'],['bach-phan-vi.html','Công cụ bách phân vị thai'],['phong-kham-phuc-an.html','Phòng khám Phúc An']
@@ -45,6 +46,7 @@ export function dynamicRecords(){return [
  ...MILESTONES.map(m=>({title:m.title+' · '+m.range,summary:m.desc,text:m.action,category:'Lịch khám thai',url:'./index.html#lich-kham'})),
  ...STAGES.map(s=>({title:'Tuần '+s.from+'–'+s.to+' · '+s.title,summary:s.mother,text:[s.baby,s.mother,...s.tasks,s.common,s.watch].join(' '),category:'Thai kỳ theo tuần',url:'./index.html?week='+s.from+'#thai-ky'})),
  ...WARNINGS.map(w=>({title:w.title,summary:w.desc,text:w.desc,category:'Dấu hiệu cảnh báo',url:'./index.html#canh-bao'})),
+ ...services.map(s=>({title:s.title,summary:s.lead,text:[s.title,s.lead,...(s.facts||[]),...s.forWhom,...s.includes,...s.prepare,...(s.packages||[]),...s.guide,...(s.steps?.items||[]),...s.faq].flat().join(' '),category:'Dịch vụ phòng khám',url:'./dich-vu/'+s.id+'.html'})),
  {title:'Checklist chuẩn bị đồ đi sinh',summary:'Danh sách đồ dùng của mẹ và bé',text:JSON.stringify(CHECKLIST),category:'Sổ theo dõi',url:'./so-theo-doi.html#do-di-sinh'}
 ];}
 export function buildPageSearchIndex(){
