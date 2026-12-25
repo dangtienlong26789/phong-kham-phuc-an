@@ -31,7 +31,7 @@ for(const a of articles){
 for(const c of categories){
  const html=read('chu-de/'+c.id+'.html');
  assert.ok(html.includes('"@type":"CollectionPage"'),c.id);
- assert.equal((html.match(['so-sinh','sua-me'].includes(c.id)?/class="prenatal-card"/g:/class="content-card"/g)||[]).length,articles.filter(a=>a.cat===c.id).length,c.id);
+ assert.equal((html.match(html.includes('id="nhom-bai"')||['so-sinh','sua-me'].includes(c.id)?/class="prenatal-card"/g:/class="content-card"/g)||[]).length,articles.filter(a=>a.cat===c.id).length,c.id);
 }
 const library=read('kien-thuc.html');
 assert.equal((library.match(/class="knowledge-article\b/g)||[]).length,articles.length);
