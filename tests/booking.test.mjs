@@ -44,4 +44,6 @@ assert.ok(read('dich-vu/tu-van-hiem-muon.html').includes('Phòng khám không th
 import {price} from '../content/prices.mjs';
 const dong=x=>Number(x.replace(/\D/g,''));
 const birthPage=read('dich-vu/lam-ho-so-sinh.html');
-for(const file of [price.birthFile,price.birthFileGbs])assert.ok(birthPage.includes((dong(file)+dong(price.later)+dong(price.ctg)).toLocaleString('de-DE')+' đồng'),file);
+for(const file of [price.birthFile])assert.ok(birthPage.includes((dong(file)+dong(price.later)+dong(price.ctg)).toLocaleString('de-DE')+' đồng'),file);
+// Từ 12/2026 bệnh viện yêu cầu mọi hồ sơ sinh làm liên cầu B: không còn mức giá không có xét nghiệm này.
+assert.ok(!birthPage.includes('2.582.000')&&!birthPage.includes('3.032.000'));
