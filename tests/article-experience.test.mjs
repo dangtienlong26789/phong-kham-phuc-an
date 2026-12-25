@@ -12,7 +12,7 @@ for(const a of articles){
  assert.equal((s.match(/data-article-experience/g)||[]).length,1);
  assert.equal((s.match(/data-save data-article-id="/g)||[]).length,1);
  assert.equal((s.match(/const bookmarkKey=/g)||[]).length,1);
- assert.ok(s.includes('article-experience.css?v=5')&&s.includes('article-experience.mjs?v=2'));
+ assert.ok(s.includes('article-experience.css?v=6')&&s.includes('article-experience.mjs?v=2'));
  if(s.includes('class="pilot article-standard"')){
   upgraded++;
   assert.ok(s.includes('id="doc-day-du"'));

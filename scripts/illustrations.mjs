@@ -40,13 +40,30 @@ export const illustrations={
    ['sua-ra-dong-ngan-mat','Bình sữa đông được chuyển xuống ngăn mát: dùng trong 24 giờ sau khi rã đông hoàn toàn.','<strong>Rã đông trong ngăn mát:</strong> dùng trong 24 giờ, tính từ lúc sữa tan hoàn toàn.'],
    ['sua-ngam-nuoc-am','Bình sữa đậy kín ngâm trong chậu nước ấm: dùng trong 2 giờ sau khi hâm.','<strong>Ngâm nước ấm:</strong> đậy kín bình hoặc túi. Sữa đã hâm, dùng trong 2 giờ.'],
    ['sua-khong-vi-song','Bình sữa trong lò vi sóng và nồi đang sôi trên bếp, có dấu không nên làm.','<strong>Không</strong> dùng lò vi sóng, không đun sôi.'],
-   ['sua-khong-cap-dong-lai','Bình sữa đã rã đông và mũi tên đưa trở lại ngăn đông, có dấu không nên làm.','<strong>Không</strong> cấp đông lại sữa đã rã đông.']]}]
+   ['sua-khong-cap-dong-lai','Bình sữa đã rã đông và mũi tên đưa trở lại ngăn đông, có dấu không nên làm.','<strong>Không</strong> cấp đông lại sữa đã rã đông.']]}],
+ 'khi-nao-vao-vien-sinh':[
+  // Đặt ngay sau khung cảnh báo “Khi nào cần đi khám?”.
+  {afterWarning:true,small:true,title:'Có một trong các dấu hiệu này: đi viện ngay, không chờ đủ cơn gò',panels:[
+   ['vien-ra-mau','Băng vệ sinh thấm máu đỏ tươi và các giọt máu.','<strong>Ra máu</strong> đỏ tươi hoặc ra nhiều.'],
+   ['vien-vo-oi','Mẹ bầu đứng, nước ối chảy xuống chân và đọng trên sàn.','<strong>Nghi vỡ ối</strong>, kể cả khi chưa đau. Ghi lại giờ và màu dịch.'],
+   ['vien-thai-may-giam','Bàn chân bé mờ dần trong bụng mẹ, biểu đồ cử động thưa dần.','<strong>Bé máy ít đi</strong> hoặc khác mọi ngày.'],
+   ['vien-dau-lien-tuc','Bụng đau, biểu đồ cho thấy cơn đau kéo dài không có lúc nghỉ.','<strong>Đau liên tục</strong>, bụng không mềm lại như cơn gò, hoặc <strong>muốn rặn</strong>.'],
+   ['vien-kho-tho-choang','Mẹ bầu ngồi ghế, tay đặt lên ngực, vẻ mặt khó chịu và chóng mặt.','<strong>Khó thở, choáng</strong> hoặc co giật.'],
+   ['vien-goi-115','Xe cấp cứu có số 115.','<strong>Gọi 115</strong> nếu bé sắp ra hoặc mẹ không thể đi lại an toàn.']]},
+  {heading:'Cơn gò thế nào thì nên liên hệ nơi dự sinh?',panels:[
+   ['go-chuyen-da','Bụng căng cứng từng đợt rồi giãn. Biểu đồ theo thời gian: các cơn cao dần, dài dần và gần nhau dần.','<strong>Cơn gò mạnh dần, dài dần và đều hơn:</strong> liên hệ nơi dự sinh. Nhà xa, từng sinh nhanh, có sẹo mổ cũ hoặc thai nguy cơ cao: gọi ngay khi cơn gò bắt đầu đều.']],
+   note:'Chưa đủ 37 tuần mà có gò đều, nặng vùng chậu hoặc đau kiểu hành kinh: đi khám ngay, không tự chờ ở nhà.'}]
 };
 export function addIllustration(html,id){
  for(const item of [illustrations[id]||[]].flat())html=place(html,id,item);
  return html;
 }
 function place(html,id,item){
+ if(item.afterWarning){
+  const from=html.indexOf('<aside id="di-kham"'),to=html.indexOf('</aside>',from)+8;
+  if(from<0||to<8)throw Error('Không tìm thấy khung cảnh báo trong bài '+id);
+  return html.slice(0,to)+figures(item)+html.slice(to);
+ }
  // Khung “đọc nhanh” có thể trùng tên với mục h3, nên chỉ tìm h2 khi hình đứng ngay dưới tiêu đề mục lớn.
  const tag=item.first?'h2':'h3';
  const at=html.search(new RegExp('<'+tag+'[^>]*>'+item.heading.replace(/[?.()]/g,'\\$&')+'</'+tag+'>'));
@@ -55,6 +72,8 @@ function place(html,id,item){
  if(item.first)end=html.indexOf('</h',at)+5;
  if(item.small)end=at+4+html.slice(at+4).search(/<h3|<div class="related"/);
  if(at<0||end<at+4)throw Error('Không tìm thấy chỗ đặt hình trong bài '+id);
- const figure='<div class="minh-hoa'+(item.small?' hai-cot':({1:' mot-hinh',3:' ba-hinh'})[item.panels.length]||'')+'">'+item.panels.map(([file,alt,caption])=>'<figure><img src="../images/minh-hoa/'+file+'.svg" alt="'+alt+'" width="320" height="210" loading="lazy"><figcaption>'+caption+'</figcaption></figure>').join('')+'</div>'+(item.note?'<p><strong>'+item.note+'</strong></p>':'');
- return html.slice(0,end)+figure+html.slice(end);
+ return html.slice(0,end)+figures(item)+html.slice(end);
+}
+function figures(item){
+ return (item.title?'<p class="minh-hoa-tieu-de"><strong>'+item.title+'</strong></p>':'')+'<div class="minh-hoa'+(item.small?' hai-cot':({1:' mot-hinh',3:' ba-hinh'})[item.panels.length]||'')+'">'+item.panels.map(([file,alt,caption])=>'<figure><img src="../images/minh-hoa/'+file+'.svg" alt="'+alt+'" width="320" height="210" loading="lazy"><figcaption>'+caption+'</figcaption></figure>').join('')+'</div>'+(item.note?'<p><strong>'+item.note+'</strong></p>':'');
 }

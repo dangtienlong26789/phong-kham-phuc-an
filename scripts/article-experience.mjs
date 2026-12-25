@@ -59,5 +59,5 @@ export function improveArticle(html,file){
  if(!relatedEnd)throw Error('Missing related '+file);
  const category='<p class="article-category-more"><a href="../chu-de/'+esc(a.cat)+'.html">Xem thêm bài trong chuyên đề</a></p>';
  html=html.replace(relatedEnd,relatedEnd.replace('</section>',category+'</section>'));
- return html.replace('</head>',textSizeHead+'<link rel="stylesheet" href="../article-experience.css?v=5"></head>').replace('</body>','<script type="module" src="../article-experience.mjs?v=2"></script></body>');
+ return html.replace('</head>',textSizeHead+'<link rel="stylesheet" href="../article-experience.css?v=6"></head>').replace('</body>','<script type="module" src="../article-experience.mjs?v=2"></script></body>');
 }
