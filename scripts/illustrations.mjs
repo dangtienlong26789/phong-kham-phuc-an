@@ -76,7 +76,68 @@ export const illustrations={
   ['tho-1-nam-yen','Bé nằm ngửa ngủ yên trên mặt phẳng, không có gối.','<strong>1. Chờ bé nằm yên.</strong>'],
   ['tho-2-nhin-bung','Bụng bé nâng lên theo nhịp thở, mũi tên chỉ lên, ghi 1 nhịp.','<strong>2. Nhìn bụng hoặc ngực.</strong> Mỗi lần nâng lên là 1 nhịp.'],
   ['tho-3-dem-60-giay','Đồng hồ bấm giờ, 60 giây.','<strong>3. Đếm đủ 60 giây.</strong> Bé có thể thở hơi không đều.'],
-  ['tho-4-tho-nhanh','Khung cảnh báo: từ 60 lần mỗi phút trở lên.','<strong>4. Từ khoảng 60 lần/phút trở lên</strong> khi bé yên: cần được đánh giá ngay.']]}
+  ['tho-4-tho-nhanh','Khung cảnh báo: từ 60 lần mỗi phút trở lên.','<strong>4. Từ khoảng 60 lần/phút trở lên</strong> khi bé yên: cần được đánh giá ngay.']]},
+ 'ri-oi':{heading:'Phải chảy ào ra mới là vỡ ối?',small:true,panels:[
+  ['oi-ri-it','Băng vệ sinh có một vệt ướt nhỏ, cạnh vài giọt nước.','<strong>Rỉ từng ít một</strong>, băng hoặc quần lót cứ ẩm ướt: vẫn cần khám ngay.'],
+  ['vien-vo-oi','Mẹ bầu đứng, nước ối chảy xuống chân và đọng trên sàn.','<strong>Chảy thành dòng:</strong> đi viện ngay, không chờ đau bụng. Ghi lại giờ và màu dịch.']]},
+ 'vo-oi-non-pprom':{heading:'PPROM khác rỉ ối nghi ngờ thế nào?',small:true,title:'Chưa đủ 37 tuần, rỉ ít hay chảy nhiều đều phải đến viện ngay',panels:[
+  ['oi-ri-it','Băng vệ sinh có một vệt ướt nhỏ, cạnh vài giọt nước.','<strong>Rỉ từng ít một.</strong> Mẹ khó tự phân biệt với nước tiểu hoặc dịch âm đạo.'],
+  ['vien-vo-oi','Mẹ bầu đứng, nước ối chảy xuống chân và đọng trên sàn.','<strong>Chảy thành dòng</strong>, kể cả khi chưa đau bụng.']]},
+ 'ra-mau':{heading:'Máu màu nâu có nghĩa là an toàn?',small:true,title:'Ít hay nhiều, nâu hay đỏ đều cần liên hệ cơ sở sản khoa ngay',panels:[
+  ['mau-nau-it','Băng vệ sinh có vài vệt máu nhỏ màu nâu.','<strong>Vài vệt nâu:</strong> vẫn liên hệ ngay, kể cả khi máu đã ngừng.'],
+  ['vien-ra-mau','Băng vệ sinh thấm máu đỏ tươi và các giọt máu.','<strong>Ra máu nhiều</strong>, đau dữ dội hoặc choáng: đến cấp cứu ngay.']]},
+ 'thai-may':{heading:'Gần ngày sinh bé chật chỗ nên sẽ máy ít đi?',panels:[
+  ['vien-thai-may-giam','Bàn chân bé mờ dần trong bụng mẹ, biểu đồ cử động thưa dần.','<strong>Bé máy ít đi, ngừng máy hoặc khác mọi ngày:</strong> liên hệ khoa sản ngay, kể cả ban đêm. Không chờ đếm đủ số lần.']]},
+ 'vang-da-so-sinh':{afterWarning:true,small:true,title:'Có một trong các dấu hiệu này: đưa bé đi viện ngay',panels:[
+  ['be-vang-da','Da bé vàng toàn thân, cả lòng bàn tay và bàn chân.','<strong>Vàng da</strong> trong 24 giờ đầu, hoặc vàng đến lòng bàn tay, bàn chân.'],
+  ['be-bo-bu','Bé ngậm miệng, không chịu bú bình.','<strong>Bú kém</strong> hoặc bỏ bú.'],
+  ['be-lu-du','Bé mềm nhũn trên tay người lớn, tay chân buông thõng.','<strong>Lừ đừ</strong>, khó đánh thức.'],
+  ['phan-bac-mau','Tã mở có phân màu trắng xám, nhạt như màu đất sét.','<strong>Phân bạc màu</strong>, trắng hoặc xám.']],
+  note:'Nhìn màu da không biết được mức bilirubin. Vàng da mới xuất hiện hoặc tăng sau khi ra viện: liên hệ cơ sở Nhi trong ngày.'},
+ 'cham-soc-ron-tre-so-sinh':{heading:'Vì sao viêm rốn cần khám ngay?',panels:[
+  ['be-ron-do','Vùng da quanh rốn đỏ lan rộng và có mủ.','<strong>Da quanh rốn đỏ lan</strong>, sưng nóng, có mủ hoặc mùi hôi: đưa bé đi khám ngay, không chờ bé sốt.']]},
+ 'non-tro-so-sinh':[
+  {heading:'Nằm nghiêng hay kê gối có tốt không?',small:true,panels:[
+   ['be-ngu-an-toan','Bé nằm ngửa trong nôi trống, nệm phẳng, không có đồ vật nào khác.','<strong>Nên:</strong> bé nằm ngửa trên mặt phẳng cứng, kể cả khi hay trớ sữa.'],
+   ['be-ngu-do-vat-mem','Bé nằm trong nôi có gối, chăn, gấu bông và đệm quây.','<strong>Không nên:</strong> kê gối, để chăn lỏng hoặc đồ mềm quanh bé.']]},
+  {heading:'Bao giờ cần khám?',panels:[
+   ['be-non-xanh','Bé nôn ra dịch màu xanh.','<strong>Nôn ra dịch xanh</strong>, có máu, nôn vọt lặp lại hoặc bụng chướng: đi cấp cứu ngay.']]}],
+ 'cuong-sua-tac-tia-sua-viem-vu':{heading:'Bé ngậm đau, mẹ chỉnh tư thế thế nào?',small:true,panels:[
+  ['bu-4-ngam-sau','Ngậm sâu: miệng bé phủ cả phần quầng vú, cằm sát vú.','<strong>Đúng:</strong> miệng ngậm sâu cả núm và phần quầng vú, cằm chạm vú.'],
+  ['bu-ngam-nong','Ngậm nông: miệng bé chỉ ngậm núm vú, má hóp, cằm cách xa vú.','<strong>Chưa đúng:</strong> chỉ ngậm núm vú, má hóp. Dễ gây đau và nứt núm vú.']]},
+ 'it-sua-me':{heading:'Vì sao nguồn sữa có thể giảm?',small:true,panels:[
+  ['bu-4-ngam-sau','Ngậm sâu: miệng bé phủ cả phần quầng vú, cằm sát vú.','<strong>Ngậm sâu:</strong> miệng ngậm cả phần quầng vú, cằm sát vú.'],
+  ['bu-ngam-nong','Ngậm nông: miệng bé chỉ ngậm núm vú, má hóp, cằm cách xa vú.','<strong>Ngậm nông:</strong> chỉ ngậm núm vú. Bé khó nhận đủ sữa và nguồn sữa có thể giảm.']]},
+ 'cham-soc-sau-sinh-mo':{heading:'Tư thế nào giúp cho bú mà ít tì lên bụng?',small:true,panels:[
+  ['bu-om-bong','Bé nằm trên gối bên sườn mẹ, dưới cánh tay mẹ, đầu bé ở ngang vú.','<strong>Ôm bóng:</strong> bé nằm bên sườn mẹ, không tì lên vết mổ.'],
+  ['bu-nam-nghieng','Mẹ còn thức, nằm nghiêng; bé nằm nghiêng quay mặt vào vú mẹ.','<strong>Nằm nghiêng:</strong> chỉ khi mẹ tỉnh và có người hỗ trợ. Sau cữ, chuyển bé về chỗ ngủ riêng.']]},
+ 'dau-lung-dau-khung-chau-thai-ky':{heading:'Mẹ có thể làm gì tại nhà?',panels:[
+  ['ngu-nam-nghieng','Mẹ bầu nằm nghiêng, một gối đỡ dưới bụng và một gối kẹp giữa hai đầu gối.','<strong>Khi nằm nghiêng</strong>, kê gối giữa hai đầu gối. Có thể thêm một gối mỏng đỡ dưới bụng.']]},
+ 've-que-du-xuan-khi-mang-thai':{heading:'Đi ô tô đường dài thế nào cho an toàn?',small:true,panels:[
+  ['day-an-toan-dung','Dây chéo đi qua vai, giữa hai vú và cạnh bụng bầu; dây ngang nằm thấp dưới bụng.','<strong>Đúng:</strong> dây chéo qua vai và giữa hai vú. Dây ngang đặt thấp, dưới bụng.'],
+  ['day-an-toan-sai','Dây ngang thắt qua giữa bụng bầu và không có dây chéo trước ngực.','<strong>Sai:</strong> dây ngang đè lên bụng, dây chéo luồn ra sau lưng.']]},
+ 'san-dich-sau-sinh':[
+  {afterWarning:true,small:true,title:'Có một trong các dấu hiệu này: đến viện ngay',note:'Choáng, ngất, khó thở hoặc chảy máu ồ ạt: gọi <a class="goi-115" href="tel:115">115</a>.',panels:[
+   ['sd-tham-bang','Băng vệ sinh thấm đẫm máu, cạnh đồng hồ ghi 1 giờ.','<strong>Thấm đẫm từ một băng</strong> trong một giờ.'],
+   ['sd-cuc-mau','Cục máu đỏ sẫm to hơn quả trứng đặt bên cạnh.','<strong>Cục máu lớn hơn quả trứng.</strong>']]},
+  {heading:'Sản dịch là gì?',small:true,note:'Màu và thời gian ở mỗi mẹ khác nhau; màu trong hình chỉ để tham khảo. Điều quan trọng là sản dịch ít dần.',panels:[
+   ['sd-1-do','Băng vệ sinh có vệt sản dịch màu đỏ.','<strong>Những ngày đầu:</strong> thường màu đỏ.'],
+   ['sd-2-nau-hong','Hai băng vệ sinh, một có vệt nâu, một có vệt hồng, đều nhỏ hơn trước.','<strong>Sau đó:</strong> chuyển nâu, hồng và ít hơn.'],
+   ['sd-3-nhat','Băng vệ sinh chỉ có một vệt nhỏ màu vàng nhạt.','<strong>Về sau:</strong> nhạt màu, rất ít. Nhiều mẹ hết sau khoảng 6–8 tuần.']]}],
+ 'phan-tre-so-sinh':[
+  {heading:'Phân sữa mẹ và công thức khác nhau?',small:true,panels:[
+   ['phan-1-phan-su','Tã mở có phân su đen xanh.','<strong>Phân su:</strong> đen xanh, dính, trong những ngày đầu đời.'],
+   ['phan-2-chuyen-tiep','Tã mở có phân màu xanh nâu.','<strong>Chuyển tiếp:</strong> xanh nâu, rồi vàng dần khi bé bú tốt.'],
+   ['phan-3-sua-me','Tã mở có phân vàng, lấm tấm hạt.','<strong>Bú sữa mẹ:</strong> thường vàng, mềm hoặc lỏng, có hạt.'],
+   ['phan-4-sua-cong-thuc','Tã mở có phân màu vàng nâu.','<strong>Bú sữa công thức:</strong> có thể vàng nâu, đặc hơn.']]},
+  {heading:'Màu nào đáng lo?',small:true,title:'Các màu cần đưa bé đi khám',note:'Màu trên màn hình có thể khác màu thật. Nếu nghi ngờ, mẹ chụp ảnh tã dưới ánh sáng tự nhiên và đưa bác sĩ xem.',panels:[
+   ['phan-bac-mau','Tã mở có phân màu trắng xám, nhạt như màu đất sét.','<strong>Trắng, xám hoặc bạc màu:</strong> đi khám ngay.'],
+   ['phan-co-mau','Tã mở có phân vàng lẫn các vệt máu đỏ.','<strong>Có máu đỏ:</strong> đi khám ngay.'],
+   ['phan-den','Tã mở có phân đen bóng như hắc ín.','<strong>Đen như hắc ín</strong> khi đã qua giai đoạn phân su: cần đi khám.']]}],
+ 'phu-chan-cuoi-thai-ky':{heading:'Cứ phù là bị tiền sản giật?',small:true,note:'Hình chỉ giúp mẹ nhận ra khác biệt, không thay được đo huyết áp. Tiền sản giật có thể không gây phù.',panels:[
+  ['phu-hai-chan','Hai cổ chân phù nhẹ, đều nhau, lúc mặt trời lặn.','<strong>Hai chân phù nhẹ, đều</strong>, tăng dần về chiều, không đau: thường là phù sinh lý. Vẫn cần theo dõi huyết áp.'],
+  ['phu-mot-chan','Một chân sưng to và đỏ hơn hẳn chân kia.','<strong>Một chân sưng đau</strong>, nóng đỏ: đi khám ngay. Không xoa bóp chân này.'],
+  ['phu-mat-tay','Mặt mẹ phù quanh mắt, bàn tay và các ngón tay phù.','<strong>Phù mặt, tay đột ngột</strong> hoặc tăng nhanh: đến cơ sở sản khoa ngay.']]}
 };
 export function addIllustration(html,id){
  const items=[illustrations[id]||[]].flat(),lead=items.filter(x=>x.afterWarning);
@@ -96,7 +157,7 @@ function place(html,id,item){
  let end=html.indexOf('</p>',at)+4;
  // Mục có danh sách hoặc nhiều đoạn: đặt hình ở cuối mục.
  if(item.first)end=html.indexOf('</h',at)+5;
- if(item.small)end=at+4+html.slice(at+4).search(/<h3|<div class="related"/);
+ if(item.small)end=at+4+html.slice(at+4).search(/<h3|<div class="related"|<\/section>/);
  if(at<0||end<at+4)throw Error('Không tìm thấy chỗ đặt hình trong bài '+id);
  return html.slice(0,end)+figures(item)+html.slice(end);
 }

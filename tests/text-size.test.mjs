@@ -16,6 +16,6 @@ for(const p of pages)for(const [tag,file] of read(p).matchAll(/<img [^>]*images\
  n++;assert.match(tag,/ alt="[^"]{20,}"/,p);assert.match(tag,/width="320" height="210"/,p);
  assert.ok(existsSync(new URL('../images/minh-hoa/'+file,import.meta.url))||existsSync(new URL('../dist/images/minh-hoa/'+file,import.meta.url)),file);
 }
-assert.equal(n,57);
+assert.equal(n,96);
 assert.ok(read('bai-viet/bao-quan-ra-dong-sua-me.html').includes('</figure></div><p class="minh-hoa-luu-y"><strong>Các mốc này dành cho bé khỏe, đủ tháng.'));
-console.log('PASS: cỡ chữ có ở mọi bài và 57 vị trí hình minh họa đủ mô tả.');
+console.log('PASS: cỡ chữ có ở mọi bài và 96 vị trí hình minh họa đủ mô tả.');
