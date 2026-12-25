@@ -10,7 +10,8 @@ import {readFileSync,writeFileSync,mkdirSync,readdirSync,rmSync} from 'node:fs';
 import {articles,categories,REVIEW_DATE} from '../content/knowledge-data.mjs';
 import {services,serviceMain} from '../content/service-pages.mjs';
 import {priceSection} from '../content/prices.mjs';
-import {articleTitle} from '../content/page-titles.mjs';
+import {articleTitle,articleDescription} from '../content/page-titles.mjs';
+import {applyHomeServices} from './home-services.mjs';
 import {applySiteFoundation} from './site-foundation.mjs';
 import {buildSearchIndex} from './search-index.mjs';
 import {buildWinter} from './winter-page.mjs';
@@ -63,7 +64,7 @@ const transformBody=(block,current)=>{
 
 for(const a of articles){
  const cat=catFor(a.cat);
- const html='<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="description" content="'+esc(a.summary)+'"><meta name="theme-color" content="#edf5f2"><title>'+esc(articleTitle(a))+'</title><link rel="stylesheet" href="../pregnancy.css"><link rel="stylesheet" href="../knowledge.css?v=33"><link rel="stylesheet" href="../content-pages.css?v=4">'+(a.extra?scanStyle:'')+(pilot(a.id)?pilotAssets:'')+'</head><body><a class="skip" href="#noi-dung">Đến nội dung bài viết</a>'+header+
+ const html='<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="description" content="'+esc(articleDescription(a))+'"><meta name="theme-color" content="#edf5f2"><title>'+esc(articleTitle(a))+'</title><link rel="stylesheet" href="../pregnancy.css"><link rel="stylesheet" href="../knowledge.css?v=33"><link rel="stylesheet" href="../content-pages.css?v=4">'+(a.extra?scanStyle:'')+(pilot(a.id)?pilotAssets:'')+'</head><body><a class="skip" href="#noi-dung">Đến nội dung bài viết</a>'+header+
  '<main class="shell content-page" id="noi-dung"><nav class="breadcrumbs" aria-label="Đường dẫn"><a href="../index.html">Trang chủ</a><span>›</span><a href="../kien-thuc.html">Thư viện</a><span>›</span><a href="../chu-de/'+esc(cat.id)+'.html">'+esc(cat.name)+'</a></nav><article class="article-page"><header class="article-page-head"><p class="kicker">'+esc(cat.name)+'</p><h1>'+esc(a.title)+'</h1><p class="article-lead">'+esc(a.summary)+'</p><div class="article-page-meta"><span>'+esc(a.stages.map(s=>stageNames[s]).join(' · '))+'</span><span>Cập nhật '+esc(a.sourceDate||REVIEW_DATE)+'</span><span>ThS. BSCKII Đặng Tiến Long</span></div></header><div class="article-body standalone">'+transformBody(articleBlocks.get(a.id),a)+'</div></article></main>'+footer+'</body></html>';
  const shareScript='<script>(()=>{const status=document.querySelector("[data-share-status]");const url=document.querySelector("link[rel=canonical]")?.href||location.href;async function copy(){try{await navigator.clipboard.writeText(url);status.textContent="Đã sao chép liên kết."}catch{status.textContent=url}}document.querySelector("[data-copy]")?.addEventListener("click",copy);document.querySelector("[data-share]")?.addEventListener("click",async()=>{if(navigator.share){try{await navigator.share({title:document.title,url});return}catch(e){if(e.name==="AbortError")return}}await copy()})})();</script>';
  writeFileSync(new URL('bai-viet/'+a.id+'.html',dist),['so-sinh','sua-me'].includes(a.cat)&&!pilot(a.id)?html.replace('</body>',shareScript+'</body>'):html);
@@ -114,5 +115,6 @@ for(const name of readdirSync(dist).filter(x=>x.endsWith('.html'))){
  for(const a of articles)html=html.replaceAll('kien-thuc.html#'+a.id,'bai-viet/'+a.id+'.html');
  writeFileSync(path,html);
 }
+applyHomeServices();
 applySiteFoundation();
 console.log('Built phase 2: '+articles.length+' article pages, '+categories.length+' topic clusters and '+services.length+' service pages.');

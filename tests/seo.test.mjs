@@ -46,3 +46,7 @@ for(const url of urls){
  assert.ok(page.includes('property="og:image" content="'+origin+'images/bs-dang-tien-long.jpeg"'),file);
  assert.ok(!page.includes('.chatgpt.site'));
 }
+
+// Mô tả trên Google không quá dài.
+import {DESCRIPTION_MAX,articleDescription} from '../content/page-titles.mjs';
+for(const a of articles)assert.ok(articleDescription(a).length<=DESCRIPTION_MAX,a.id);

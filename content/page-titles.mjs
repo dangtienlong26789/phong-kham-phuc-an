@@ -22,3 +22,11 @@ export function articleTitle(a){
  const title=shortTitles[a.id]||a.title;
  return title.length+suffix.length<=TITLE_MAX?title+suffix:title;
 }
+// Mô tả hiện trên Google khi câu mở bài quá dài. Câu mở bài trong trang giữ nguyên.
+export const DESCRIPTION_MAX=165;
+export const shortDescriptions={
+ 'thai-ngoai-tu-cung':'Đau bụng dưới một bên hoặc ra máu khi có thể đang mang thai: cần khám ngay. Thai ngoài tử cung có thể chảy máu trong ổ bụng dù bên ngoài ra rất ít.',
+ 'thai-chua-ro-vi-tri':'Que thử dương tính nhưng siêu âm chưa thấy thai trong tử cung có thể do còn quá sớm. Khi nào kiểm tra lại, khi nào phải trở lại bệnh viện ngay.',
+ 'tu-dich-duoi-mang-dem':'Phần lớn khối tụ máu dưới màng đệm tự nhỏ dần và thai vẫn phát triển. Bác sĩ đánh giá tình trạng thai, vị trí, kích thước khối tụ, mức đau và ra máu.'
+};
+export const articleDescription=a=>shortDescriptions[a.id]||a.summary;
