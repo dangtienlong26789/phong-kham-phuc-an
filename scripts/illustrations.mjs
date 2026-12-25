@@ -66,7 +66,17 @@ export const illustrations={
    ['be-vang-da','Da bé vàng toàn thân, cả lòng bàn tay và bàn chân.','<strong>Vàng da</strong> trong 24 giờ đầu, hoặc vàng đến lòng bàn tay, bàn chân.'],
    ['be-non-xanh','Bé nôn ra dịch màu xanh.','<strong>Nôn ra dịch xanh</strong>, bụng chướng hoặc có máu trong phân.'],
    ['be-ron-do','Vùng da quanh rốn đỏ lan rộng và có mủ.','<strong>Rốn đỏ lan</strong>, hoặc có mủ kèm bé mệt.']],
-   note:'Trẻ sơ sinh có thể bệnh nặng dù chưa sốt. Thấy bé khác thường rõ, đưa bé đi khám ngay.'}]
+   note:'Trẻ sơ sinh có thể bệnh nặng dù chưa sốt. Thấy bé khác thường rõ, đưa bé đi khám ngay.'}],
+ 'sot-ha-than-nhiet-so-sinh':{heading:'Đo nhiệt độ thế nào?',small:true,panels:[
+  ['do-1-lau-kho','Người lớn dùng khăn mềm lau nách bé.','<strong>1. Lau khô</strong> nách bé.'],
+  ['do-2-giua-nach','Đầu nhiệt kế điện tử nằm giữa hõm nách bé.','<strong>2. Đặt đầu nhiệt kế</strong> vào giữa hõm nách.'],
+  ['do-3-ep-tay','Tay bé được ép sát thân, giữ nhiệt kế; máy đang kêu báo.','<strong>3. Ép tay bé sát thân</strong> đến khi máy kêu.'],
+  ['do-4-ghi-lai','Sổ ghi ví dụ: 36,8°C, lúc 20:00, đo nách.','<strong>4. Ghi lại</strong> số đo, giờ đo và “đo nách”. Số trong hình chỉ là ví dụ.']]},
+ 'tho-kho-khe-tho-nhanh-so-sinh':{heading:'Thở nhanh là bao nhiêu?',small:true,title:'Đếm nhịp thở của bé',note:'Bé đã khó thở, tím hoặc bỏ bú thì không mất thời gian đếm. Bỏ bú: đi cấp cứu ngay. Tím môi, ngừng thở hoặc khó thở rõ: gọi <a class="goi-115" href="tel:115">115</a>.',panels:[
+  ['tho-1-nam-yen','Bé nằm ngửa ngủ yên trên mặt phẳng, không có gối.','<strong>1. Chờ bé nằm yên.</strong>'],
+  ['tho-2-nhin-bung','Bụng bé nâng lên theo nhịp thở, mũi tên chỉ lên, ghi 1 nhịp.','<strong>2. Nhìn bụng hoặc ngực.</strong> Mỗi lần nâng lên là 1 nhịp.'],
+  ['tho-3-dem-60-giay','Đồng hồ bấm giờ, 60 giây.','<strong>3. Đếm đủ 60 giây.</strong> Bé có thể thở hơi không đều.'],
+  ['tho-4-tho-nhanh','Khung cảnh báo: từ 60 lần mỗi phút trở lên.','<strong>4. Từ khoảng 60 lần/phút trở lên</strong> khi bé yên: cần được đánh giá ngay.']]}
 };
 export function addIllustration(html,id){
  const items=[illustrations[id]||[]].flat(),lead=items.filter(x=>x.afterWarning);
