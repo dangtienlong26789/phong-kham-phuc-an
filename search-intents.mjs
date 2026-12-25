@@ -4,7 +4,6 @@ import {normalizeText} from './knowledge-core.mjs?v=32';
 const bv=id=>'./bai-viet/'+id+'.html';
 const w=s=>new RegExp('(?:^| )(?:'+s+')(?= |$)');
 const POST=w('sau sinh|sau de|hau san|moi sinh|sinh xong|de xong|sinh mo xong'),MENO=w('man kinh');
-const PREG=w('bau|mang thai|co thai|thai ky|thai phu|ba bau|co bau|tuan');
 const BABY=w('tre so sinh|so sinh|em be|be|tre|con|chau');
 // Bé trong bụng ít cử động: "bé ít đạp", "con không đạp", "thai máy yếu"…
 const MOVE='dap|may|cu dong|dong day|quay dap|nguy nguay|truon';
@@ -32,6 +31,16 @@ const itchy=(q,raw)=>{
  if(!/ngứa/.test(s)&&w('nam ngua|phong ngua|ngua thai|chich ngua|tiem ngua|ngan ngua|thuoc ngua thai').test(q))return false;
  if(w('vung kin|am dao|am ho|phu khoa|khi hu|huyet trang|hau mon|co be|mat bi ngua|ngua mat|ngua mui|ngua hong|ngua co hong|ngua tai|ngua rang|ngua dau|da dau|num vu|dau vu|ngua vu|vet mo|vet khau|seo').test(q))return false;
  return !w('so sinh|(?:be|tre|con|chau)(?: nha| cua)?(?: em| toi| minh)?(?: hay)?(?: bi)? (?:ngua|noi man|noi me day)').test(q);
+};
+// "bé 2 tuần sốt" là bé đã sinh; "tuần" chỉ là tuần thai khi câu không nói đến bé.
+const CARRY=w('bau|mang thai|co thai|thai ky|thai phu|ba bau|co bau|thai');
+const inBelly=q=>CARRY.test(q)||(w('tuan').test(q)&&!BABY.test(q));
+// Mẹ (không phải bé) bị vàng da, vàng mắt.
+const motherYellow=(q,raw)=>{
+ const s=String(raw??q).toLowerCase().normalize('NFC');
+ if(!w('vang da|vang mat|(?:da|mat) (?:bi |hoi )?vang').test(q)||(hasAccent(s)&&!/vàng (?:da|mắt)|(?:da|mắt) (?:bị |hơi )?vàng/.test(s)))return false;
+ if(w('so sinh|(?:be|tre|con|chau)(?: nha| cua)?(?: em| toi| minh)?(?: hay)?(?: bi)?(?: hoi)? vang').test(q))return false;
+ return inBelly(q)||itchy(q,raw)||w('san phu|me (?:bau |moi sinh |sau sinh |moi de |sau de )?(?:bi |thay |hay )?(?:hoi )?vang').test(q);
 };
 const BLEED=w('ra mau|ra huyet|chay mau|mau am dao|xuat huyet am dao|bang huyet|ra it mau|ra chut mau|mau bao|mau hong|mau nau|dich nau|dich hong');
 const BLEEDNOT=w('rang|loi|mui|num vu|hau mon|ron|mau cam|tri');
@@ -63,7 +72,7 @@ const INTENTS=[
  [w('dap nhieu|may nhieu|be dap|con dap|thai dap|thai may|cu dong thai'),['thai-may','./dem-cu-dong-thai.html']],
  [w('vo ke hoach|lo quan he'),['tranh-thai-khan-cap']],
  [w('dat vong|vong tranh thai|que cay|cay que'),['tranh-thai-dai-han']],
- [q=>BABY.test(q)&&!PREG.test(q)&&!w('ho dau hong').test(q)&&w('ho|so mui').test(q)&&!w('ho hap|ho so|ho tro|ho ga|ho ham|thai').test(q),['tho-kho-khe-tho-nhanh-so-sinh']],
+ [q=>BABY.test(q)&&!inBelly(q)&&!w('ho dau hong').test(q)&&w('ho|so mui').test(q)&&!w('ho hap|ho so|ho tro|ho ga|ho ham|thai').test(q),['tho-kho-khe-tho-nhanh-so-sinh']],
  [w('san dich|hau san ra mau'),['san-dich-sau-sinh']],
  [w('trong nguoi buon|buon chan|tram cam|hay khoc|baby blues|stress|lo au'),['tram-cam-sau-sinh']],
  [w('chay mau chan rang|chay mau rang|dau rang|nho rang|tram rang|sau rang|cao rang|rang khon'),['cham-soc-rang-mieng-khi-mang-thai']],
@@ -79,11 +88,12 @@ const INTENTS=[
  [q=>w('phu chan|sung chan|phu mat|phu tay|xuong mau|phu').test(q)&&!w('phu khoa|phu san|phu nu|thai phu|san phu|phu hop|phu thai|phu thuoc').test(q),['phu-chan-cuoi-thai-ky','tien-san-giat']],
  [w('sinh non|de non|doa sinh non'),['sinh-non','co-tu-cung-ngan']],
  // Bé sơ sinh
- [q=>BABY.test(q)&&!PREG.test(q)&&w('bo bu|khong bu|khong chiu bu|bu kem|bu yeu|bu it|luoi bu|bu bao nhieu').test(q),['dau-hieu-nguy-hiem-so-sinh','be-bu-du']],
- [q=>BABY.test(q)&&!PREG.test(q)&&w('sot|ha than nhiet|lanh nguoi').test(q),['sot-ha-than-nhiet-so-sinh','dau-hieu-nguy-hiem-so-sinh']],
- [q=>BABY.test(q)&&!PREG.test(q)&&w('kho tho|tho nhanh|kho khe|tho rit|khut khit|nghet mui').test(q),['tho-kho-khe-tho-nhanh-so-sinh']],
- [q=>BABY.test(q)&&!PREG.test(q)&&w('co giat|tim tai|tim moi|tim nguoi|lo do|li bi|ngu li bi|ngung tho|kho danh thuc').test(q),['dau-hieu-nguy-hiem-so-sinh']],
- [(q,raw)=>w('vang da').test(q)&&!itchy(q,raw),['vang-da-so-sinh']],[w('tro sua|oc sua|non tro|tro|oc'),['non-tro-so-sinh']],
+ [q=>BABY.test(q)&&!inBelly(q)&&w('bo bu|khong bu|khong chiu bu|bu kem|bu yeu|bu it|luoi bu|bu bao nhieu').test(q),['dau-hieu-nguy-hiem-so-sinh','be-bu-du']],
+ [q=>BABY.test(q)&&!inBelly(q)&&w('sot|ha than nhiet|lanh nguoi').test(q),['sot-ha-than-nhiet-so-sinh','dau-hieu-nguy-hiem-so-sinh']],
+ [q=>BABY.test(q)&&!inBelly(q)&&w('kho tho|tho nhanh|kho khe|tho rit|khut khit|nghet mui').test(q),['tho-kho-khe-tho-nhanh-so-sinh']],
+ [q=>BABY.test(q)&&!inBelly(q)&&w('co giat|tim tai|tim moi|tim nguoi|lo do|li bi|ngu li bi|ngung tho|kho danh thuc').test(q),['dau-hieu-nguy-hiem-so-sinh']],
+ [motherYellow,['u-mat-thai-ky','viem-gan-b-thai-ky']],
+ [(q,raw)=>w('vang da|vang mat').test(q)&&!motherYellow(q,raw),['vang-da-so-sinh']],[w('tro sua|oc sua|non tro|tro|oc'),['non-tro-so-sinh']],
  [w('ghen mat|ri mat|dau mat|do ghen'),['tre-so-sinh-nhieu-ri-mat']],[w('rung ron|cham soc ron|ve sinh ron|ron tre|ron be|ron uot'),['cham-soc-ron-tre-so-sinh']],
  [w('phan be|phan xanh|di ngoai phan|mau phan|phan su|hoa ca hoa cai'),['phan-tre-so-sinh']],[w('tam be|tam cho be|ham ta|ham|cham soc da be'),['tam-va-cham-soc-da-so-sinh']],
  // Sữa mẹ
@@ -169,7 +179,8 @@ const ALERTS={
  fall:{title:'Mẹ bầu bị ngã, va đập bụng: khi nào đi ngay?',text:'Va đập vào bụng, tai nạn xe, hoặc ngã khi thai từ 20 tuần: đến khoa sản ngay, dù chưa thấy đau. Ra máu, rỉ ối, đau bụng, gò cứng hoặc bé ít đạp: đi ngay ở mọi tuổi thai. Đau dữ dội, ngất hoặc ra máu nhiều: gọi 115.',link:bv('nga-va-dap-bung-khi-mang-thai'),label:'Bị ngã phải làm gì'},
  self:{title:'Mẹ đang nghĩ đến việc làm hại mình hoặc em bé?',text:'Mẹ không có lỗi và có thể được giúp. Tìm sự giúp đỡ y tế ngay, nhờ người tin cậy ở bên cạnh. Nếu đang gặp nguy hiểm, gọi 115.',link:bv('tram-cam-sau-sinh'),label:'Đọc cách tìm hỗ trợ'},
  baby:{title:'Bé sơ sinh có dấu hiệu này: đưa đi khám ngay',text:'Bé sơ sinh sốt, lạnh bất thường, bỏ bú hoặc lừ đừ cần khám cấp cứu ngay, không chờ lịch hẹn. Tím môi, ngừng thở, khó thở rõ, co giật hoặc không đáp ứng: gọi 115.',link:bv('dau-hieu-nguy-hiem-so-sinh'),label:'Dấu hiệu nguy hiểm ở bé'},
- jaundice:{title:'Bé vàng da: khi nào đi khám ngay?',text:'Vàng da trong 24 giờ đầu, vàng tới lòng bàn tay hoặc bàn chân, bú kém, lừ đừ, khó đánh thức hoặc phân bạc màu: đi viện ngay.',link:bv('vang-da-so-sinh'),label:'Đọc về vàng da'},
+ jaundice:{title:'Bé vàng da: khi nào đi khám ngay?',text:'Vàng da trong 24 giờ đầu, vàng tới lòng bàn tay hoặc bàn chân, bú kém, lừ đừ, khó đánh thức hoặc phân bạc màu: đi viện ngay. Nếu chính mẹ đang mang thai hoặc mới sinh bị vàng da, mẹ cũng cần đến bệnh viện ngay.',link:bv('vang-da-so-sinh'),label:'Đọc về vàng da'},
+ liver:{title:'Mẹ bầu vàng da hoặc vàng mắt: đến bệnh viện ngay',text:'Đây có thể là dấu hiệu bệnh gan nặng khi mang thai, cần khám và xét nghiệm máu ngay. Đến bệnh viện có khoa sản và khoa cấp cứu, không chờ lịch hẹn. Mẹ mới sinh cũng vậy. Lơ mơ, lú lẫn, co giật, ngất hoặc chảy máu nhiều: gọi 115.',link:'./index.html#canh-bao',label:'Xem dấu hiệu cảnh báo'},
  move:{title:'Bé cử động ít hơn hoặc mất cử động: đi khám ngay',text:'Nếu mẹ đã cảm nhận thai máy mà bé cử động ít hơn, mất hoặc khác hẳn thường ngày: đến khoa sản của bệnh viện gần nhất ngay, không chờ đến hôm sau.',link:bv('thai-may'),label:'Đọc về thai máy'},
  bleed:{title:'Mẹ bầu ra máu: đi khám ngay',text:HOSPITAL+' Ra máu nhiều, đau bụng dữ dội, đau vai, choáng hoặc ngất: gọi 115.',link:bv('ra-mau'),label:'Ra máu phải làm gì'},
  postbleed:{title:'Ra máu sau sinh: khi nào đi viện ngay?',text:'Thấm đẫm từ một băng trong một giờ, cục máu lớn hơn quả trứng hoặc máu ra đột ngột nhiều: đến viện ngay. Chảy máu ồ ạt, choáng, ngất hoặc khó thở: gọi 115.',link:bv('san-dich-sau-sinh'),label:'Sản dịch thế nào là bình thường'},
@@ -186,12 +197,13 @@ export function alertFor(query){
  if(SELF_ACCENT.test(raw)||(!hasAccent(raw)&&(SELF.test(q)||q==='tu tu'||w('muon tu tu').test(q))))return ALERTS.self;
  if(fell(q,raw))return ALERTS.fall;
  if(notMoving(q,raw))return ALERTS.move;
- const inBelly=PREG.test(q)||w('thai').test(q);
- if(BABY.test(q)&&!inBelly&&!w('cho con bu|cho be bu').test(q)&&BABYSICK.test(q))return w('vang da').test(q)&&!w('bo bu|sot|li bi|lo do').test(q)?ALERTS.jaundice:ALERTS.baby;
- if(w('vang da').test(q)&&!inBelly&&!itchy(q,raw))return ALERTS.jaundice;
+ const yellow=motherYellow(q,raw);
+ if(!yellow&&BABY.test(q)&&!inBelly(q)&&!w('cho con bu|cho be bu').test(q)&&BABYSICK.test(q))return w('vang da').test(q)&&!w('bo bu|sot|li bi|lo do').test(q)?ALERTS.jaundice:ALERTS.baby;
+ if(!yellow&&w('vang da|vang mat').test(q)&&(!hasAccent(raw)||/vàng (?:da|mắt)/.test(raw)))return ALERTS.jaundice;
  if(BLEED.test(q)&&!BLEEDNOT.test(q)&&!MENO.test(q)&&!w('kinh').test(q))return POST.test(q)?ALERTS.postbleed:ALERTS.bleed;
  if(WATER.test(q)&&!w('hut|vat|sua|mat').test(q))return ALERTS.water;
  if(CHEST.test(q)&&!w('nghet mui').test(q))return ALERTS.chest;
+ if(yellow)return ALERTS.liver;
  if(HEAD.test(q)&&!w('du phong|phong ngua|sang loc').test(q))return ALERTS.head;
  if(PAIN.test(q)&&!w('kinh').test(q)&&!POST.test(q))return ALERTS.pain;
  if(FEVER.test(q)&&!w('sot ruot').test(q))return ALERTS.fever;

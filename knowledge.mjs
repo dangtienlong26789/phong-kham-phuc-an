@@ -1,7 +1,7 @@
 import {loadDue,readingFor,STORE_KEY} from './pregnancy-journey.mjs?v=4c';
 import {localToday} from './pregnancy-core.mjs';
 import {articleMatches,textScore,normalizeText} from './knowledge-core.mjs?v=32';
-import {pinnedUrls,alertFor,alertNode} from './search-intents.mjs?v=3';
+import {pinnedUrls,alertFor,alertNode} from './search-intents.mjs?v=4';
 const $=id=>document.getElementById(id);
 const all=[...document.querySelectorAll('.knowledge-article')].map(el=>({el,id:el.id,category:el.dataset.category,stages:el.dataset.stages.split(' '),title:el.querySelector('h2').textContent,summary:el.querySelector('p').textContent,search:el.dataset.search}));
 const controls=[...document.querySelectorAll('.knowledge-filter')];
