@@ -1,5 +1,6 @@
 import {SOURCES,STAGES,MILESTONES,WARNINGS} from './pregnancy-data.mjs';
 import {calculate,localToday,iso,formDate,trimester,milestoneStatus,windowDates} from './pregnancy-core.mjs';
+import {visitAction,reminderIcs} from './visit-reminder.mjs?v=1';
 import {readingFor,loadDue,saveDue,forgetDue} from './pregnancy-journey.mjs?v=4c';
 const $=id=>document.getElementById(id);
 const statusText={reference:'Mốc tham khảo',upcoming:'Sắp tới',current:'Trong khoảng tham khảo',past:'Đã qua khoảng',done:'Đã thực hiện'};
@@ -37,13 +38,21 @@ function renderDashboard(){
  let candidate=hasAge?MILESTONES.filter(m=>(previewAge!==null||!checked.has(m.id))&&m.end>=age).sort((a,b)=>a.start-b.start)[0]:null;
  if(result&&age>=280){$('next-title').textContent='Theo dõi cuối thai kỳ';$('next-desc').textContent='Nếu đã đến hoặc qua ngày dự sinh mà chưa có kế hoạch theo dõi, hãy liên hệ cơ sở sản khoa. Thai máy giảm cần đánh giá ngay.';}
  else if(candidate){$('next-title').textContent=candidate.title;$('next-desc').textContent=candidate.range+' · '+candidate.desc;}
- else{$('next-title').textContent='Lịch khám theo giai đoạn';$('next-desc').textContent=hasAge?'Xem lịch đã đánh dấu và tiếp tục theo dõi theo hẹn của bác sĩ.':'Xem lịch tham khảo từ lần khám đầu đến chuẩn bị sinh.';}
+ $('next-actions').innerHTML=candidate&&!(result&&age>=280)?visitButtons(candidate):'';
+ if(!candidate&&!(result&&age>=280)){$('next-title').textContent='Lịch khám theo giai đoạn';$('next-desc').textContent=hasAge?'Xem lịch đã đánh dấu và tiếp tục theo dõi theo hẹn của bác sĩ.':'Xem lịch tham khảo từ lần khám đầu đến chuẩn bị sinh.';}
 }
 function renderStage(){
  const age=getAge();if(age===null){$('stage-title').textContent='Khám phá các tuần thai';$('stage-note').textContent='Chọn tuần ở trên để hiện nội dung phù hợp.';$('stage-content').innerHTML='<article><h4>Em bé phát triển ra sao?</h4><p>Các giai đoạn thai kỳ đều có những thay đổi riêng. Bác sĩ sẽ giúp mẹ theo dõi sự phát triển của em bé.</p></article><article><h4>Mẹ cần làm gì?</h4><p>Khám đúng hẹn, trao đổi các thắc mắc, hiểu kết quả xét nghiệm và theo dõi dấu hiệu cảnh báo.</p></article>';return;}
  const week=Math.floor(age/7);const stage=STAGES.find(s=>week>=s.from&&week<=s.to);
  $('stage-title').textContent=stage.title;$('stage-note').textContent='Tuần '+week+' · Thông tin chung cho giai đoạn '+stage.from+'–'+stage.to+' tuần.';
  $('stage-content').innerHTML='<article><h4>Em bé đang phát triển</h4><p>'+stage.baby+'</p></article><article><h4>Cơ thể của mẹ</h4><p>'+stage.mother+'</p></article><article><h4>Việc mẹ nên làm</h4><ul>'+stage.tasks.map(t=>'<li>'+t+'</li>').join('')+'</ul></article><article><h4>Triệu chứng có thể gặp</h4><p>'+stage.common+'</p></article><article class="alert"><h4>Những dấu hiệu cần lưu ý</h4><p>'+stage.watch+' <a href="#canh-bao">Xem dấu hiệu cảnh báo</a>.</p></article>';
+}
+// Đang trong mốc (hoặc sắp tới trong vài ngày): đặt lịch. Còn xa: lưu lời nhắc vào lịch điện thoại.
+function visitButtons(m){
+ const action=visitAction(m,{age:result?result.age:null,dueDay:result?.dueDay??null,today:localToday(),done:checked.has(m.id)});
+ if(!action)return '';
+ if(action.type==='book')return '<p class="visit-actions"><a class="button primary" href="./phong-kham-phuc-an.html#dat-lich">Đặt lịch cho mốc này</a></p>';
+ return '<p class="visit-actions"><button type="button" class="button secondary" data-remind="'+m.id+'" data-day="'+action.day+'">Lưu lời nhắc ngày '+formDate(action.day)+'</button><span class="visit-status" role="status"></span></p>';
 }
 const milestoneReading={initial:'xet-nghiem-ban-dau',screen:'nipt','first-scan':'nipt',anatomy:'sieu-am-hinh-thai',gdm:'nghiem-phap-duong-huyet',growth:'hieu-sieu-am',birth:'ri-oi',term:'thai-may'};
 function renderTimeline(){
@@ -52,7 +61,7 @@ function renderTimeline(){
  const focused=document.activeElement?.id;
  $('timeline').innerHTML=MILESTONES.map(m=>{
   const status=milestoneStatus(m,age,previewAge===null&&checked.has(m.id));const dates=result&&m.id!=='initial'?windowDates(m,result.dueDay):null;
-  return '<article class="timeline-row '+status+'"><div><span class="range">'+m.range+'</span>'+(dates?'<span class="date-window">'+formDate(dates[0])+' – '+formDate(dates[1])+'</span>':'')+'<span class="timeline-status">'+statusText[status]+'</span></div><div class="timeline-copy"><h3>'+m.title+'</h3><p>'+m.desc+'</p><details data-detail="'+m.id+'" '+(expanded.has(m.id)?'open':'')+'><summary>Chuẩn bị và lưu ý</summary><p>'+m.action+'</p>'+(milestoneReading[m.id]?'<p><a href="./bai-viet/'+milestoneReading[m.id]+'.html">Đọc thêm trong cẩm nang</a></p>':'')+'<p class="source-mini">Nguồn: '+sourceLinks(m.sources)+'</p></details><label class="check-row" for="check-'+m.id+'"><input type="checkbox" id="check-'+m.id+'" data-check="'+m.id+'" '+(previewAge===null&&checked.has(m.id)?'checked':'')+(previewAge!==null?' disabled':'')+'> Đánh dấu đã thực hiện / đã trao đổi với bác sĩ</label></div></article>';
+  return '<article class="timeline-row '+status+'"><div><span class="range">'+m.range+'</span>'+(dates?'<span class="date-window">'+formDate(dates[0])+' – '+formDate(dates[1])+'</span>':'')+'<span class="timeline-status">'+statusText[status]+'</span></div><div class="timeline-copy"><h3>'+m.title+'</h3><p>'+m.desc+'</p>'+visitButtons(m)+'<details data-detail="'+m.id+'" '+(expanded.has(m.id)?'open':'')+'><summary>Chuẩn bị và lưu ý</summary><p>'+m.action+'</p>'+(milestoneReading[m.id]?'<p><a href="./bai-viet/'+milestoneReading[m.id]+'.html">Đọc thêm trong cẩm nang</a></p>':'')+'<p class="source-mini">Nguồn: '+sourceLinks(m.sources)+'</p></details><label class="check-row" for="check-'+m.id+'"><input type="checkbox" id="check-'+m.id+'" data-check="'+m.id+'" '+(previewAge===null&&checked.has(m.id)?'checked':'')+(previewAge!==null?' disabled':'')+'> Đánh dấu đã thực hiện / đã trao đổi với bác sĩ</label></div></article>';
  }).join('');
  $('timeline').querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)expanded.add(d.dataset.detail);else expanded.delete(d.dataset.detail);}));
  if(focused?.startsWith('check-'))$(focused)?.focus({preventScroll:true});
@@ -93,6 +102,13 @@ $('age-form').addEventListener('submit',ev=>{ev.preventDefault();const t=localTo
 });
 $('browse-week').addEventListener('change',ev=>{previewAge=ev.target.value===''?null:Number(ev.target.value)*7;result=previewAge===null?currentResult:null;showError('');render();});
 $('reset-age').addEventListener('click',()=>{if(loadDue(storage,localToday()).status==='saved'&&!confirm('Xóa ngày dự sinh dùng chung trên trình duyệt? Lịch sử sổ và ngày dự sinh lưu riêng trong sổ không bị xóa.'))return;formEdited=false;$('age-form').reset();$('visit').value=iso(localToday());$('browse-week').value='';checked.clear();expanded.clear();result=null;currentResult=null;previewAge=null;showMode();showError('');setRemember(true);render();});
+document.addEventListener('click',ev=>{
+ const button=ev.target.closest('[data-remind]');if(!button)return;
+ const url=URL.createObjectURL(new Blob([reminderIcs(Number(button.dataset.day),button.dataset.remind)],{type:'text/calendar;charset=utf-8'}));
+ const link=document.createElement('a');link.href=url;link.download='nhac-dat-lich-kham.ics';document.body.append(link);link.click();link.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),60000);
+ button.nextElementSibling.textContent='Mở tệp vừa tải để thêm vào lịch. Nếu không thấy tệp, mẹ mở trang bằng Safari hoặc Chrome.';
+});
 $('timeline').addEventListener('change',ev=>{const box=ev.target.closest('input[data-check]');if(!box||box.disabled)return;if(box.checked)checked.add(box.dataset.check);else checked.delete(box.dataset.check);renderDashboard();renderTimeline();});
 $('warnings').innerHTML=WARNINGS.map(m=>'<article class="warning-card"><span class="warning-icon">'+svg(m.icon)+'</span><div><h3>'+m.title+'</h3><p>'+m.desc+'</p></div></article>').join('');
 $('sources-list').innerHTML=Object.keys(SOURCES).map(key=>'<li>'+sourceLinks([key])+'</li>').join('');

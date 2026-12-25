@@ -64,3 +64,11 @@
  /* Đã nhớ ngày dự sinh: hiện tuổi thai trước, biểu mẫu sau. */
  #thai-ky[data-co-tuoi] .result-card{order:-1}
 }
+
+/* Đặt lịch hoặc lưu lời nhắc ngay tại mốc khám. */
+.visit-actions{margin:.7rem 0 .3rem}
+.visit-actions .button{min-height:46px}
+.next-card .visit-actions a.button{display:inline-flex;margin-top:0;color:#fff}
+.visit-status{display:block;font-size:.88rem;color:var(--muted);margin-top:.4rem}
+.visit-status:empty{display:none}
+@media(max-width:650px){.visit-actions .button{width:100%}}

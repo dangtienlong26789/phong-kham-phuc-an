@@ -1,0 +1,33 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {articles} from '../content/knowledge-data.mjs';
+import {inviteIds,isUrgentTopic,invite} from '../scripts/booking-invite.mjs';
+import {visitAction,reminderIcs} from '../dist/visit-reminder.mjs';
+import {MILESTONES} from '../dist/pregnancy-data.mjs';
+import {parseDate,iso} from '../dist/pregnancy-core.mjs';
+const read=f=>readFileSync(new URL('../dist/'+f,import.meta.url),'utf8');
+const ids=new Set(articles.map(a=>a.id));
+for(const id of inviteIds)assert.ok(ids.has(id),'Mã bài không có: '+id);
+for(const a of articles){
+ const box=read('bai-viet/'+a.id+'.html').match(/<aside class="article-booking">[\s\S]*?<\/aside>/g)||[];
+ if(a.cat==='so-sinh'){assert.equal(box.length,0,a.id);continue;}
+ assert.equal(box.length,1,a.id);assert.ok(box[0].includes('#dat-lich'),a.id);
+ // Mọi khung đều nhắc không chờ lịch hẹn; bài nguy hiểm để lời nhắc này ở tiêu đề.
+ assert.match(box[0],/không chờ lịch hẹn/i,a.id);
+ if(isUrgentTopic(a.id))assert.match(box[0],/<h2>Không chờ lịch hẹn/,a.id);
+ else assert.ok(box[0].includes('<h2>'+invite(a).title+'</h2>'),a.id);
+}
+const today=parseDate('2026-12-25');
+for(let age=0;age<=300;age++)for(const m of MILESTONES){
+ const dueDay=today+280-age,a=visitAction(m,{age,dueDay,today});
+ if(age>=280||age>m.end)assert.equal(a,null);
+ else if(a.type==='remind'){assert.ok(a.day>today);assert.equal(a.day,dueDay-280+m.start-5);}
+ else assert.ok(m.start-age<=5);
+ assert.equal(visitAction(m,{age,dueDay,today,done:true}),null);
+}
+assert.equal(visitAction(MILESTONES[3],{age:100,today}),null);
+const ics=reminderIcs(today,'anatomy');
+assert.ok(ics.includes('DTSTART:20261225T080000')&&iso(today)==='2026-12-25');
+assert.doesNotMatch(ics,/tuần|thai/i);
+for(const line of ics.split('\r\n'))assert.ok(Buffer.byteLength(line)<=75,line);
+console.log('PASS: lời mời đặt lịch theo bài, bài nguy hiểm không mời, nhắc lịch đúng ngày.');

@@ -1,0 +1,48 @@
+// Lời mời đặt lịch cuối bài, viết theo chủ đề. Bài về dấu hiệu nguy hiểm không có lời mời:
+// khung ở đó chỉ nhắc mẹ đi viện ngay, không chờ lịch hẹn.
+const urgentTopics=new Set(['ra-mau','ri-oi','thai-may','sinh-non','tien-san-giat','vang-da-khi-mang-thai','thai-ngoai-tu-cung','vo-oi-non-pprom','mach-mau-tien-dao','kho-tho-khi-mang-thai','nga-va-dap-bung-khi-mang-thai','sot-xuat-huyet-thai-ky','ngo-doc-thuc-pham','cum-va-sot-thai-ky','huyet-khoi-thai-ky','khi-nao-vao-vien-sinh','phan-biet-be-truon-con-go','dau-dau-tang-huyet-ap-sau-sinh','sot-sau-sinh','bi-tieu-sau-sinh','tram-cam-sau-sinh','hoi-chung-qua-kich-buong-trung','phu-thai','ra-mau-sau-man-kinh','doppler-thai-nhi-bat-thuong','thai-chua-ro-vi-tri','thuy-dau-thai-ky','truyen-mau-song-thai-ttts','song-thai-taps','mot-thai-luu-song-thai','dau-dau-khi-mang-thai']);
+const phieu='Mang theo phiếu siêu âm và kết quả đã có để bác sĩ đối chiếu.';
+const thuoc='Mang theo đơn thuốc và kết quả khám gần đây.';
+// Lời mời riêng cho từng bài.
+const byId={};
+const set=(ids,title,text)=>ids.split(' ').forEach(id=>{byId[id]={title,text};});
+set('ngoi-mong ngoi-ngang','Kiểm tra lại ngôi thai cùng bác sĩ Long',phieu);
+set('sieu-am-hinh-thai sieu-am-binh-thuong-van-co-di-tat sieu-am-tim-thai-chuyen-sau','Đặt lịch siêu âm và tư vấn hình thái thai',phieu);
+set('nipt so-sanh-xet-nghiem-di-truyen-thai choc-oi sinh-thiet-gai-rau nipt-thap-sieu-am-bat-thuong do-mo-da-gay-tang','Hỏi bác sĩ về lựa chọn sàng lọc phù hợp',phieu);
+set('hieu-sieu-am sai-so-can-nang-thai thai-nho vong-dau-vong-bung-thai vong-dau-thai-nho vong-dau-thai-lon xuong-dui-ngan','Kiểm tra sự phát triển của bé',phieu);
+set('nghiem-phap-duong-huyet dai-thao-duong dai-thao-duong-thai-ky-ngay-tet','Trao đổi về đường huyết thai kỳ','Mang theo kết quả xét nghiệm và nhật ký đường huyết nếu có.');
+set('xet-nghiem-ban-dau thu-thai-hai-vach beta-hcg nghen','Đặt lịch khám thai lần đầu','Mang theo kết quả que thử, xét nghiệm và danh sách thuốc đang dùng.');
+set('danh-gia-sinh-thuong-hay-mo sinh-thuong-sau-mo-lay-thai-vbac thai-qua-ngay-du-sinh loc-oi','Trao đổi về kế hoạch sinh',phieu);
+set('mang-thai-lai-sau-say-thai say-thai-thai-luu-lien-tiep','Trao đổi với bác sĩ khi mẹ sẵn sàng','Mang theo hồ sơ những lần mang thai trước, nếu có.');
+set('sang-loc-ung-thu-vu phat-hien-khoi-o-vu','Trao đổi với bác sĩ về việc khám và tầm soát',thuoc);
+set('hoi-chung-ong-co-tay tuyen-giap-thai-ky hen-phe-quan-thai-ky trao-nguoc-da-day','Hỏi bác sĩ về triệu chứng của mẹ',thuoc);
+set('tach-co-thang-bung-sau-sinh cham-soc-sau-sinh-mo cham-soc-sau-sinh-thuong','Đặt lịch khám lại sau sinh','Mang theo giấy ra viện và đơn thuốc đang dùng.');
+const byCat={
+ 'hau-san':['Đặt lịch khám sau sinh','Mang theo giấy ra viện và đơn thuốc đang dùng.'],
+ 'tranh-thai':['Chọn biện pháp tránh thai phù hợp','Bác sĩ tư vấn theo sức khỏe và kế hoạch sinh con của chị.'],
+ 'tien-hon-nhan':['Khám và tư vấn trước khi mang thai','Hai vợ chồng nên đi cùng nhau, mang theo hồ sơ bệnh nền nếu có.'],
+ 'phu-khoa':['Đặt lịch khám phụ khoa','Mang theo kết quả khám và đơn thuốc gần đây.'],
+ 'hiem-muon':['Tư vấn hiếm muộn cho hai vợ chồng','Mang theo kết quả xét nghiệm và hồ sơ điều trị của cả hai.'],
+ 'dinh-duong':['Hỏi bác sĩ trong lần khám thai tới','Ghi sẵn câu hỏi về ăn uống, cân nặng và thuốc đang dùng.'],
+ 'vi-chat':['Hỏi bác sĩ về vi chất phù hợp','Mang theo các loại thuốc, vitamin mẹ đang uống.'],
+ 'tiem-chung':['Hỏi bác sĩ về lịch tiêm phù hợp','Mang theo sổ tiêm chủng nếu có.'],
+ 'xet-nghiem':['Nhờ bác sĩ xem lại kết quả cho mẹ',phieu],
+ 'hoi-dap':['Đặt lịch khám thai tại Phúc An','Ghi sẵn triệu chứng và câu hỏi mẹ muốn trao đổi.'],
+ 'benh-ly':['Khám và lên kế hoạch theo dõi thai kỳ',thuoc],
+ 'chuyen-da':['Khám cuối thai kỳ, chuẩn bị ngày sinh',phieu],
+ 'sua-me':['Đặt lịch khám sau sinh cho mẹ','Nếu bé có dấu hiệu bất thường, đến cơ sở Nhi/Sơ sinh ngay, không chờ lịch hẹn sản khoa.']
+};
+export const isUrgentTopic=id=>urgentTopics.has(id);
+export function invite(article){
+ if(isUrgentTopic(article.id))return null;
+ const own=byId[article.id];if(own)return own;
+ const [title,text]=byCat[article.cat]||['Đặt lịch tại Phòng khám Phúc An','Chọn khung giờ phù hợp hoặc nhắn Zalo để được hỗ trợ.'];
+ return {title,text};
+}
+export function bookingBox(article){
+ const actions='<div class="hero-actions"><a class="button primary booking-cta" href="../phong-kham-phuc-an.html#dat-lich">Đặt lịch khám</a><a class="button secondary" href="https://zalo.me/0942396669" target="_blank" rel="noopener noreferrer">Nhắn Zalo</a></div>';
+ const x=invite(article);
+ if(!x)return '<aside class="article-booking"><div><p class="kicker">Chỉ dành cho khám thường quy</p><h2>Không chờ lịch hẹn khi có dấu hiệu cấp cứu</h2><p>Có dấu hiệu nguy hiểm: đến cơ sở y tế ngay. Khi đã ổn định, mẹ có thể đặt lịch khám lại.</p></div>'+actions+'</aside>';
+ return '<aside class="article-booking"><div><p class="kicker">Khám tại Phúc An</p><h2>'+x.title+'</h2><p>'+x.text+'</p><p class="booking-hours"><span>293 Quang Trung, Hà Đông</span> <span>Thứ 2 – Thứ 6: 17:00 – 20:00</span> <span>Thứ 7 – Chủ nhật: 07:00 – 12:00</span></p></div>'+actions+'<p class="booking-safety">Có dấu hiệu nguy hiểm: đi viện ngay, không chờ lịch hẹn.</p></aside>';
+}
+export const inviteIds=[...urgentTopics,...Object.keys(byId)];
