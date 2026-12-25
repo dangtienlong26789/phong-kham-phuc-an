@@ -59,3 +59,6 @@ assert.ok(!birthPage.includes('2.582.000')&&!birthPage.includes('3.032.000'));
 assert.ok(birthPage.includes('lấy số chờ')&&birthPage.includes('có nhân viên từ 6h30')&&!birthPage.includes('Đến từ 7h sáng'));
 // Trang hồ sơ sinh: giờ đến buổi chiều nằm trước nút đặt lịch đầu tiên.
 assert.ok(birthPage.indexOf('Đến từ 16h30, trước 17h30')>0&&birthPage.indexOf('Đến từ 16h30, trước 17h30')<birthPage.indexOf('Đặt lịch khám làm hồ sơ sinh'));
+assert.ok(birthPage.includes('sổ hộ khẩu có công chứng')&&birthPage.includes('Giấy chuyển viện'));
+const glucosePage=read('dich-vu/nghiem-phap-duong-huyet.html');
+assert.ok(glucosePage.includes('Có nhân viên từ 6h30')&&!glucosePage.includes('7h sáng'));
