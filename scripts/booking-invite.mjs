@@ -47,9 +47,12 @@ export const serviceOf=article=>{
  if(['chuan-bi-do-di-sinh-ha-noi','chi-phi-di-sinh-ha-noi','lien-cau-nhom-b-gbs'].includes(article.id))return 'lam-ho-so-sinh';
  if(ultrasoundIds.has(article.id))return 'sieu-am-san-phu-khoa';
  if(article.cat==='xet-nghiem')return labIds.has(article.id)?'kham-va-theo-doi-thai':'sieu-am-san-phu-khoa';
+ // Bài về vú không dẫn sang trang khám phụ khoa vì trang này không nói về khám vú.
+ if(article.cat==='phu-khoa')return ['sang-loc-ung-thu-vu','phat-hien-khoi-o-vu','brca-nguy-co-ung-thu-di-truyen'].includes(article.id)?null:'kham-phu-khoa';
  return serviceByCat[article.cat]||null;
 };
 const serviceLink={
+ 'kham-phu-khoa':'Khám phụ khoa tại Phúc An: giá và cách chuẩn bị',
  'lam-ho-so-sinh':'Làm hồ sơ sinh tại Phúc An',
  'kham-va-theo-doi-thai':'Khám thai tại Phúc An gồm những gì',
  'sieu-am-san-phu-khoa':'Siêu âm tại Phúc An gồm những gì',

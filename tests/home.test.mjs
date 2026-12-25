@@ -24,7 +24,7 @@ for(const id of ['thai-ky','lich-kham','thai-may'])assert.ok(new RegExp('<sectio
 assert.ok(!/<section (?=[^>]*id="canh-bao")(?=[^>]*home-fold)/.test(html),'Dấu hiệu cảnh báo luôn hiện sẵn');
 // Khối dịch vụ: sáu ô, liên kết có thật, giá khớp bảng giá phòng khám.
 const tiles=[...html.match(/<ul class="service-tiles">[\s\S]*?<\/ul>/)[0].matchAll(/<a href="([^"#]+)(?:#([^"]+))?"><strong>[^<]+<\/strong><span>([^<]+)<\/span>/g)];
-assert.equal(tiles.length,6);
+assert.equal(tiles.length,8);
 const clinic=read('phong-kham-phuc-an.html');
 for(const [,href,id,note] of tiles){assert.ok(existsSync(new URL(href,dist)),href);if(id)assert.ok(read(href).includes('id="'+id+'"'),id);if(note.includes('đồng'))assert.ok(clinic.includes(note.replace(/^Từ /,'')),note);}
 console.log('PASS: trang chủ rút gọn.');

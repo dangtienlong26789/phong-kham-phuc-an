@@ -12,7 +12,7 @@ assert.equal(rankResults(records.map(r=>({...r,url:'./bai-viet/'+r.url+'.html'})
 assert.equal(rankResults(records,'zzzzzzzzzz').length,0);
 assert.equal(rankResults(records,'   ').length,0);
 assert.ok(excerpt({text:'Chuẩn bị đồ đi sinh cho mẹ và bé'},'do di sinh').includes('đồ đi sinh'));
-for(const file of readdirSync(new URL('../dist/',import.meta.url)).filter(x=>x.endsWith('.html'))){
+for(const file of readdirSync(new URL('../dist/',import.meta.url)).filter(x=>x.endsWith('.html')&&!/^google[0-9a-f]+\.html$/.test(x))){
  const s=readFileSync(new URL('../dist/'+file,import.meta.url),'utf8');
  assert.equal((s.match(/class="site-search shell"/g)||[]).length,1,file);
  assert.ok(s.includes('action="./tim-kiem.html"'),file);

@@ -28,7 +28,12 @@ for(const a of articles){
  const box=read('bai-viet/'+a.id+'.html').match(/<aside class="article-booking">[\s\S]*?<\/aside>/)[0],s=box.match(/\.\.\/dich-vu\/([a-z-]+)\.html/)?.[1]||null;
  assert.equal(s,isUrgentTopic(a.id)?null:serviceOf(a),a.id);if(s)linked.add(s);
 }
-assert.equal(linked.size,8);
+assert.equal(linked.size,9);
+// Trang khám phụ khoa: đủ giá phụ khoa, cảnh báo riêng, không gọi nhầm sang bài khám vú.
+const gynPage=read('dich-vu/kham-phu-khoa.html'),gynMain=gynPage.slice(gynPage.indexOf('<main'),gynPage.indexOf('</main>'));
+for(const p of ['100.000','200.000','1.030.000','1.300.000','150.000'])assert.ok(gynMain.includes(p+' đồng'),p);
+assert.ok(!/thai máy/i.test(gynMain)&&!/\bmẹ\b/i.test(gynMain)&&gynMain.includes('gọi 115'));
+for(const id of ['sang-loc-ung-thu-vu','phat-hien-khoi-o-vu'])assert.ok(!read('bai-viet/'+id+'.html').includes('dich-vu/kham-phu-khoa'),id);
 const today=parseDate('2026-12-25');
 for(let age=0;age<=300;age++)for(const m of MILESTONES){
  const dueDay=today+280-age,a=visitAction(m,{age,dueDay,today});

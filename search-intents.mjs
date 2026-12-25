@@ -113,7 +113,7 @@ const INTENTS=[
  [w('de mo lan 2|mo de lan 2|mo lan 2|sinh lan 2|co seo mo|vet mo cu'),['sinh-thuong-sau-mo-lay-thai-vbac','mang-thai-lai-sau-mo-lay-thai']],
  [w('kinh nguyet khong deu|kinh khong deu|roi loan kinh nguyet'),['cham-kinh-mat-kinh-que-thu-am-tinh','rong-kinh-ra-mau-bat-thuong','buong-trung-da-nang-va-hiem-muon']],
  [q=>w('tet').test(q)&&w('an|mon|banh chung').test(q),['an-tet-khi-mang-thai']],
- [w('phu khoa|kham phu khoa'),['./phong-kham-phuc-an.html','khi-hu-ngua-am-dao']],
+ [w('phu khoa|kham phu khoa'),['./dich-vu/kham-phu-khoa.html','khi-hu-ngua-am-dao']],
  [/^(?:me |ba |co |dang )?(?:bau|mang thai|co thai|co bau|thai ky)$/,['./index.html#lich-kham','thu-thai-hai-vach','an-uong']],
  [w('dap nhieu|may nhieu|be dap|con dap|thai dap|thai may|cu dong thai'),['thai-may','./dem-cu-dong-thai.html']],
  [w('vo ke hoach|lo quan he'),['tranh-thai-khan-cap']],

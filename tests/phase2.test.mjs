@@ -6,7 +6,7 @@ const dist=new URL('../dist/',import.meta.url);
 const read=path=>readFileSync(new URL(path,dist),'utf8');
 assert.equal(readdirSync(new URL('bai-viet/',dist)).filter(x=>x.endsWith('.html')).length,articles.length);
 assert.equal(readdirSync(new URL('chu-de/',dist)).filter(x=>x.endsWith('.html')).length,categories.length);
-assert.equal(readdirSync(new URL('dich-vu/',dist)).filter(x=>x.endsWith('.html')).length,8);
+assert.equal(readdirSync(new URL('dich-vu/',dist)).filter(x=>x.endsWith('.html')).length,9);
 for(const a of articles){
  const path='bai-viet/'+a.id+'.html';assert.ok(existsSync(new URL(path,dist)),path);
  const html=read(path);
@@ -42,7 +42,7 @@ assert.equal((topicSection.match(/href="\.\/chu-de\//g)||[]).length,categories.l
 for(const c of categories)assert.ok(topicSection.includes('href="./chu-de/'+c.id+'.html"'),c.id);
 const clinic=read('phong-kham-phuc-an.html');
 assert.ok(clinic.includes('id="dich-vu"'));
-assert.equal((clinic.match(/<a class="card" href="\.\/dich-vu\//g)||[]).length,8);
+assert.equal((clinic.match(/<a class="card" href="\.\/dich-vu\//g)||[]).length,9);
 const clinicCss=read('clinic.css');
 assert.match(clinicCss,/\.service-links\{display:grid;grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
 assert.match(clinicCss,/@media\(max-width:620px\)\{[^}]*\.service-links\{grid-template-columns:1fr\}/);

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync,readdirSync,existsSync} from 'node:fs';
 const base=new URL('../dist/',import.meta.url);
-for(const file of readdirSync(base,{recursive:true}).filter(x=>x.endsWith('.html'))){
+for(const file of readdirSync(base,{recursive:true}).filter(x=>x.endsWith('.html')&&!/^(google[0-9a-f]+\.html$|content\/)/.test(x))){
  const page=new URL(file,base),s=readFileSync(page,'utf8');
  for(const token of ['class="care-bar"','class="policy-links shell"','data-reader ','class="site-search shell"'])assert.equal(s.split(token).length,2,file+' '+token);
  for(const [,value] of s.matchAll(/(?:href|action|src)="([^"]+)"/g)){

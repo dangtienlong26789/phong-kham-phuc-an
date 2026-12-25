@@ -12,7 +12,7 @@ Website chính thức: https://dangtienlong.vn (GitHub Pages, tên miền khai b
 - Câu hỏi bác sĩ riêng cho từng bài: `content/doctor-questions.mjs`; bảng tra nhanh cho bài cũ: `content/quick-tables.mjs`.
 - Cụm bài Tết: ba bài trong `content/tet.mjs` và trang tổng hợp `tet.html` (cập nhật ngày nghỉ trong `scripts/tet-page.mjs` mỗi năm).
 - Cụm bài mùa đông: ba bài trong `content/winter.mjs` và trang tổng hợp `mua-dong.html`.
-- Tám trang dịch vụ (`dich-vu/`): nội dung nằm trong `content/service-pages.mjs`; giá nằm trong `content/prices.mjs`. Khối dịch vụ trên trang chủ sinh từ `scripts/home-services.mjs`; bài viết nào dẫn sang dịch vụ nào nằm trong `scripts/booking-invite.mjs`.
+- Chín trang dịch vụ (`dich-vu/`): nội dung nằm trong `content/service-pages.mjs`; giá nằm trong `content/prices.mjs`. Khối dịch vụ trên trang chủ sinh từ `scripts/home-services.mjs`; bài viết nào dẫn sang dịch vụ nào nằm trong `scripts/booking-invite.mjs`.
 - Các ảnh gửi bệnh nhân (`images/gui-benh-nhan/`): báo giá chung, gói NIPT, hướng dẫn tiểu đường thai kỳ, hồ sơ sinh; thêm lịch khám bản vuông và bản A4 để in. Khi đổi giá hoặc nội dung, chạy lại `node scripts/anh-gui-benh-nhan.mjs` (cách chuẩn bị ghi ở đầu tệp).
 
 Đường dẫn nội bộ đều tương đối; riêng `404.html` dùng `<base href="/">` vì có thể hiện ở mọi địa chỉ. Dữ liệu sức khỏe chỉ được xử lý trong trình duyệt; tùy chọn lưu cục bộ không đồng bộ giữa thiết bị hoặc địa chỉ website. Trang web chỉ cung cấp thông tin tham khảo, không thay thế thăm khám.
