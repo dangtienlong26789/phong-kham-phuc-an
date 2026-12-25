@@ -51,7 +51,7 @@ function renderStage(){
 function visitButtons(m){
  const action=visitAction(m,{age:result?result.age:null,dueDay:result?.dueDay??null,today:localToday(),done:checked.has(m.id)});
  if(!action)return '';
- if(action.type==='book')return '<p class="visit-actions"><a class="button primary" href="./phong-kham-phuc-an.html#dat-lich">Đặt lịch cho mốc này</a></p>';
+ if(action.type==='book')return '<p class="visit-actions"><a class="button primary" href="./phong-kham-phuc-an.html#dat-lich">Đặt lịch cho mốc này</a>'+(m.id==='gdm'?'<span class="visit-status">Tại Phúc An: chọn giờ trước 9h sáng thứ 7 hoặc Chủ nhật, nhịn ăn từ 21h hôm trước. <a href="./dich-vu/nghiem-phap-duong-huyet.html">Xem hướng dẫn</a></span>':'')+'</p>';
  return '<p class="visit-actions"><button type="button" class="button secondary" data-remind="'+m.id+'" data-day="'+action.day+'">Lưu lời nhắc ngày '+formDate(action.day)+'</button><span class="visit-status" role="status"></span></p>';
 }
 const milestoneReading={initial:'xet-nghiem-ban-dau',screen:'nipt','first-scan':'nipt',anatomy:'sieu-am-hinh-thai',gdm:'nghiem-phap-duong-huyet',growth:'hieu-sieu-am',birth:'ri-oi',term:'thai-may'};
