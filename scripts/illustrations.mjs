@@ -52,18 +52,34 @@ export const illustrations={
    ['vien-goi-115','Xe cấp cứu có số 115.','<strong>Gọi 115</strong> nếu mẹ co giật, ngất, bé sắp ra hoặc mẹ không thể đi lại an toàn.']]},
   {heading:'Cơn gò thế nào thì nên liên hệ nơi dự sinh?',panels:[
    ['go-chuyen-da','Bụng căng cứng từng đợt rồi giãn. Biểu đồ theo thời gian: các cơn cao dần, dài dần và gần nhau dần.','<strong>Cơn gò mạnh dần, dài dần và đều hơn:</strong> liên hệ nơi dự sinh. Nhà xa, từng sinh nhanh, có sẹo mổ cũ hoặc thai nguy cơ cao: gọi ngay khi cơn gò bắt đầu đều.']],
-   note:'Chưa đủ 37 tuần mà có gò đều, nặng vùng chậu hoặc đau kiểu hành kinh: đi khám ngay, không tự chờ ở nhà.'}]
+   note:'Chưa đủ 37 tuần mà có gò đều, nặng vùng chậu hoặc đau kiểu hành kinh: đi khám ngay, không tự chờ ở nhà.'}],
+ 'dau-hieu-nguy-hiem-so-sinh':[
+  {afterWarning:true,small:true,title:'Gọi <a class="goi-115" href="tel:115">115</a> ngay khi bé có một trong các dấu hiệu này',panels:[
+   ['be-tim-moi','Mặt bé tái, môi và quanh miệng tím.','<strong>Tím môi</strong> hoặc tím lưỡi.'],
+   ['be-ngung-tho','Bé nằm im, mắt nhắm, hơi thở bị gạch bỏ.','<strong>Ngừng thở</strong>, hoặc gọi và chạm vào mà bé không đáp ứng.'],
+   ['be-lom-nguc','Ngực bé lõm rõ giữa các xương sườn và dưới ức khi thở.','<strong>Khó thở rõ:</strong> ngực lõm khi thở, thở rên.'],
+   ['be-co-giat','Tay chân bé giật liên tục, mặt nhăn.','<strong>Co giật.</strong>']]},
+  {afterWarning:true,small:true,title:'Đưa bé đi cấp cứu ngay, không chờ lịch hẹn',panels:[
+   ['be-sot-lanh','Hai nhiệt kế: một chỉ từ 38°C trở lên, một chỉ nhiệt độ thấp.','<strong>Sốt từ 38°C</strong> hoặc <strong>lạnh bất thường</strong>, kể cả bé vẫn bú.'],
+   ['be-bo-bu','Bé ngậm miệng, không chịu bú bình.','<strong>Bỏ bú</strong> hoặc bú rất yếu.'],
+   ['be-lu-du','Bé mềm nhũn trên tay người lớn, tay chân buông thõng.','<strong>Lừ đừ</strong>, mềm nhũn, khó đánh thức.'],
+   ['be-vang-da','Da bé vàng toàn thân, cả lòng bàn tay và bàn chân.','<strong>Vàng da</strong> trong 24 giờ đầu, hoặc vàng đến lòng bàn tay, bàn chân.'],
+   ['be-non-xanh','Bé nôn ra dịch màu xanh.','<strong>Nôn ra dịch xanh</strong>, bụng chướng hoặc có máu trong phân.'],
+   ['be-ron-do','Vùng da quanh rốn đỏ lan rộng và có mủ.','<strong>Rốn đỏ lan</strong>, hoặc có mủ kèm bé mệt.']],
+   note:'Trẻ sơ sinh có thể bệnh nặng dù chưa sốt. Thấy bé khác thường rõ, đưa bé đi khám ngay.'}]
 };
 export function addIllustration(html,id){
- for(const item of [illustrations[id]||[]].flat())html=place(html,id,item);
+ const items=[illustrations[id]||[]].flat(),lead=items.filter(x=>x.afterWarning);
+ if(lead.length)html=afterWarning(html,id,lead);
+ for(const item of items)if(!item.afterWarning)html=place(html,id,item);
  return html;
 }
+function afterWarning(html,id,items){
+ const from=html.indexOf('<aside id="di-kham"'),to=html.indexOf('</aside>',from)+8;
+ if(from<0||to<8)throw Error('Không tìm thấy khung cảnh báo trong bài '+id);
+ return html.slice(0,to)+items.map(figures).join('')+html.slice(to);
+}
 function place(html,id,item){
- if(item.afterWarning){
-  const from=html.indexOf('<aside id="di-kham"'),to=html.indexOf('</aside>',from)+8;
-  if(from<0||to<8)throw Error('Không tìm thấy khung cảnh báo trong bài '+id);
-  return html.slice(0,to)+figures(item)+html.slice(to);
- }
  // Khung “đọc nhanh” có thể trùng tên với mục h3, nên chỉ tìm h2 khi hình đứng ngay dưới tiêu đề mục lớn.
  const tag=item.first?'h2':'h3';
  const at=html.search(new RegExp('<'+tag+'[^>]*>'+item.heading.replace(/[?.()]/g,'\\$&')+'</'+tag+'>'));
@@ -75,5 +91,5 @@ function place(html,id,item){
  return html.slice(0,end)+figures(item)+html.slice(end);
 }
 function figures(item){
- return (item.title?'<p class="minh-hoa-tieu-de"><strong>'+item.title+'</strong></p>':'')+'<div class="minh-hoa'+(item.small?' hai-cot':({1:' mot-hinh',3:' ba-hinh'})[item.panels.length]||'')+'">'+item.panels.map(([file,alt,caption])=>'<figure><img src="../images/minh-hoa/'+file+'.svg" alt="'+alt+'" width="320" height="210" loading="lazy"><figcaption>'+caption+'</figcaption></figure>').join('')+'</div>'+(item.note?'<p><strong>'+item.note+'</strong></p>':'');
+ return (item.title?'<p class="minh-hoa-tieu-de"><strong>'+item.title+'</strong></p>':'')+'<div class="minh-hoa'+(item.small?' hai-cot':({1:' mot-hinh',3:' ba-hinh'})[item.panels.length]||'')+'">'+item.panels.map(([file,alt,caption])=>'<figure><img src="../images/minh-hoa/'+file+'.svg" alt="'+alt+'" width="320" height="210" loading="lazy"><figcaption>'+caption+'</figcaption></figure>').join('')+'</div>'+(item.note?'<p class="minh-hoa-luu-y"><strong>'+item.note+'</strong></p>':'');
 }

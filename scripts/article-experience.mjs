@@ -62,5 +62,5 @@ export function improveArticle(html,file){
  const category='<p class="article-category-more"><a href="../chu-de/'+esc(a.cat)+'.html">Xem thêm bài trong chuyên đề</a></p>';
  html=html.replace(relatedEnd,relatedEnd.replace('</section>',category+'</section>'));
  html=html.replace(/<(aside|section)\b[^>]*id="di-kham"[\s\S]*?<\/\1>/,callable115);
- return html.replace('</head>',textSizeHead+'<link rel="stylesheet" href="../article-experience.css?v=7"></head>').replace('</body>','<script type="module" src="../article-experience.mjs?v=2"></script></body>');
+ return html.replace('</head>',textSizeHead+'<link rel="stylesheet" href="../article-experience.css?v=8"></head>').replace('</body>','<script type="module" src="../article-experience.mjs?v=2"></script></body>');
 }

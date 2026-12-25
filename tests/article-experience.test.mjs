@@ -13,7 +13,7 @@ for(const a of articles){
  assert.equal((s.match(/data-save data-article-id="/g)||[]).length,1);
  assert.equal((s.match(/const bookmarkKey=/g)||[]).length,1);
  {const box=s.match(/<(aside|section)\b[^>]*id="di-kham"[\s\S]*?<\/\1>/)[0];assert.ok(!/(?<!\d)115(?!\d)/.test(box.replace(/<a href="tel:115"[^>]*>[\s\S]*?<\/a>/g,'').replace(/<[^>]+>/g,'')),'115 trong khung cảnh báo phải bấm gọi được');}
- assert.ok(s.includes('article-experience.css?v=7')&&s.includes('article-experience.mjs?v=2'));
+ assert.ok(s.includes('article-experience.css?v=8')&&s.includes('article-experience.mjs?v=2'));
  if(s.includes('class="pilot article-standard"')){
   upgraded++;
   assert.ok(s.includes('id="doc-day-du"'));
