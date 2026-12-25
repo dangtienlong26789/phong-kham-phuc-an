@@ -9,4 +9,4 @@ for(const a of safetyArticles){
  assert.ok(a.attention.includes('115')&&html.includes('datetime="'+a.sourceDate.split('/').reverse().join('-')+'"'));
  assert.ok(read('sitemap.xml').includes('/bai-viet/'+a.id)&&read('chu-de/'+a.cat+'.html').includes(a.id));
 }
-console.log('PASS: bài té ngã, bài vàng da khi mang thai.');
+console.log('PASS: bài té ngã, vàng da, tăng cân khi mang thai.');

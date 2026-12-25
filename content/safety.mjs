@@ -1,4 +1,4 @@
-// Các bài về tình huống cần đi viện ngay: té ngã, vàng da. Dùng chung khuôn với cụm mùa đông (content/winter.mjs).
+// Các bài về tình huống cần đi viện ngay (té ngã, vàng da) và bài tăng cân thai kỳ. Dùng chung khuôn với cụm mùa đông (content/winter.mjs).
 import {seasonal} from './winter.mjs';
 const s=(title,url)=>({title,url});
 export const safetySources={
@@ -16,7 +16,14 @@ export const safetySources={
  yellowHELLPMed:s('MedlinePlus · HELLP syndrome','https://medlineplus.gov/ency/article/000890.htm'),
  yellowHepE:s('WHO · Hepatitis E','https://www.who.int/news-room/fact-sheets/detail/hepatitis-e'),
  yellowACG:s('ACG · Liver disease and pregnancy','https://www.guidelinecentral.com/guideline/13267/'),
- yellowCarotene:s('DermNet · Carotenoderma','https://dermnetnz.org/topics/carotenoderma')
+ yellowCarotene:s('DermNet · Carotenoderma','https://dermnetnz.org/topics/carotenoderma'),
+ gainVN:s('Bệnh viện Nguyễn Tri Phương · Hướng dẫn quốc gia về dinh dưỡng cho phụ nữ có thai (Bộ Y tế 2017), phần 2','https://bvnguyentriphuong.com.vn/san-phu-khoa/huong-dan-quoc-gia-ve-dinh-duong-cho-phu-nu-co-thai-va-ba-me-cho-con-bu-phan-2'),
+ gainCDC:s('CDC · Weight gain during pregnancy','https://www.cdc.gov/maternal-infant-health/pregnancy-weight/index.html'),
+ gainMSD:s('MSD Manual · Guidelines for weight gain during pregnancy','https://www.msdmanuals.com/professional/multimedia/table/guidelines-for-weight-gain-during-pregnancy'),
+ gainMayo:s('Mayo Clinic · Pregnancy weight gain: What’s healthy?','https://www.mayoclinic.org/health/pregnancy-weight-gain/pr00111'),
+ gainObesity:s('AAFP · Obesity in pregnancy (tóm tắt khuyến cáo ACOG)','https://www.aafp.org/pubs/afp/issues/2013/0501/p606.html'),
+ gainAsian:s('Nghiên cứu Đông Nam Á · Áp dụng mức tăng cân IOM và ngưỡng BMI châu Á','https://pmc.ncbi.nlm.nih.gov/articles/PMC11703048/'),
+ gainPre:s('Kaiser Permanente · Preeclampsia','https://healthy.kaiserpermanente.org/health-wellness/health-encyclopedia/he.preeclampsia.hw2834')
 };
 const F=seasonal(safetySources,{batch:'safety1',stages:['q1','q2','q3']});
 export const safetyArticles=[
@@ -81,5 +88,35 @@ export const safetyArticles=[
   questions:[['Vàng da nhưng không đau, không mệt, đợi sáng mai được không?','Không nên đợi. Lúc đầu mẹ có thể vẫn thấy khỏe, trong khi xét nghiệm máu đã bất thường.'],['Sau khi sinh, gan có hồi phục không?','Với gan nhiễm mỡ cấp và HELLP, gan thường bắt đầu hồi phục sau khi sinh. Mẹ vẫn cần nằm viện theo dõi và tái khám đúng hẹn.'],['Lần mang thai sau có bị lại không?','Có thể, tùy nguyên nhân. Mẹ nên khám trước khi mang thai lại và mang theo giấy ra viện.'],['Mẹ vàng da thì bé có bị vàng da không?','Vàng da ở trẻ sơ sinh rất hay gặp và thường do nguyên nhân khác. Nhưng mẹ bị viêm gan B có thể lây cho bé, nên bé cần được tiêm phòng ngay sau sinh.']],
   prompts:['Tôi bị vàng da, có cần đi viện ngay không?','Tôi bị vàng da do nguyên nhân gì?','Tôi có cần nhập viện hoặc sinh sớm không?','Thuốc nào tôi phải ngừng hoặc tránh?'],
   related:['u-mat-thai-ky','tien-san-giat','viem-gan-b-thai-ky','viem-gan-c-thai-ky','thai-may']
+ }),
+ F({
+  id:'tang-can-khi-mang-thai',cat:'dinh-duong',sourceDate:'25/12/2026',
+  title:'Mẹ bầu nên tăng bao nhiêu cân?',
+  summary:'Bảng mức tăng cân theo BMI trước khi mang thai, tăng quá nhanh hoặc quá ít thì làm gì và khi nào cần đi khám.',
+  refs:['gainVN','gainCDC','gainMSD','gainMayo','gainObesity','gainAsian','gainPre'],
+  keywords:'tăng cân mẹ bầu tăng bao nhiêu cân cân nặng mẹ bầu tăng mấy ký tăng mấy cân không tăng cân sụt cân giảm cân BMI thừa cân béo phì gầy thiếu cân ăn kiêng tăng cân nhanh',
+  quick:['BMI trước khi mang thai bình thường: Bộ Y tế khuyên tăng khoảng 10–12 kg cả thai kỳ.','3 tháng đầu tăng khoảng 1 kg là đủ. Phần lớn cân tăng từ tháng thứ tư trở đi.','Tăng cân đột ngột kèm phù mặt, phù tay, đau đầu hoặc nhìn mờ: đến khoa sản ngay.'],
+  table:{title:'Cả thai kỳ nên tăng bao nhiêu?',headers:['BMI trước khi mang thai','Bộ Y tế Việt Nam (2017)','Khuyến nghị của Mỹ (IOM)'],rows:[
+   ['BMI dưới 18,5 (gầy)','Khoảng 25% cân nặng trước khi mang thai','12,5–18 kg'],
+   ['BMI 18,5–24,9 (bình thường)','10–12 kg','11,5–16 kg'],
+   ['BMI 25–29,9 (thừa cân)','Khoảng 15% cân nặng trước khi mang thai','7–11,5 kg'],
+   ['BMI từ 30 (béo phì)','Khoảng 15% cân nặng trước khi mang thai','5–9 kg']
+  ],note:'Bảng dành cho mẹ mang một bé. Số của hai khuyến nghị không giống nhau, nên mẹ hỏi bác sĩ mức nào hợp với mình.'},
+  guideTitle:'Hiểu đúng về tăng cân khi mang thai',
+  faq:[
+   ['Tính BMI thế nào?','Lấy cân nặng trước khi mang thai (kg) chia cho chiều cao (m) hai lần. Ví dụ mẹ nặng 50 kg, cao 1,55 m: 50 : 1,55 : 1,55 = 20,8, thuộc nhóm bình thường. Không nhớ cân nặng cũ, mẹ dùng số cân ở lần khám thai đầu tiên.'],
+   ['Từng giai đoạn nên tăng bao nhiêu?','Với mẹ có BMI bình thường, Bộ Y tế khuyên tăng khoảng 1 kg trong 3 tháng đầu, 4–5 kg trong 3 tháng giữa và 5–6 kg trong 3 tháng cuối. Mỗi tuần một khác là chuyện thường. Mẹ nhìn xu hướng qua vài tuần, không lo vì một lần cân.'],
+   ['Tăng quá ít có sao không?','Mẹ tăng quá ít, nhất là mẹ gầy từ trước, dễ sinh non hoặc sinh bé nhẹ cân hơn. Trong 3 tháng đầu, mẹ nghén có thể chưa tăng hoặc giảm nhẹ. Nếu từ tháng thứ tư mà vài tuần liền không tăng, mẹ báo bác sĩ để tìm nguyên nhân và kiểm tra bé.'],
+   ['Tăng quá nhiều có sao không?','Tăng quá nhiều làm bé dễ to, mẹ dễ phải mổ lấy thai và khó về cân cũ sau sinh. Mẹ cũng nên hỏi bác sĩ về xét nghiệm đái tháo đường thai kỳ, nếu chưa làm.'],
+   ['Thừa cân từ trước thì có nên giảm cân không?','Không nên cố giảm cân khi đang mang thai. Mẹ chỉ cần tăng ít hơn, ăn đủ nhóm chất và vận động vừa sức. Người châu Á có thể gặp rối loạn chuyển hóa ở mức BMI thấp hơn, nên từ BMI 23 mẹ đã nên hỏi bác sĩ mức tăng phù hợp.'],
+   ['Mang thai đôi thì sao?','Mẹ mang thai đôi cần tăng nhiều hơn. Khuyến nghị của Mỹ là khoảng 17–25 kg nếu BMI trước đó bình thường. Thai đôi cần kế hoạch riêng, nên mẹ thống nhất mức tăng với bác sĩ.']
+  ],
+  actions:['Ghi lại cân nặng và chiều cao trước khi mang thai để tính BMI.','Cân mỗi tuần một lần, cùng một chiếc cân, vào buổi sáng, mặc đồ nhẹ.','Tăng nhanh: bớt nước ngọt, trà sữa, bánh kẹo và đồ chiên. Vẫn ăn đủ bữa, đủ đạm và rau.','Tăng chậm: chia 3 bữa chính và 2–3 bữa phụ. Thêm trứng chín, sữa tiệt trùng, đậu phụ hoặc các loại hạt.','Đi bộ hoặc vận động vừa sức nếu bác sĩ không dặn phải hạn chế.','Mang số cân đã ghi đến mỗi lần khám. Không uống thuốc hoặc trà giảm cân.'],
+  attention:'Tăng cân đột ngột, khoảng hơn 1 kg trong một tuần, kèm phù mặt, phù tay, đau đầu, nhìn mờ hoặc đau bụng trên: đến khoa sản ngay, vì có thể là tiền sản giật. Nôn không giữ được nước, tiểu rất ít hoặc sụt cân nhanh: đi khám ngay. Co giật, ngất hoặc khó thở rõ: gọi 115.',
+  myth:'Mẹ tăng càng nhiều cân thì bé càng khỏe?',
+  answer:'Không. Mẹ tăng quá nhiều không làm bé khỏe hơn, mà làm tăng nguy cơ bé quá to và phải mổ lấy thai. Bé lớn tốt hay không được theo dõi bằng khám thai và siêu âm.',
+  questions:[['Một tuần tăng 1 kg có đáng lo không?','Nếu mẹ thấy khỏe, không phù mặt, phù tay, không đau đầu, thì cân lại sau vài ngày và báo ở lần khám tới. Nếu có các dấu hiệu đó, mẹ đến khoa sản ngay.'],['Mẹ không tăng cân nhưng bé vẫn lớn thì sao?','Nếu bé phát triển tốt và mẹ ăn uống được, bác sĩ có thể chỉ cần theo dõi thêm. Mẹ vẫn nên báo để được kiểm tra.'],['Ăn Tết xong tăng 2–3 kg thì làm gì?','Mẹ không nhịn ăn để bù lại. Quay về bữa ăn thường ngày, bớt bánh kẹo, nước ngọt và báo bác sĩ ở lần khám tới. Có phù mặt, đau đầu hoặc nhìn mờ thì đi khám ngay.']],
+  prompts:['Cả thai kỳ mẹ nên tăng bao nhiêu cân?','Theo BMI của tôi, mức tăng nào là phù hợp?','Tôi đang tăng nhanh hay chậm so với tuổi thai này?','Tôi có cần gặp chuyên gia dinh dưỡng không?'],
+  related:['an-uong','van-dong','dai-thao-duong','thai-nho','tien-san-giat','an-tet-khi-mang-thai']
  })
 ];

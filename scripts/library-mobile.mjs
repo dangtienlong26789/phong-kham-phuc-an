@@ -81,7 +81,7 @@ export function mobileLibrary(html){
  html=html.replace(result,'<details id="all-articles-panel" class="library-collection library-all"><summary>Tất cả '+articles.length+' bài viết</summary>'+result+'</details>');
  const firstGuide='<details class="library-collection">';
  html=html.replace(firstGuide,'<h2 class="library-guide-title">Hướng dẫn chuyên sâu &amp; công cụ</h2>'+firstGuide);
- return html.replace('</head>','<link rel="stylesheet" href="./library-mobile.css?v=1"></head>').replace(/src="\.\/knowledge\.mjs\?v=\d+"/,'src="./knowledge.mjs?v=4i"');
+ return html.replace('</head>','<link rel="stylesheet" href="./library-mobile.css?v=1"></head>').replace(/src="\.\/knowledge\.mjs\?v=\d+"/,'src="./knowledge.mjs?v=4j"');
 }
 export function applyMobileLibrary(){const html=readFileSync(path,'utf8');writeFileSync(path,mobileLibrary(html));}
 if(process.argv[1]&&fileURLToPath(import.meta.url)===process.argv[1])applyMobileLibrary();

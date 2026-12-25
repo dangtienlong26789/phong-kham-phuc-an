@@ -174,6 +174,7 @@ const INTENTS=[
  [w('uong duong|test duong|thu duong|dung nap duong|dung nap glucose'),['nghiem-phap-duong-huyet']],
  [w('may tuan sieu am|khi nao sieu am|lich sieu am|moc sieu am|lich kham|lich kham thai|moc kham|bao lau kham|khi nao kham thai|may tuan kham|kham thai'),['./index.html#lich-kham','sieu-am-hinh-thai']],
  [w('sieu am 4d|sieu am 5d|4d|5d'),['sieu-am-2d-3d-4d-5d']],
+ [q=>!babyOut(q)&&!w('thai (?:cham |khong )?tang can|sau sinh|cho con bu|cho be bu').test(q)&&w('tang (?:bao nhieu|may|qua nhieu|nhieu|nhanh|it|cham|khong du) (?:can|ky|ki|kg)|tang can|len can|can nang (?:me|ba) bau|(?:me|ba) bau (?:nang )?bao nhieu (?:can|ky|kg)|sut can|giam can|thua can|beo phi|bmi').test(q),['tang-can-khi-mang-thai']],
  [w('can nang thai|thai nang bao nhieu|bach phan vi|can nang be trong bung|chieu dai xuong dui'),['./bach-phan-vi.html','hieu-sieu-am','sai-so-can-nang-thai']],
  [w('thai nho|be nho|thai nhe can|suy dinh duong'),['thai-nho']],
  [w('tinh tuoi thai|tuoi thai|ngay du sinh|du kien sinh|tinh ngay sinh|bau bao nhieu tuan'),['./index.html#thai-ky']],

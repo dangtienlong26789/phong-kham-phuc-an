@@ -66,7 +66,7 @@ const groups={
   ['Da, tóc và vóc dáng',['ran-da-thai-ky-sau-sinh','giam-seo-loi-sau-sinh','rung-toc-sau-sinh','tach-co-thang-bung-sau-sinh']]
  ],
  'dinh-duong':[
-  ['Ăn uống mỗi ngày',['an-uong','thuc-pham-an-toan','ca-va-dha','kieng-khem-dan-gian']],
+  ['Ăn uống mỗi ngày',['an-uong','tang-can-khi-mang-thai','thuc-pham-an-toan','ca-va-dha','kieng-khem-dan-gian']],
   ['Đồ uống',['ca-phe-tra-caffeine-thai-ky','tra-sua-thai-ky','nuoc-dua-thai-ky','nuoc-mia-nuoc-ep-thai-ky','tra-thao-duoc-thai-ky']],
   ['Món ăn mẹ hay hỏi',['hai-san-thai-ky','an-cay-thai-ky','do-len-men-thai-ky','an-tet-khi-mang-thai']],
   ['Vận động và dùng thuốc',['van-dong','thuoc']]
