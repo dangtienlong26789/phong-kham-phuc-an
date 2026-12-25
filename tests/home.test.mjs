@@ -16,6 +16,10 @@ for(const [,red,q] of symptoms){
  assert.equal(alertFor(query)?.level==='soon',Boolean(red?.includes('soon')),query);
  assert.ok(rankResults(records,query)[0].url.startsWith('./bai-viet/'),query);
 }
+// Khối xem nhanh bằng hình: bốn ô, hình có thật và bài được mở phải có hình minh họa.
+const pictures=[...html.match(/<ul class="picture-links">[\s\S]*?<\/ul>/)[0].matchAll(/<a href="([^"]+)"><img [^>]*src="([^"]+)" alt=""/g)];
+assert.equal(pictures.length,4);
+for(const [,href,src] of pictures){assert.ok(existsSync(new URL('../'+src,import.meta.url))||existsSync(new URL(src,dist)),src);assert.ok(read(href).includes(src.split('/').pop()),href+' có hình '+src);}
 for(const id of ['thai-ky','lich-kham','thai-may'])assert.ok(new RegExp('<section (?=[^>]*id="'+id+'")(?=[^>]*home-fold)').test(html)&&html.includes('aria-controls="'+id+'"'),id);
 assert.ok(!/<section (?=[^>]*id="canh-bao")(?=[^>]*home-fold)/.test(html),'Dấu hiệu cảnh báo luôn hiện sẵn');
 console.log('PASS: trang chủ rút gọn.');
