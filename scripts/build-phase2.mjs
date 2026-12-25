@@ -76,7 +76,7 @@ for(const c of categories){
 }
 
 for(const s of services){
- const html='<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="description" content="'+esc(s.description)+'"><meta name="theme-color" content="#edf5f2"><title>'+esc(s.seoTitle)+'</title><link rel="stylesheet" href="../pregnancy.css"><link rel="stylesheet" href="../content-pages.css?v=4"></head><body>'+header+serviceMain(s)+footer+'</body></html>';
+ const html='<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="description" content="'+esc(s.description)+'"><meta name="theme-color" content="#edf5f2"><title>'+esc(s.seoTitle)+'</title><link rel="stylesheet" href="../pregnancy.css"><link rel="stylesheet" href="../content-pages.css?v=5"></head><body>'+header+serviceMain(s)+footer+'</body></html>';
  writeFileSync(new URL('dich-vu/'+s.id+'.html',dist),html);
 }
 

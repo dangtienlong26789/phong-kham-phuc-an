@@ -19,3 +19,4 @@
 @media(max-width:760px){.article-share{grid-template-columns:1fr}.article-share-actions{justify-content:stretch}.article-share-actions .button{flex:1}.article-share .share-status{grid-column:auto}}
 
 @media(min-width:761px){.article-booking>div:first-child{flex:1 1 300px}}
+.service-safety{margin:1.2rem 0;padding:1rem 1.2rem;border:1px solid #efc4c4;border-left:4px solid #b3323f;border-radius:14px;background:#fff1f1}.service-safety h2{font-size:1.2rem;color:#942636;margin:0 0 .3rem}.service-safety p{margin:0}

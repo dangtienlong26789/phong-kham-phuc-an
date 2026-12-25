@@ -13,7 +13,7 @@ for(const file of publicPages){
 }
 for(const file of ['so-theo-doi.html','tim-kiem.html'])assert.match(read(file),/name="robots" content="noindex, follow"/,file);
 assert.ok(read('robots.txt').includes('/sitemap.xml'));
-assert.equal((read('sitemap.xml').match(/<url>/g)||[]).length,publicPages.length+articles.length+categories.length+4);
+assert.equal((read('sitemap.xml').match(/<url>/g)||[]).length,publicPages.length+articles.length+categories.length+7);
 assert.ok(read('index.html').includes(articles.length+' bài hướng dẫn'));
 const knowledge=read('kien-thuc.html');
 assert.ok(knowledge.indexOf('id="search-controls"')<knowledge.indexOf('aria-labelledby="quick-title"'));
