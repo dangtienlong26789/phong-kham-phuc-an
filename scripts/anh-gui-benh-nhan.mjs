@@ -68,7 +68,7 @@ ${st(3,'Sáng hôm sau','Nhịn ăn sáng, đến phòng khám <b>trước 9h</b
 ${st(4,'Tại phòng khám, khoảng 2,5–3 giờ','Lấy máu lúc đói, uống ly đường, lấy máu lại <b>sau 1 giờ và 2 giờ</b>. Trong lúc chờ: ngồi nghỉ, không ăn. Buồn nôn, mệt thì báo ngay.')}
 ${st(5,'Sau lần lấy máu cuối','Mẹ ăn uống lại bình thường, nên mang sẵn đồ ăn nhẹ.')}
 </main><footer><div class="i"><h3>Đặt lịch trước 9h sáng T7, CN</h3><p>Phòng khám Sản phụ khoa Phúc An<br>293 Quang Trung, Hà Đông, Hà Nội</p><p class="t">Gọi / Zalo: 09423 96669</p></div><div class="q"><div>@QR@</div>Quét mã xem chi tiết<br>và đặt lịch</div></footer>`},
- {name:'huong-dan-ho-so-sinh',height:1920,url:'https://zalo.me/0942396669',css:`h1{font:800 50px/1.15 Baloo;color:#12807b;text-align:center}
+ {name:'huong-dan-ho-so-sinh',height:1920,url:'https://dangtienlong.vn/dich-vu/lam-ho-so-sinh.html',css:`h1{font:800 50px/1.15 Baloo;color:#12807b;text-align:center}
 .s{background:#fff;border-radius:22px;padding:16px 28px 16px 24px;display:flex;gap:24px;align-items:flex-start}.s>i{flex:none;width:58px;height:58px;border-radius:50%;background:#12807b;color:#fff;font:800 36px/64px Baloo;text-align:center;font-style:normal}.s h2{font:700 35px/1.2 Baloo;color:#12807b;margin-top:6px}.s p{font-size:28px;line-height:1.42}.s b{font-weight:700}
 .pr{display:grid;grid-template-columns:1fr 1fr;gap:16px}.pr div{background:#fff;border-radius:20px;padding:14px 20px;text-align:center;font-size:27px;line-height:1.35;border:3px solid #f0bcd5}.pr b{display:block;font:800 46px/1.2 Baloo;color:#c22d74}.w{background:#fff1f1;border-left:10px solid #b3323f;border-radius:16px;padding:14px 24px;font-size:25px;line-height:1.42;color:#8c2432}.w b{font-weight:700}
 .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.facts div{background:#0f5f5a;color:#fff;border-radius:20px;padding:14px 18px;text-align:center;font-size:24px;line-height:1.35}.facts b{display:block;font:700 34px/1.25 Baloo}
@@ -80,7 +80,7 @@ ${st(2,'Chọn giờ đến và nhịn ăn','<b>T7, CN từ 7h sáng:</b> nhịn
 ${st(3,'Làm tại phòng khám','Lấy mẫu xét nghiệm, kê khai hồ sơ, monitoring, siêu âm.')}
 ${st(4,'Nhận kết quả','Mẹ về nhà, bệnh viện sẽ báo để mẹ tra kết quả online.')}
 <div class="pr" style="gap:10px 16px"><div style="grid-column:1/-1">Tiền hồ sơ sinh, đã gồm xét nghiệm liên cầu B<b style="font-size:54px">${price.birthFile}</b></div><p style="grid-column:1/-1;font-size:26px;line-height:1.42;text-align:center">Tiền hồ sơ gửi toàn bộ về bệnh viện, <b style="display:inline;font:700 26px BV;color:inherit">chưa gồm</b> dịch vụ tại phòng khám:<br><b style="display:inline;font:700 28px BV">siêu âm ${price.later}, monitoring ${price.ctg}</b></p></div>
-<p class="w"><b>Ra nước ối, ra máu, đau bụng từng cơn hoặc thai máy giảm:</b> đến viện ngay, không chờ làm hồ sơ.</p></main><footer><div class="i"><h3>Nhắn phòng khám để được hướng dẫn</h3><p>Tiền hồ sơ áp dụng từ 30/3/2026, có thể thay đổi.<br>293 Quang Trung, Hà Đông, Hà Nội</p><p class="t">Gọi / Zalo: 09423 96669</p></div><div class="q"><div>@QR@</div>Quét mã<br>nhắn Zalo</div></footer>`},
+<p class="w"><b>Ra nước ối, ra máu, đau bụng từng cơn hoặc thai máy giảm:</b> đến viện ngay, không chờ làm hồ sơ.</p></main><footer><div class="i"><h3>Nhắn phòng khám để được hướng dẫn</h3><p>Tiền hồ sơ áp dụng từ 30/3/2026, có thể thay đổi.<br>293 Quang Trung, Hà Đông, Hà Nội</p><p class="t">Gọi / Zalo: 09423 96669</p></div><div class="q"><div>@QR@</div>Quét mã xem<br>hướng dẫn đầy đủ</div></footer>`},
 ];
 const browser=await chromium.launch();
 const only=process.argv.slice(2);
