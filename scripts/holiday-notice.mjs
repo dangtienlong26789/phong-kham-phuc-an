@@ -10,7 +10,7 @@ export const holiday={
 const box='margin:1rem 0;padding:1rem 1.1rem;border:1px solid #e6c59b;border-radius:14px;background:#fff7e8;color:#5c390d;line-height:1.55';
 const hide='<script data-holiday>if(Date.now()>=Date.parse("'+holiday.until+'"))document.querySelectorAll(".holiday-notice").forEach(function(x){x.hidden=true})</script>';
 const full='<aside class="holiday-notice" aria-label="Thông báo nghỉ" style="'+box+'"><strong style="display:block;font-size:1.1rem">'+holiday.title+'</strong><p style="margin:.35rem 0 0">'+holiday.text+'</p><p style="margin:.35rem 0 0">'+holiday.urgent+'</p></aside>';
-const short='<aside class="holiday-notice" aria-label="Ngày không nhận đặt lịch" style="'+box+'"><strong>Không nhận đặt lịch thứ Sáu 1/1/2027.</strong> Mẹ vui lòng chọn ngày khác.</aside>';
+const short='<aside class="holiday-notice" aria-label="Lịch nghỉ Tết Dương lịch" style="'+box+'"><strong>Phòng khám xin nghỉ Tết Dương lịch 1 ngày, thứ Sáu 1/1/2027.</strong> Các mẹ chọn giúp phòng khám một ngày khác để đến khám nhé. Chúc mẹ và bé năm mới bình an, mạnh khỏe!</aside>';
 export function insertHoliday(html,anchor,markup){
  if(html.split(anchor).length!==2)throw new Error('Không thấy đúng một chỗ đặt thông báo nghỉ: '+anchor);
  return html.replace(anchor,()=>markup+hide+anchor);
