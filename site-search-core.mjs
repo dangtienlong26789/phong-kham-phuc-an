@@ -1,9 +1,10 @@
 import {normalizeText,textScore} from './knowledge-core.mjs?v=32';
-import {pinnedUrls} from './search-intents.mjs?v=5';
+import {pinnedUrls,canonical} from './search-intents.mjs?v=6';
 // Từ đệm khi mẹ gõ cả câu hỏi; chỉ bỏ khi còn lại ít nhất một từ có nghĩa.
 const FILLER=/(?:^| )(?:me bau|ba bau|bau|me|em be|co duoc khong|duoc khong|co sao khong|co nguy hiem khong|co an toan khong|la gi|nhu the nao|the nao|phai lam sao|lam sao|lam gi|tai sao|vi sao|khi mang thai|mang thai|khi co thai|toi|em|minh|bi|thi|khong|co)(?= |$)/g;
 const core=q=>q.replace(FILLER,' ').replace(FILLER,' ').replace(/\s+/g,' ').trim();
-export function rankResults(records,query){
+export function rankResults(records,input){
+ const query=canonical(input);
  const q=normalizeText(query);
  if(!q)return [];
  const short=core(q),pins=pinnedUrls(query);

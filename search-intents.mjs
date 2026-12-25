@@ -3,6 +3,15 @@
 import {normalizeText} from './knowledge-core.mjs?v=32';
 const bv=id=>'./bai-viet/'+id+'.html';
 const w=s=>new RegExp('(?:^| )(?:'+s+')(?= |$)');
+// Gõ sai hoặc viết theo giọng địa phương → chữ thường dùng. So trên chữ thường, giữ dấu.
+const TYPOS=[
+ ['ra máo|ra mao|raumau|ramau','ra máu'],['nhứt đầu|nhut dau|nhức đâu','nhức đầu'],['sản giựt|sãn giật|san giut','sản giật'],['co giựt|co dựt|co giut','co giật'],
+ ['xổ mũi|xỗ mũi|xo mui','sổ mũi'],['nghẹc mũi|nghec mui|ngạt mũi|ngat mui','nghẹt mũi'],['chuột rúc|chuot ruc','chuột rút'],['chọt ối|chot oi','chọc ối'],
+ ['khamthai|khámthai','khám thai'],['thai mấy(?= (?:ít|yếu|giảm|không))','thai máy'],
+ // “đau đầu ti” là đau núm vú. Gõ không dấu “dau dau ti” có thể là đau đầu nên giữ nguyên cảnh báo.
+ ['đau đầu (?:ti|vú|núm vú)|dau dau vu','đau núm vú']
+].map(([from,to])=>[new RegExp('(^|\\s)(?:'+from+')(?=\\s|$|[,.?!])','g'),'$1'+to]);
+export const canonical=query=>TYPOS.reduce((s,[from,to])=>s.replace(from,to),String(query??'').toLowerCase().normalize('NFC').replace(/\s+/g,' ').trim());
 const POST=w('sau sinh|sau de|hau san|moi sinh|sinh xong|de xong|sinh mo xong'),MENO=w('man kinh');
 const BABY=w('tre so sinh|so sinh|em be|be|tre|con|chau');
 // Bé trong bụng ít cử động: "bé ít đạp", "con không đạp", "thai máy yếu"…
@@ -44,17 +53,54 @@ const motherYellow=(q,raw)=>{
 };
 const BLEED=w('ra mau|ra huyet|chay mau|mau am dao|xuat huyet am dao|bang huyet|ra it mau|ra chut mau|mau bao|mau hong|mau nau|dich nau|dich hong');
 const BLEEDNOT=w('rang|loi|mui|num vu|hau mon|ron|mau cam|tri');
-const WATER=w('ri oi|ro oi|vo oi|ri nuoc|ra nuoc|chay nuoc oi|ra nuoc oi|nuoc oi ra|ri nuoc oi|ro nuoc oi|be oi|ra nuoc am dao');
+const WATER=w('ri oi|ro oi|vo oi|ri nuoc|ra nuoc|chay nuoc oi|ra nuoc oi|nuoc oi ra|ri nuoc oi|ro nuoc oi|be oi|ra nuoc am dao|quan lot (?:bi |hay )?uot|uot (?:het )?quan|nuoc chay ra|chay nuoc (?:am dao|vung kin)');
 const PAIN=w('dau bung|dau quan|dau bung duoi|con go|go cung bung|go bung|cung bung|go tu cung|dau de');
+// Bụng cứng và hỏi dấu hiệu sắp sinh; bụng bé hoặc bụng sau sinh thì không tính.
+const TIGHT=w('bung (?:bi |hay |cang |go )?cung|cang cung bung|bung cang cung');
+const LABORSIGN=q=>w('sap de|sap sinh').test(q)&&w('dau hieu|trieu chung|bieu hien').test(q);
 const HEAD=w('dau dau|nhuc dau|nhin mo|mo mat|phu mat|phu tay|sung mat|huyet ap cao|cao huyet ap|tang huyet ap|tien san giat|tien san chat');
+// Đốm sáng trước mắt, đau thượng vị; “đốm sáng” trên siêu âm của thai thì không tính.
+const PREEC=q=>w('dom sang|chop sang|thuong vi').test(q)&&!w('sieu am|tim|tam that|ruot|thai nhi|than').test(q);
+const NOFOOD=w('non het|non ra het|(?:an|uong) (?:gi|vao) (?:cung|la) non');
+// Một bên chân sưng, đau, nóng, đỏ: nghĩ đến huyết khối.
+const LEG_SIGN='(?:(?:bi|hay|va|dau|sung|phu|nong|do|to) )*(?:sung|phu|nong do)';
+const LEG=w('(?:sung|phu)(?: dau| to| nong| do)* (?:o )?(?:mot|1) (?:ben )?(?:chan|bap chan)|(?:mot|1) (?:ben )?(?:chan|bap chan) '+LEG_SIGN+'|(?:chan|bap chan) '+LEG_SIGN+'(?: dau| to| nong| do)* (?:mot|1) ben|(?:sung|phu)(?: dau)? (?:bap )?chan (?:mot|1) ben|(?:sung|phu)(?: dau)? (?:bap )?chan (?:trai|phai)|(?:bap )?chan (?:trai|phai) '+LEG_SIGN+'|bap chan '+LEG_SIGN+'|(?:sung|phu)(?: dau)? bap chan');
+// “phù chân phải làm sao” là hỏi cách xử trí, không phải chân bên phải.
+const oneLeg=q=>LEG.test(q.replace(/chan phai (?!(?:bi|va|dau|nong|do|to|sung|phu)(?: |$))/,'chan '))&&!w('hai chan|2 chan|hai ben|2 ben').test(q)&&!(BABY.test(q)&&!inBelly(q));
+// Sản dịch hôi. Bỏ dấu thì “hôi” trùng “hơi”, “hỏi”: gõ có dấu thì phải đúng chữ “hôi”.
+const foulLochia=(q,raw)=>(w('san dich').test(q)||(POST.test(q)&&w('dich|khi hu').test(q)))&&w('mui hoi|hoi tanh|hoi thoi|mui thoi|mui la|co mui kho chiu|san dich (?:bi |ra |rat )?hoi|dich hoi').test(q)
+ &&(!hasAccent(raw)||/hôi|thối|mùi lạ|mùi khó chịu/.test(raw))&&!w('khong (?:co )?(?:mui )?hoi').test(q);
 const FEVER=w('sot|non ra mau|non nhieu|khong giu duoc nuoc|non lien tuc|non khong ngung');
 const CHEST=w('kho tho|hut hoi|dau nguc|tuc nguc|ngat|ngat xiu|xiu|co giat|bat tinh');
-const BABYSICK=w('sot|bo bu|khong bu|khong chiu bu|bu kem|bu yeu|tim tai|tim moi|tim nguoi|co giat|kho tho|ngung tho|tho nhanh|tho rit|lo do|lu du|li bi|ngu li bi|kho danh thuc|ha than nhiet|lanh nguoi|vang da');
+const BABYSICK=w('sot|bo bu|khong bu|khong chiu bu|bu kem|bu yeu|tim tai|tim moi|tim nguoi|co giat|kho tho|ngung tho|tho nhanh|tho rit|lo do|lu du|li bi|ngu li bi|kho danh thuc|ha than nhiet|lanh nguoi|vang da|non (?:ra )?(?:dich |mat |nuoc )?(?:mau )?(?:xanh|mat)');
 const SELF_ACCENT=/tự tử|tự sát|tự hại|muốn chết|không muốn sống|chết đi|làm hại (?:mình|bản thân|bé|con|em bé)/;
 const SELF=w('tu sat|muon chet|khong muon song|lam hai ban than|lam hai con|lam hai be|tu lam hai');
 
+// Bỏ dấu thì “cơn” trùng “con”: bỏ các cụm “từng cơn”, “cơn gò”, “cơn đau” trước khi xét câu có nói đến bé không.
+const babyOut=q=>{
+ const s=q.replace(/(?:^| )(?:(?:tung|moi|nhieu|may) con|con (?:go|dau|ho))(?= |$)/g,' ');
+ return BABY.test(s)&&!inBelly(q)&&!w('trong bung|cho con bu|cho be bu').test(q);
+};
 const INTENTS=[
  [(q,raw)=>fell(q,raw)||w('bao luc').test(q),['nga-va-dap-bung-khi-mang-thai']],
+ [oneLeg,['huyet-khoi-thai-ky','phu-chan-cuoi-thai-ky']],
+ [foulLochia,['san-dich-sau-sinh','sot-sau-sinh']],
+ [q=>w('co kinh lai|kinh tro lai|co kinh tro lai|bao lau (?:thi )?co kinh|kinh nguyet tro lai').test(q),['kinh-nguyet-tro-lai-sau-sinh']],
+ [q=>babyOut(q)&&w('nac').test(q),['non-tro-so-sinh']],
+ [q=>babyOut(q)&&w('(?:khong|chua) (?:di )?(?:i|ia|ngoai|dai tien)|tieu chay|di ngoai long|phan long|tao bon').test(q),['phan-tre-so-sinh']],
+ [q=>babyOut(q)&&w('noi man|man do|noi ban|noi me day|rom say|mun sua|noi mun').test(q),['tam-va-cham-soc-da-so-sinh']],
+ [q=>babyOut(q)&&BABYSICK.test(q)&&w('non').test(q),['dau-hieu-nguy-hiem-so-sinh','non-tro-so-sinh']],
+ [q=>!babyOut(q)&&w('tieu chay|di ngoai long|phan long|di ngoai phan long|ngo doc|trung thuc').test(q),['ngo-doc-thuc-pham']],
+ [w('(?:chua|khong) (?:co|thay|nghe|nghe thay|nghe duoc) tim thai'),['thu-thai-hai-vach','say-thai-thai-luu-lien-tiep']],
+ [w('thai luu|luu thai|mat tim thai'),['say-thai-thai-luu-lien-tiep','mang-thai-lai-sau-say-thai','ra-mau']],
+ [w('vo chong gan nhau|gan gui|chuyen vo chong|chuyen ay|gan chong'),['quan-he-khi-mang-thai-va-sau-sinh']],
+ [q=>w('khang sinh').test(q)&&!w('cho bu|cho con bu|dang bu').test(q)&&!babyOut(q),['thuoc']],
+ [w('lam rang|nha khoa|nha si|boc rang|kham rang'),['cham-soc-rang-mieng-khi-mang-thai']],
+ [w('son tieu|son dai|tieu son|dai son|tieu khong tu chu'),['tieu-khong-tu-chu-o-phu-nu']],
+ [(q,raw)=>w('den nach|tham nach|nach den|nach tham|nach bi den|nach bi tham').test(q)&&!/đến nách/.test(raw),['nam-da-sam-da-thai-ky']],
+ [q=>w('(?:may|bao nhieu) tuan (?:thi |la )?(?:de|sinh)|tuan (?:thu )?may (?:thi |la )?(?:de|sinh)').test(q)&&!w('mo').test(q),['thai-qua-ngay-du-sinh','khi-nao-vao-vien-sinh']],
+ [PREEC,['tien-san-giat','trao-nguoc-da-day']],
+ [q=>NOFOOD.test(q)&&!babyOut(q),['nghen']],
  [notMoving,['thai-may','./dem-cu-dong-thai.html']],
  [q=>MENO.test(q)&&BLEED.test(q),['ra-mau-sau-man-kinh']],
  [q=>POST.test(q)&&BLEED.test(q),['san-dich-sau-sinh']],
@@ -62,7 +108,7 @@ const INTENTS=[
  [q=>POST.test(q)&&HEAD.test(q),['dau-dau-tang-huyet-ap-sau-sinh']],
  [q=>POST.test(q)&&w('tao bon|benh tri|bi tri|tri').test(q),['tao-bon-tri-sau-sinh']],
  [q=>POST.test(q)&&w('kinh|co kinh|kinh nguyet').test(q),['kinh-nguyet-tro-lai-sau-sinh']],
- [w('chay mau cam|chay mau mui|nghet mui|viem mui|tac mui'),['nghet-mui-viem-mui-khi-mang-thai']],
+ [q=>w('chay mau cam|chay mau mui|nghet mui|viem mui|tac mui').test(q)&&!babyOut(q),['nghet-mui-viem-mui-khi-mang-thai']],
  [(q,raw)=>alertFor(raw)===ALERTS.self,['tram-cam-sau-sinh']],
  [w('de mo lan 2|mo de lan 2|mo lan 2|sinh lan 2|co seo mo|vet mo cu'),['sinh-thuong-sau-mo-lay-thai-vbac','mang-thai-lai-sau-mo-lay-thai']],
  [w('kinh nguyet khong deu|kinh khong deu|roi loan kinh nguyet'),['cham-kinh-mat-kinh-que-thu-am-tinh','rong-kinh-ra-mau-bat-thuong','buong-trung-da-nang-va-hiem-muon']],
@@ -81,7 +127,7 @@ const INTENTS=[
  [WATER,['ri-oi','vo-oi-non-pprom']],
  [w('dau bung kinh|thong kinh|dau kinh'),['dau-bung-kinh','lac-noi-mac-trong-co-tu-cung']],
  [w('dau de|chuyen da|sap sinh|sap de|dau hieu sinh|dau hieu de|khi nao di de|nut nhay|mau bao'),['khi-nao-vao-vien-sinh','phan-biet-be-truon-con-go']],
- [w('con go|go cung bung|go bung|cung bung|go tu cung|gan go|go nhieu'),['phan-biet-be-truon-con-go','sinh-non']],
+ [w('con go|go cung bung|go bung|cung bung|go tu cung|gan go|go nhieu|bung cung|bung cang cung|cang cung bung'),['phan-biet-be-truon-con-go','sinh-non']],
  [w('dau bung duoi|dau bung'),['dau-bung-lam-ram-khi-mang-thai','thai-ngoai-tu-cung','viem-tieu-khung']],
  [q=>w('cao huyet ap|huyet ap cao|tang huyet ap|huyet ap|tien san giat|tien san chat').test(q)&&!w('du phong|phong ngua|sang loc').test(q),['tien-san-giat','sang-loc-du-phong-tien-san-giat','dau-dau-tang-huyet-ap-sau-sinh']],
  [w('dau dau|nhuc dau|dau nua dau|nhin mo|mo mat'),['dau-dau-khi-mang-thai','tien-san-giat']],
@@ -166,7 +212,8 @@ const INTENTS=[
  [w('gia kham|dia chi|gio mo cua|gio kham|dat lich|dat hen|lien he|so dien thoai|phong kham|bac si long|o dau|gio lam viec'),['./phong-kham-phuc-an.html','./phong-kham-phuc-an.html#dat-lich']]
 ];
 const STARTS=[0,4,9,14,18,24,28,33,36,38];
-export function pinnedUrls(query){
+export function pinnedUrls(input){
+ const query=canonical(input);
  const q=normalizeText(query);if(!q)return [];
  const out=[];
  for(const [test,ids] of INTENTS)if(typeof test==='function'?test(q,query):test.test(q))for(const id of ids){const u=id.startsWith('./')?id:bv(id);if(!out.includes(u))out.push(u);}
@@ -190,10 +237,13 @@ const ALERTS={
  fever:{title:'Sốt từ 38°C hoặc nôn không giữ được nước: đi khám ngay',text:'Mẹ bầu hoặc mẹ mới sinh sốt từ 38°C cần đi khám ngay, kể cả khi uống thuốc đã hạ sốt. Nôn nhiều không giữ được nước cũng vậy. Khó thở, lơ mơ hoặc ngất: gọi 115.',link:bv('cum-va-sot-thai-ky'),label:'Sốt khi mang thai'},
  // Mức khám trong ngày, không phải cấp cứu: khung vàng, không có nút 115.
  itch:{level:'soon',title:'Mẹ bầu bị ngứa: khi nào cần đi khám trong ngày?',text:'Ngứa nhiều ở lòng bàn tay, lòng bàn chân, ngứa tăng về đêm hoặc ngứa mà da không nổi ban: đi khám sản trong ngày để thử acid mật và men gan, vì có thể là ứ mật thai kỳ. Bé ít đạp, vàng da, vàng mắt, đau bụng dữ dội hoặc rất mệt: đến viện ngay.',link:bv('u-mat-thai-ky'),label:'Đọc về ứ mật thai kỳ'},
+ // Lời hai khung dưới đây do bác sĩ duyệt ngày 25/12/2026.
+ leg:{title:'Sưng đau một bên chân: đi khám ngay',text:'Một chân sưng đau, nóng hoặc đỏ có thể do cục máu đông. Đến bệnh viện khám ngay, không chờ lịch hẹn. Khó thở đột ngột, đau ngực, ho ra máu hoặc ngất: gọi 115.',link:bv('huyet-khoi-thai-ky'),label:'Đọc về huyết khối'},
+ lochia:{title:'Sản dịch có mùi hôi: đến viện ngay',text:'Sản dịch hôi, sốt từ 38°C hoặc đau bụng tăng cần được khám ngay. Lơ mơ, ngất, khó thở, mệt lả hoặc chảy máu ồ ạt: gọi 115.',link:bv('san-dich-sau-sinh'),label:'Đọc về sản dịch'},
  chest:{title:'Khó thở rõ, đau ngực, ngất hoặc co giật: gọi 115',text:'Gọi cấp cứu 115 hoặc đến khoa cấp cứu ngay; nhờ người ở bên cạnh hỗ trợ.',link:'./index.html#canh-bao',label:'Xem dấu hiệu cảnh báo'}
 };
 export function alertFor(query){
- const raw=String(query??'').toLowerCase().normalize('NFC'),q=normalizeText(query);if(!q)return null;
+ const raw=canonical(query),q=normalizeText(raw);if(!q)return null;
  if(SELF_ACCENT.test(raw)||(!hasAccent(raw)&&(SELF.test(q)||q==='tu tu'||w('muon tu tu').test(q))))return ALERTS.self;
  if(fell(q,raw))return ALERTS.fall;
  if(notMoving(q,raw))return ALERTS.move;
@@ -201,11 +251,15 @@ export function alertFor(query){
  if(!yellow&&BABY.test(q)&&!inBelly(q)&&!w('cho con bu|cho be bu').test(q)&&BABYSICK.test(q))return w('vang da').test(q)&&!w('bo bu|sot|li bi|lo do').test(q)?ALERTS.jaundice:ALERTS.baby;
  if(!yellow&&w('vang da|vang mat').test(q)&&(!hasAccent(raw)||/vàng (?:da|mắt)/.test(raw)))return ALERTS.jaundice;
  if(BLEED.test(q)&&!BLEEDNOT.test(q)&&!MENO.test(q)&&!w('kinh').test(q))return POST.test(q)?ALERTS.postbleed:ALERTS.bleed;
- if(WATER.test(q)&&!w('hut|vat|sua|mat').test(q))return ALERTS.water;
+ if(WATER.test(q)&&!w('hut|vat|sua|mat|mui|mieng|mo hoi|quan ao|nuoc tieu|nuoc dai|vet mo|vet khau|ron|tai').test(q)&&!(babyOut(q)&&!w('oi').test(q)))return ALERTS.water;
  if(CHEST.test(q)&&!w('nghet mui').test(q))return ALERTS.chest;
  if(yellow)return ALERTS.liver;
- if(HEAD.test(q)&&!w('du phong|phong ngua|sang loc').test(q))return ALERTS.head;
+ if(oneLeg(q))return ALERTS.leg;
+ if(foulLochia(q,raw))return ALERTS.lochia;
+ if((HEAD.test(q)||PREEC(q))&&!w('du phong|phong ngua|sang loc').test(q))return ALERTS.head;
  if(PAIN.test(q)&&!w('kinh').test(q)&&!POST.test(q))return ALERTS.pain;
+ if((TIGHT.test(q)||LABORSIGN(q))&&!POST.test(q)&&!babyOut(q))return ALERTS.pain;
+ if(NOFOOD.test(q)&&!babyOut(q))return ALERTS.fever;
  if(FEVER.test(q)&&!w('sot ruot').test(q))return ALERTS.fever;
  if((itchy(q,raw)||w('u mat').test(q))&&!POST.test(q))return ALERTS.itch;
  return null;
