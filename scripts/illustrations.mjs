@@ -1,5 +1,35 @@
 // Hình minh họa cách làm trong bài. Chữ và số trong hình (nếu có) luôn được nhắc lại ở chú thích, để đọc được khi phóng chữ hoặc nghe bằng máy đọc.
 export const illustrations={
+ 'tranh-thai-dai-han':{heading:'Ba phương pháp có hiệu quả ra sao?',note:'Hình là sơ đồ đơn giản, không đúng tỷ lệ thật. Vòng đồng và vòng nội tiết nằm ở cùng một vị trí.',panels:[
+  ['tranh-thai-vong','Sơ đồ tử cung: vòng tránh thai hình chữ T nằm trong buồng tử cung, hai dây vòng đi qua cổ tử cung xuống âm đạo.','<strong>Vòng tránh thai:</strong> nằm trong buồng tử cung. Dây vòng ngắn, thò xuống âm đạo để kiểm tra và tháo.'],
+  ['tranh-thai-que-cay','Sơ đồ cánh tay gập khuỷu: que cấy nằm dưới da mặt trong cánh tay trên.','<strong>Que cấy:</strong> nằm dưới da, ở mặt trong cánh tay trên.']]},
+ 'phat-hien-khoi-o-vu':{heading:'Dấu hiệu nào cần lưu ý?',small:true,note:'Hình là sơ đồ đơn giản. Có một trong các dấu hiệu này không có nghĩa là ung thư, nhưng cần đi khám.',panels:[
+  ['vu-1-khoi','Sơ đồ vú: hai vòng khoanh đánh dấu khối ở vú và khối ở vùng nách.','<strong>Khối mới</strong> ở vú hoặc nách.'],
+  ['vu-2-lom-da','Sơ đồ vú: một vùng da bị kéo lõm xuống.','<strong>Da vú lõm</strong> hoặc vú đổi hình dáng.'],
+  ['vu-3-num-vu-tut','Sơ đồ vú: núm vú bị kéo tụt vào trong.','<strong>Núm vú tụt</strong> mới xuất hiện.'],
+  ['vu-4-tiet-dich','Sơ đồ vú: giọt dịch đỏ chảy ra từ núm vú.','<strong>Dịch núm vú bất thường,</strong> đặc biệt khi có máu.']]},
+ 'bom-tinh-trung-iui':{heading:'IUI là gì?',note:'Hình là sơ đồ đơn giản, không đúng tỷ lệ thật.',panels:[
+  ['iui','Sơ đồ tử cung: ống mềm đi qua cổ tử cung, đưa tinh trùng đã lọc rửa vào buồng tử cung.','<strong>Ống mềm</strong> đi qua cổ tử cung, đưa <strong>tinh trùng đã lọc rửa</strong> vào buồng tử cung. Trứng và tinh trùng vẫn tự gặp nhau ở vòi tử cung.']]},
+ 'thu-tinh-trong-ong-nghiem-ivf':{heading:'IVF gồm những bước nào?',small:true,note:'Hình là sơ đồ đơn giản, không đúng tỷ lệ thật. Bước tiêm thuốc kích thích buồng trứng diễn ra trước hình 1.',panels:[
+  ['ivf-1-choc-hut','Kim đi vào một nang trong buồng trứng để hút noãn.','<strong>1. Chọc hút noãn</strong> từ các nang ở buồng trứng.'],
+  ['ivf-2-thu-tinh','Noãn và nhiều tinh trùng trong đĩa nuôi cấy.','<strong>2. Thụ tinh</strong> trong phòng labo.'],
+  ['ivf-3-nuoi-phoi','Trong đĩa nuôi cấy, phôi nhiều tế bào phát triển thành phôi nang.','<strong>3. Nuôi phôi</strong> trong vài ngày.'],
+  ['ivf-4-chuyen-phoi','Ống mềm đưa một phôi vào buồng tử cung.','<strong>4. Chuyển phôi</strong> vào buồng tử cung, hoặc trữ lạnh để chuyển sau.']]},
+ 'ivf-va-icsi-khac-nhau':{heading:'IVF thông thường và ICSI khác ở bước nào?',small:true,note:'Hình là sơ đồ đơn giản, không đúng tỷ lệ thật.',panels:[
+  ['thu-tinh-ivf-thuong','Một noãn ở giữa, nhiều tinh trùng bơi xung quanh.','<strong>IVF thông thường:</strong> tinh trùng tự xâm nhập vào noãn.'],
+  ['thu-tinh-icsi','Noãn được giữ cố định, một kim rất nhỏ đưa một tinh trùng vào trong noãn.','<strong>ICSI:</strong> tiêm một tinh trùng vào trong noãn.']]},
+ 'phoi-ngay-3-va-phoi-nang-ngay-5':{heading:'Phôi ngày 3 và ngày 5 khác nhau thế nào?',note:'Hình là sơ đồ đơn giản, không dùng để tự đánh giá ảnh phôi của mình.',panels:[
+  ['phoi-ngay-3','Phôi ngày 3: nhiều tế bào tròn xếp sát nhau trong một lớp vỏ.','<strong>Phôi ngày 3:</strong> gồm nhiều tế bào, thường khoảng 6–8 tế bào.'],
+  ['phoi-ngay-5','Phôi nang ngày 5: khoang dịch ở giữa, khối tế bào bên trong nằm lệch một phía, lớp tế bào nuôi bao quanh.','<strong>Phôi nang ngày 5:</strong> có khoang dịch. <strong>Khối tế bào bên trong</strong> phát triển thành thai; <strong>lớp tế bào nuôi</strong> góp phần tạo bánh rau.']]},
+ 'sa-tang-co-quan-vung-chau':{heading:'Sa tạng chậu là gì?',small:true,note:'Hình là sơ đồ đơn giản, chỉ vẽ sa tử cung. Bàng quang và trực tràng cũng có thể sa. Mức độ cần được bác sĩ khám để xác định.',panels:[
+  ['sa-0-binh-thuong','Tử cung nằm cao, cổ tử cung ở phần trên âm đạo.','<strong>Bình thường:</strong> tử cung nằm cao.'],
+  ['sa-1-nhe','Tử cung xuống thấp hơn nhưng cổ tử cung còn trong âm đạo.','<strong>Sa nhẹ:</strong> xuống thấp hơn, vẫn ở trong âm đạo.'],
+  ['sa-2-vua','Cổ tử cung xuống ngang cửa âm đạo.','<strong>Sa vừa:</strong> xuống tới gần cửa âm đạo.'],
+  ['sa-3-nang','Cổ tử cung và một phần tử cung ra ngoài cửa âm đạo.','<strong>Sa nặng:</strong> ra ngoài cửa âm đạo.']]},
+ 'choc-oi':{heading:'Chọc ối là gì?',note:'Hình là sơ đồ đơn giản, không đúng tỷ lệ thật.',panels:[
+  ['choc-oi','Sơ đồ mẹ nằm ngửa: dưới hướng dẫn của đầu dò siêu âm, kim nhỏ đi qua thành bụng vào vùng nước ối, cách xa bé và bánh rau.','<strong>Kim nhỏ</strong> đi qua thành bụng vào <strong>nước ối</strong>. <strong>Đầu dò siêu âm</strong> giúp bác sĩ luôn nhìn thấy kim, bé và <strong>bánh rau</strong>.']]},
+ 'sinh-thiet-gai-rau':{heading:'Sinh thiết gai rau là gì?',note:'Hình là sơ đồ đơn giản, không đúng tỷ lệ thật. Hình vẽ đường qua thành bụng; có trường hợp lấy mẫu qua cổ tử cung.',panels:[
+  ['sinh-thiet-gai-rau','Sơ đồ mẹ nằm ngửa: dưới hướng dẫn của đầu dò siêu âm, kim nhỏ đi qua thành bụng vào bánh rau, không vào vùng có bé.','<strong>Kim nhỏ</strong> đi qua thành bụng vào <strong>bánh rau</strong> để lấy một ít mô. <strong>Đầu dò siêu âm</strong> dẫn đường cho kim.']]},
  'tac-voi-tu-cung-va-chup-hsg':{heading:'Vòi tử cung có vai trò gì?',note:'Hình là sơ đồ đơn giản, không đúng tỷ lệ thật.',panels:[
   ['tu-cung-cau-tao','Sơ đồ tử cung nhìn từ phía trước: buồng tử cung ở giữa, hai vòi tử cung hai bên, buồng trứng dưới đầu vòi, cổ tử cung và âm đạo ở dưới.','<strong>Vòi tử cung</strong> nối buồng tử cung với vùng gần buồng trứng. Trứng và tinh trùng gặp nhau ở đây. Phía dưới là cổ tử cung và âm đạo.']]},
  'polyp-co-tu-cung-va-buong-tu-cung':{heading:'Polyp là gì?',note:'Hình là sơ đồ đơn giản, không đúng tỷ lệ thật.',panels:[
