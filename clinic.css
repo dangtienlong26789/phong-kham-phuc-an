@@ -108,3 +108,25 @@ html.clinic-page{scroll-behavior:auto;scroll-padding-top:var(--clinic-anchor-off
 
 .price-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1rem 0}.price-card h3{margin:0 0 .5rem}.price-card dl{margin:0}.price-card dl>div{display:flex;justify-content:space-between;gap:1rem;padding:.6rem 0;border-top:1px solid var(--line)}.price-card dd{margin:0;font-weight:700;color:var(--teal);white-space:nowrap}
 @media(max-width:1000px){.price-grid{grid-template-columns:1fr}}
+
+/* Hồ sơ bác sĩ gấp gọn; mẹ chạm để mở từng mục. */
+.fold-list{display:grid;gap:.75rem}
+.fold{padding:0}
+.fold>summary{display:grid;grid-template-columns:1fr auto;gap:.1rem .8rem;align-items:center;padding:1rem 1.15rem;cursor:pointer;list-style:none}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary h3{margin:0;font-size:1.15rem;color:var(--teal-dark)}
+.fold>summary span{grid-column:1;color:var(--muted);font-size:.93rem}
+.fold>summary:after{content:"+";grid-column:2;grid-row:1/3;font-size:1.7rem;line-height:1;color:var(--teal)}
+.fold[open]>summary:after{content:"–"}
+.fold>summary:focus-visible{outline:3px solid rgba(22,115,98,.28);outline-offset:-3px;border-radius:14px}
+.fold-body{padding:0 1.15rem 1.15rem;display:grid;gap:1rem}
+.fold-body>*{margin:0;min-width:0}
+@media(max-width:620px){
+.fold-body{padding:0 .75rem .9rem}
+.service-links{gap:.55rem}
+.service-links .card{display:grid;grid-template-columns:1fr auto;align-items:center;padding:.8rem 1rem}
+.service-links .card h3{font-size:1.05rem;margin:0}
+.service-links .card p{display:none}
+.service-links .card span{font-size:0}
+.service-links .card span:after{content:"→";font-size:1.2rem}
+}

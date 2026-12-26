@@ -5,6 +5,6 @@ const main=read('dist/index.html');
 const rewrite=s=>s.replace(/href="#(thai-ky|lich-kham|canh-bao)"/g,'href="./index.html#$1"');
 const header=rewrite(main.match(/<header class="header"[^>]*>[\s\S]*?<\/header>/)[0]);
 const footer=rewrite(main.match(/<footer class="footer">[\s\S]*?<\/footer>/)[0]);
-const img=existsSync(new URL('../dist/images/phong-kham-phuc-an.jpeg',import.meta.url))?'<section class="section"><div class="section-head"><p class="kicker">Không gian thăm khám</p><h2>Hình ảnh bác sĩ tại phòng siêu âm</h2></div><div class="card clinic-photo-panel"><img src="./images/phong-kham-phuc-an.jpeg" alt="Bác sĩ Đặng Tiến Long tại phòng siêu âm" width="1280" height="1050" loading="lazy"><div><h3>Phòng siêu âm</h3><p>Hình ảnh bác sĩ tại nơi làm việc.</p></div></div></section>':'';
+const img=existsSync(new URL('../dist/images/phong-kham-phuc-an.jpeg',import.meta.url))?'<div class="clinic-photo-panel"><img src="./images/phong-kham-phuc-an.jpeg" alt="Bác sĩ Đặng Tiến Long tại phòng siêu âm" width="1280" height="1050" loading="lazy"><div><h4>Phòng siêu âm</h4><p>Hình ảnh bác sĩ tại nơi làm việc.</p></div></div>':'';
 writeFileSync(new URL('../dist/phong-kham-phuc-an.html',import.meta.url),read('content/clinic-template.html').replace('<!--HEADER-->',header.replace('href="./phong-kham-phuc-an.html#dat-lich"','href="./phong-kham-phuc-an.html#dat-lich" aria-current="page"')).replace('<!--FOOTER-->',footer).replace('<!--CLINIC-PHOTO-->',img));
 applySiteFoundation();

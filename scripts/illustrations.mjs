@@ -1,5 +1,26 @@
 // Hình minh họa cách làm trong bài. Chữ và số trong hình (nếu có) luôn được nhắc lại ở chú thích, để đọc được khi phóng chữ hoặc nghe bằng máy đọc.
 export const illustrations={
+ 'thu-thai-hai-vach':{heading:'Vạch thứ hai mờ có tính không?',small:true,note:'C là vạch kiểm tra, T là vạch thử. Mỗi loại que có cách đọc riêng, mẹ xem hướng dẫn trên hộp.',panels:[
+  ['que-thai-1-hai-vach','Que thử thai có hai vạch rõ: vạch kiểm tra C và vạch thử T.','<strong>Hai vạch rõ:</strong> dương tính.'],
+  ['que-thai-2-vach-mo','Que thử thai có vạch kiểm tra C rõ và vạch thử T mờ.','<strong>Vạch thử mờ,</strong> hiện đúng thời gian đọc: thường là dương tính.'],
+  ['que-thai-3-mot-vach','Que thử thai chỉ có một vạch kiểm tra C.','<strong>Chỉ có vạch kiểm tra:</strong> âm tính. Vẫn chưa có kinh thì thử lại sau vài ngày.'],
+  ['que-thai-4-khong-hop-le','Que thử thai không có vạch kiểm tra C, chỉ có vạch thử T.','<strong>Không có vạch kiểm tra:</strong> que không đọc được, thử lại bằng que mới.']]},
+ 'que-thu-rung-trung':{heading:'Đọc kết quả thế nào?',small:true,note:'C là vạch kiểm tra (vạch chứng), T là vạch thử. Que điện tử hiển thị khác, mẹ đọc theo hướng dẫn trên hộp.',panels:[
+  ['que-lh-1-chua-dinh','Que thử rụng trứng có vạch chứng C đậm, vạch thử T nhạt hơn.','<strong>Vạch thử nhạt hơn vạch chứng:</strong> thường chưa phải đỉnh LH.'],
+  ['que-lh-2-dinh','Que thử rụng trứng có vạch thử T đậm bằng vạch chứng C.','<strong>Vạch thử bằng hoặc đậm hơn:</strong> dương tính, thường 1–2 ngày trước rụng trứng.']]},
+ 'xac-dinh-ngay-rung-trung':{heading:'Tính theo chu kỳ thế nào?',note:'Đây là ước tính cho chu kỳ đều 28 ngày. Chu kỳ dài hoặc ngắn hơn thì các ngày này thay đổi. Không dùng để tránh thai.',panels:[
+  ['chu-ky-28-ngay','Lịch 28 ngày của chu kỳ kinh: ngày 1 đến 5 màu đỏ, ngày 9 đến 13 màu xanh nhạt, ngày 14 màu xanh đậm.','<strong>Đỏ, ngày 1–5:</strong> ví dụ những ngày có kinh. <strong>Xanh nhạt, ngày 9–13:</strong> những ngày dễ thụ thai trước rụng trứng. <strong>Xanh đậm, ngày 14:</strong> ngày rụng trứng dự kiến.']]},
+ 'nghiem-phap-duong-huyet':{heading:'Vì sao có ba lần lấy máu với nghiệm pháp 75 g?',note:'Thời gian tính từ lúc uống đường. Trong lúc chờ, mẹ ngồi nghỉ và không ăn.',panels:[
+  ['duong-huyet-ba-lan','Trình tự nghiệm pháp đường huyết: ống máu lúc đói, ly nước đường, ống máu sau 1 giờ, ống máu sau 2 giờ.','<strong>Lần 1:</strong> lúc đói, rồi uống nước đường. <strong>Lần 2:</strong> sau 1 giờ. <strong>Lần 3:</strong> sau 2 giờ.']]},
+ 'nipt':{heading:'Máu của mẹ cho biết thông tin về thai bằng cách nào?',note:'Hình là sơ đồ đơn giản, không đúng tỷ lệ thật. Phần DNA liên quan thai kỳ chủ yếu từ nhau thai nên NIPT là xét nghiệm sàng lọc, không phải chẩn đoán.',panels:[
+  ['nipt-dna-trong-mau','Sơ đồ mạch máu của mẹ: nhiều đoạn DNA tự do màu xanh dương của mẹ và ít đoạn màu xanh lá từ nhau thai.','<strong>Xanh dương:</strong> các đoạn DNA của mẹ. <strong>Xanh lá:</strong> các đoạn DNA từ nhau thai, chiếm phần nhỏ hơn. NIPT phân tích các đoạn này trong máu lấy từ tay mẹ.']]},
+ 'folic':{heading:'Nên bắt đầu từ bao giờ?',note:'Hình dành cho phụ nữ có nguy cơ thông thường. Bác sĩ đã chỉ định liều khác thì mẹ theo đơn.',panels:[
+  ['acid-folic-moc-thoi-gian','Dải thời gian bổ sung acid folic 0,4 mg mỗi ngày: từ khi chuẩn bị mang thai, qua lúc có thai, đến hết 12 tuần đầu.','<strong>0,4 mg (400 microgam) mỗi ngày,</strong> từ khi chuẩn bị mang thai đến hết 12 tuần đầu.']]},
+ 'day-ron-quan-co':{heading:'Dây rốn quấn cổ là gì?',note:'Hình là sơ đồ đơn giản, không đúng tỷ lệ thật. Mẹ không cần xoay người hay tập động tác để tháo vòng dây.',panels:[
+  ['day-ron-quan-co','Sơ đồ tử cung: bé nằm đầu xuống dưới, dây rốn màu tím nối từ bánh rau và vòng qua cổ bé.','<strong>Dây rốn</strong> (tím) đi từ <strong>bánh rau</strong> (đỏ nâu) và vòng qua cổ bé. Bé nhận oxy qua dây rốn, không thở bằng phổi trong bụng mẹ.']]},
+ 'co-tu-cung-ngan':{heading:'Cổ tử cung ngắn là gì?',small:true,note:'Hình là sơ đồ đơn giản, không đúng tỷ lệ thật. Chiều dài phải đo bằng siêu âm đầu dò âm đạo; mẹ không tự cảm nhận được.',panels:[
+  ['co-tu-cung-dai','Sơ đồ cổ tử cung dài và đóng kín, có thước đo chiều dài bên cạnh.','<strong>Cổ tử cung dài,</strong> đóng kín.'],
+  ['co-tu-cung-ngan','Sơ đồ cổ tử cung ngắn hơn, thước đo bên cạnh ngắn lại.','<strong>Cổ tử cung ngắn:</strong> chiều dài từ 25 mm trở xuống ở giữa thai kỳ.']]},
  'tranh-thai-dai-han':{heading:'Ba phương pháp có hiệu quả ra sao?',note:'Hình là sơ đồ đơn giản, không đúng tỷ lệ thật. Vòng đồng và vòng nội tiết nằm ở cùng một vị trí.',panels:[
   ['tranh-thai-vong','Sơ đồ tử cung: vòng tránh thai hình chữ T nằm trong buồng tử cung, hai dây vòng đi qua cổ tử cung xuống âm đạo.','<strong>Vòng tránh thai:</strong> nằm trong buồng tử cung. Dây vòng ngắn, thò xuống âm đạo để kiểm tra và tháo.'],
   ['tranh-thai-que-cay','Sơ đồ cánh tay gập khuỷu: que cấy nằm dưới da mặt trong cánh tay trên.','<strong>Que cấy:</strong> nằm dưới da, ở mặt trong cánh tay trên.']]},
