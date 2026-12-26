@@ -126,7 +126,7 @@ p('hen-phe-quan-thai-ky','Hen phế quản khi mang thai','Kiểm soát hen tố
 ['Khi nào cần cấp cứu?','Khó thở tăng, nói không thành câu, tím tái hoặc thuốc cắt cơn không hiệu quả là dấu hiệu cần cấp cứu.']
 ],['Cùng bác sĩ lập kế hoạch kiểm soát hen và kỹ thuật dùng thuốc hít.','Báo tăng triệu chứng hoặc nhu cầu thuốc cắt cơn.'],'Khó thở dữ dội, tím tái hoặc không đáp ứng thuốc cắt cơn: gọi 115.'),
 p('viem-gan-b-thai-ky','Viêm gan B khi mang thai: bảo vệ bé từ lúc sinh','Xác định tình trạng chức năng gan và tải lượng virus để lập kế hoạch dự phòng lây truyền.',['hbv'],'HBsAg HBV DNA viêm gan B thai kỳ HBIG vaccine sơ sinh',[
-['HBsAg dương tính có nghĩa gì?','Nghĩa là mẹ đang mang virus viêm gan B. Mẹ cần thử men gan và đo lượng virus trong máu (HBV DNA). Nếu HBV DNA trên 200.000 IU/mL, bác sĩ thường kê thuốc kháng virus trong ba tháng cuối để giảm nguy cơ lây cho bé.'],
+['HBsAg dương tính có nghĩa gì?','Nghĩa là mẹ đang mang virus viêm gan B. Mẹ cần thử men gan và đo lượng virus trong máu (HBV DNA). Nếu mẹ có HBsAg dương tính, bác sĩ thường cho uống tenofovir từ quý II đến 3 tháng sau sinh, nhất là khi HBV DNA từ 200.000 IU/mL trở lên hoặc HBeAg dương tính.'],
 ['Mẹ có chắc chắn lây cho con?','Không. Dự phòng đúng giúp giảm nguy cơ. Một số mẹ có tải lượng cao cần thuốc kháng virus theo bác sĩ.'],
 ['Trẻ cần làm gì sau sinh?','Bé cần hai mũi càng sớm càng tốt, tốt nhất trong 12 giờ đầu: vaccine viêm gan B và globulin miễn dịch (HBIG). Trước ngày sinh, mẹ hỏi bệnh viện có sẵn HBIG không. Sau đó bé tiêm đủ các mũi còn lại và xét nghiệm máu theo lịch bác sĩ nhi hẹn để biết đã được bảo vệ chưa.']
 ],['Mang kết quả HBsAg và HBV DNA khi khám.','Thông báo cơ sở sinh trước để bảo đảm dự phòng cho trẻ, không tự dừng thuốc.']),

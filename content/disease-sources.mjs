@@ -7,6 +7,8 @@ export const diseaseSources={
  dxPprom:s('NHS England (Greater Manchester) · PPROM under 37 weeks','https://www.england.nhs.uk/north-west/wp-content/uploads/sites/48/2023/03/GMEC-PPROM-under-37-weeks-FINAL-V3-February-2023.pdf'),
  dxPlatelet:s('SOAP · Đồng thuận 2021 về gây tê khi giảm tiểu cầu','https://www.soap.org/assets/COE/SOAP%20Consensus%20Statement%20Thrombocytopenia%202021.pdf'),
  dxHbv:s('Sở Y tế bang Washington · Viêm gan B và thai kỳ (tiếng Việt)','https://doh.wa.gov/sites/default/files/2025-06/150-311-PerinatalHBVPatientBrochure-Vietnamese.pdf'),
+ dxHbvMoh:s('Bộ Y tế · Hướng dẫn chẩn đoán, điều trị viêm gan vi rút B, QĐ 1740/QĐ-BYT (2026)','https://kcb.vn/upload/2005611/20260617/BYT__QD_ban_hanh_HDCDT_viem_gan_vi_rut_B_-_final_2_signed_8c1b5.pdf'),
+ dxPmtctMoh:s('Bộ Y tế · Hướng dẫn kỹ thuật dự phòng lây truyền HIV, viêm gan B, giang mai từ mẹ sang con, QĐ 678/QĐ-BYT (2025)','https://luatvietnam.vn/y-te/quyet-dinh-678-qd-byt-2025-huong-dan-ky-thuat-du-phong-lay-truyen-hiv-viem-gan-b-giang-mai-tu-me-sang-con-428837-d1.html'),
  dxVaricella:s('HSE Ireland · Varicella in pregnancy (2023)','https://www.hse.ie/eng/about/who/acute-hospitals-division/woman-infants/clinical-guidelines/varicella-in-pregnancy-2023-guideline.pdf'),
  dxGdm:s('PMC · Kiểm tra đường huyết sau sinh (dẫn khuyến cáo ADA)','https://pmc.ncbi.nlm.nih.gov/articles/PMC7206508'),
  dxHypo:s('CDC · Xử trí hạ đường huyết','https://www.cdc.gov/diabetes/treatment/treatment-low-blood-sugar-hypoglycemia.html'),
@@ -25,8 +27,8 @@ export const diseaseSources={
 };
 export const diseaseRefs={
  'u-mat-thai-ky':['dxIcp'],'tuyen-giap-thai-ky':['dxThyroid'],'nhiem-khuan-tiet-nieu-thai-ky':['dxUti'],'vo-oi-non-pprom':['dxPprom'],
- 'giam-tieu-cau-thai-ky':['dxPlatelet'],'viem-gan-b-thai-ky':['dxHbv'],'thuy-dau-thai-ky':['dxVaricella'],'dai-thao-duong':['dxGdm','dxHypo'],
- 'thieu-mau':['dxIron'],'sinh-non':['dxPreterm'],'hiv-thai-ky':['dxHivInfant'],
+ 'giam-tieu-cau-thai-ky':['dxPlatelet'],'viem-gan-b-thai-ky':['dxHbvMoh','dxPmtctMoh','dxHbv'],'thuy-dau-thai-ky':['dxVaricella'],'dai-thao-duong':['dxGdm','dxHypo'],
+ 'thieu-mau':['dxIron'],'sinh-non':['dxPreterm'],'hiv-thai-ky':['dxPmtctMoh','dxHivInfant'],
  'tao-bon-tri-sau-sinh':['dxLaxative'],
  'bi-tieu-sau-sinh':['dxPelvic'],
  'dau-dau-tang-huyet-ap-sau-sinh':['dxPostBp'],
