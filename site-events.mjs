@@ -1,13 +1,13 @@
-// Google Analytics 4 with basic consent mode: the Google tag is not loaded
-// until the visitor explicitly allows anonymous usage statistics.
-const MEASUREMENT_ID='G-9JJ1HLQTGR';
-const CONSENT_KEY='phuc_an_analytics_consent_v1';
-const CONSENT_GRANTED='granted';
-const CONSENT_DENIED='denied';
+// Thống kê bằng GoatCounter: không cookie, không mã nhận dạng, không tải mã của bên thứ ba.
+// Trang chỉ gửi một yêu cầu đếm cho mỗi lượt xem và mỗi lượt nhấn nút liên hệ.
+// Không gửi họ tên, số điện thoại, ngày sinh, từ khóa tìm kiếm hay dữ liệu trong sổ theo dõi.
+const ENDPOINT='https://phucan.goatcounter.com/count';
+const OFF_KEY='phuc_an_analytics_consent_v1';
+const HOSTS=['dangtienlong.vn','www.dangtienlong.vn'];
 
-const safePath=()=>location.pathname||'/';
-const readConsent=()=>{try{return localStorage.getItem(CONSENT_KEY)}catch{return null}};
-const writeConsent=value=>{try{localStorage.setItem(CONSENT_KEY,value)}catch{}};
+// Người đã chọn "Không" ở ô hỏi trước đây vẫn được giữ nguyên lựa chọn.
+const isOff=()=>{try{return localStorage.getItem(OFF_KEY)==='denied'}catch{return false}};
+const setOff=off=>{try{off?localStorage.setItem(OFF_KEY,'denied'):localStorage.removeItem(OFF_KEY)}catch{}};
 
 // Only approved, non-patient campaign labels may enter Analytics.
 const labels={
@@ -16,17 +16,22 @@ const labels={
  campaign:['dat_lich','dat-lich','booking','phong_kham','phuc_an','website','thu_vien','kien_thuc','gioi_thieu','clinic','homepage','clinic_booking'],
  content:['bio','post','story','button','profile','poster','flyer','menu','signature','qr','link','banner']
 };
-const attribution=()=>{
- const query=new URLSearchParams(location.search), params={};
+const campaign=()=>{
+ const query=new URLSearchParams(location.search), out=new URLSearchParams();
  for(const [key,allowed] of Object.entries(labels)){
   const values=query.getAll('utm_'+key);
-  if(values.length!==1)continue;
-  const value=values[0].toLowerCase();
-  if(allowed.includes(value))params[key==='campaign'?'campaign_name':'campaign_'+key]=value;
+  if(values.length===1&&allowed.includes(values[0].toLowerCase()))out.set('utm_'+key,values[0].toLowerCase());
  }
- return params.campaign_source?params:{};
+ return out.has('utm_source')?'?'+out:'';
 };
-const referrer=()=>{try{return new URL(document.referrer).origin}catch{return ''}};
+const pagePath=()=>{
+ try{
+  const url=new URL(document.querySelector('link[rel="canonical"]').href);
+  if(HOSTS.includes(url.hostname))return url.pathname;
+ }catch{}
+ return location.pathname||'/';
+};
+const referrer=()=>{try{const url=new URL(document.referrer);return HOSTS.includes(url.hostname)?'':url.origin}catch{return ''}};
 const classify=link=>{
  const url=new URL(link.href||location.href,location.href);
  if(url.protocol==='tel:')return /^tel:(0942396669|[+]84942396669)$/.test(url.href)?'phone_click':null;
@@ -35,109 +40,51 @@ const classify=link=>{
  if(url.hostname==='maps.app.goo.gl'||(url.hostname==='www.google.com'&&url.pathname.startsWith('/maps')))return 'directions_click';
  if(url.origin!==location.origin)return null;
  if(url.hash==='#dat-lich'||link.classList.contains('booking-cta'))return 'booking_click';
- if(link.classList.contains('permalink'))return 'article_permalink';
- if(url.pathname.includes('/bai-viet/')||link.closest('.knowledge-article'))return 'article_link';
  return null;
 };
 
-let analyticsReady=false;
-const sendEvent=detail=>{
- if(!analyticsReady||typeof window.gtag!=='function')return;
- const params={page_path:detail.path};
-
- window.gtag('event',detail.name,params);
+const send=data=>{
+ if(isOff()||!HOSTS.includes(location.hostname))return;
+ const params=new URLSearchParams(data);
+ params.set('rnd',Math.random().toString(36).slice(2,7));
+ if(navigator.webdriver)params.set('b','153');
+ const url=ENDPOINT+'?'+params;
+ try{if(navigator.sendBeacon&&navigator.sendBeacon(url))return}catch{}
+ new Image().src=url;
 };
-
-const loadAnalytics=()=>{
- if(analyticsReady)return;
- analyticsReady=true;
- window.dataLayer=window.dataLayer||[];
- window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};
- window.gtag('consent','default',{
-  analytics_storage:'granted',
-  ad_storage:'denied',
-  ad_user_data:'denied',
-  ad_personalization:'denied'
- });
- window.gtag('js',new Date());
- window.gtag('config',MEASUREMENT_ID,{
-  page_location:`${location.origin}${safePath()}`,
-  page_title:document.title,
-  page_referrer:referrer(),
-  ...attribution(),
-  allow_google_signals:false,
-  allow_ad_personalization_signals:false
- });
- const script=document.createElement('script');
- script.async=true;
- script.src=`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(MEASUREMENT_ID)}`;
- script.dataset.ga4='true';
- document.head.append(script);
-
-};
-
-const ensureConsentStyles=()=>{
- if(document.querySelector('[data-analytics-consent-style]'))return;
- const style=document.createElement('style');
- style.dataset.analyticsConsentStyle='true';
- style.textContent=`
-  .analytics-consent{position:fixed;z-index:9999;left:50%;bottom:16px;transform:translateX(-50%);width:min(560px,calc(100% - 24px));box-sizing:border-box;display:flex;align-items:center;gap:12px;background:#fff;color:#173b32;border:1px solid #b7d4c7;border-radius:14px;box-shadow:0 8px 28px rgba(25,65,54,.18);padding:8px 8px 8px 14px;font:500 15px/1.4 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-  .analytics-consent[hidden]{display:none}.analytics-consent details{flex:1;min-width:0}.analytics-consent summary{cursor:pointer;list-style:none;padding:6px 0}.analytics-consent summary::-webkit-details-marker{display:none}.analytics-consent summary span{text-decoration:underline;text-underline-offset:3px;white-space:nowrap}.analytics-consent p{margin:4px 0 6px}.analytics-consent-actions{display:flex;flex:none;gap:6px}.analytics-consent button{min-height:44px;min-width:66px;border:1px solid #276f5d;border-radius:10px;background:#fff;color:#27584b;padding:6px 10px;font:700 15px/1.2 inherit;font-family:inherit;cursor:pointer}.analytics-settings{border:0;background:transparent;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font:inherit;padding:6px}
-  .analytics-consent:has(details[open]){flex-direction:column;align-items:stretch}.analytics-consent:has(details[open]) button{flex:1}
-  @media(max-width:650px){body .analytics-consent{padding:6px 6px 6px 12px;font-size:14px}}
- `;
- document.head.append(style);
-};
-
-let consentBox;
-const chooseConsent=value=>{
- const previous=readConsent();
- writeConsent(value);
- if(consentBox)consentBox.hidden=true;
- if(previous&&previous!==value){location.reload();return}
- if(value===CONSENT_GRANTED)loadAnalytics();
-};
-
-const showConsent=focus=>{
- ensureConsentStyles();
- if(!consentBox){
-  consentBox=document.createElement('section');
-  consentBox.className='analytics-consent';
-  consentBox.setAttribute('role','region');
-  consentBox.setAttribute('aria-label','Lựa chọn thống kê website');
-  consentBox.innerHTML='<details><summary>Cho phép thống kê lượt xem? <span>Chi tiết</span></summary><p>Google Analytics ghi nhận trang đã xem, nguồn truy cập và lượt nhấn nút liên hệ. Không gửi họ tên, số điện thoại, ngày sinh hay dữ liệu đặt lịch.</p></details><div class="analytics-consent-actions"><button class="analytics-consent-accept" type="button">Đồng ý</button><button class="analytics-consent-decline" type="button">Không</button></div>';
-  document.body.append(consentBox);
-  consentBox.querySelector('.analytics-consent-accept').addEventListener('click',()=>chooseConsent(CONSENT_GRANTED));
-  consentBox.querySelector('.analytics-consent-decline').addEventListener('click',()=>chooseConsent(CONSENT_DENIED));
- }
- consentBox.hidden=false;
- // Chỉ chuyển tiêu điểm khi mẹ tự mở phần cài đặt, không giành tiêu điểm lúc vừa vào trang.
- if(focus===true)consentBox.querySelector('button')?.focus();
-};
-
-const addSettingsButton=()=>{
- ensureConsentStyles();
- const host=document.querySelector('.footer-in')||document.querySelector('footer')||document.body;
- if(host.querySelector?.('[data-analytics-settings]'))return;
- const button=document.createElement('button');
- button.type='button';
- button.className='analytics-settings';
- button.dataset.analyticsSettings='true';
- button.textContent='Quyền riêng tư & thống kê';
- button.addEventListener('click',()=>showConsent(true));
- host.append(button);
+const countPage=()=>{
+ const data={p:pagePath(),t:document.title,s:String(screen.width)};
+ if(referrer())data.r=referrer();
+ if(campaign())data.q=campaign();
+ send(data);
 };
 
 document.addEventListener('click',event=>{
- if(!analyticsReady)return;
  const link=event.target.closest?.('a[href]'); if(!link)return;
  const name=classify(link); if(!name)return;
- const detail={name,path:safePath()};
- sendEvent(detail);
- window.dispatchEvent(new CustomEvent('site:engagement',{detail}));
+ // Tên sự kiện kèm trang, để biết bài nào dẫn tới đặt lịch.
+ send({p:name+' '+pagePath(),t:name,e:'true'});
 });
 
-addSettingsButton();
-const consent=readConsent();
-if(consent===CONSENT_GRANTED)loadAnalytics();
-else if(consent!==CONSENT_DENIED)showConsent();
+// Cookie của Google Analytics từ trước không còn dùng nữa.
+for(const item of (document.cookie||'').split(';')){
+ const name=item.split('=')[0].trim();
+ if(/^_ga(_|$)/.test(name))for(const domain of ['','; domain=.dangtienlong.vn'])document.cookie=name+'=; max-age=0; path=/'+domain;
+}
+
+const addSwitch=()=>{
+ const host=document.querySelector('.footer-in')||document.querySelector('footer')||document.body;
+ const button=document.createElement('button');
+ const label=()=>{button.textContent=isOff()?'Bật lại thống kê ẩn danh trên máy này':'Tắt thống kê ẩn danh trên máy này'};
+ button.type='button';
+ button.className='analytics-settings';
+ label();
+ button.addEventListener('click',()=>{setOff(!isOff());label()});
+ host.append(button);
+};
+addSwitch();
+
+if(document.visibilityState==='hidden'||document.prerendering){
+ const wait=()=>{if(document.visibilityState!=='visible')return;document.removeEventListener('visibilitychange',wait);countPage()};
+ document.addEventListener('visibilitychange',wait);
+}else countPage();

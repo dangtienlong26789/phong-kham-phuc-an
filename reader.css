@@ -22,8 +22,6 @@ html{scroll-padding-bottom:1rem}
 .policy-body p{margin:.85rem 0}
 .policy-body li{margin-block:.6rem}
 .policy-body .note{padding:1rem 1.15rem;border-left:4px solid #17685b;background:#e5f2eb}
-body .analytics-consent{max-height:70dvh;overflow:auto}
-body .analytics-consent button{min-height:44px}
 body .service-links .card,.article-page,.article-body,.header-in>*{min-width:0;overflow-wrap:anywhere}
 body .header nav a{display:inline-flex;align-items:center;min-height:40px}
 body .header nav{gap:.2rem .9rem}
@@ -41,9 +39,6 @@ body .section{margin-top:clamp(1.7rem,4vw,3rem)}
  .care-bar a{display:flex;justify-content:center;align-items:center;gap:.48rem;font-size:1rem;line-height:1.25;font-weight:700;background:#e5f3ec;color:#13584e;text-decoration:none;border-radius:12px;min-height:46px;max-width:260px;flex:1}
  .care-bar a:last-child{background:#126657;color:white;flex:1.45}
  .care-bar svg{width:20px;height:20px;flex:none}
- /* Keep clinic actions visible even when a browser blocks the consent banner
-    cosmetically or restores focus to a form field. Place visible consent above it. */
- body .analytics-consent{bottom:84px;bottom:calc(84px + env(safe-area-inset-bottom, 0px));max-height:calc(100vh - 100px);max-height:calc(100dvh - 100px - env(safe-area-inset-bottom, 0px));overflow:auto}
  .quick-tools{grid-template-columns:repeat(2,minmax(0,1fr))}
  body input,body select,body textarea{font-size:16px}
 }
@@ -64,10 +59,9 @@ body .section{margin-top:clamp(1.7rem,4vw,3rem)}
  body .article-page .article-page-meta{display:flex;align-items:flex-start;flex-direction:column}
  .policy-links{gap:.3rem 1rem}
  body .policy-body{margin-top:1.2rem}
- body .analytics-consent{padding:12px 14px;font-size:.88rem}
 }
 @media(max-width:359px){.care-bar a{font-size:.9rem}.care-bar svg{display:none}}
-@media print{.care-bar,.policy-links,.analytics-consent,.analytics-settings{display:none!important}}
+@media print{.care-bar,.policy-links,.analytics-settings{display:none!important}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
 body .header nav .nav-booking{background:#17685b;color:white;padding:.5rem .85rem;border-radius:10px}
 @media screen and (min-width:1101px){html{scroll-padding-top:168px}body .header nav .nav-booking:hover{color:white;background:#104f43}}
@@ -156,4 +150,4 @@ body .article-sources:target{background:#eef7f2;border-radius:14px;padding:1rem}
 .tim-nhanh li a{display:flex;align-items:center;justify-content:center;min-height:46px;padding:.3rem .5rem;border:1px solid #edc3c3;border-radius:11px;background:#fff6f5;color:#8c2432;font-weight:650;text-align:center;text-decoration:none}
 .tim-nhanh :focus-visible{outline:3px solid #17685b;outline-offset:2px}
 @media print{.tim-nhanh{display:none!important}}
-body .footer-in .analytics-settings{align-self:flex-start;justify-self:start;margin:0;padding:6px 0;text-align:left}
+body .analytics-settings{border:0;background:transparent;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px;align-self:flex-start;justify-self:start;margin:0;padding:6px 0;text-align:left}

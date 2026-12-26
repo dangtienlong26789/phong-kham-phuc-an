@@ -1,11 +1,11 @@
 // Biểu tượng trang và lớp bảo vệ trình duyệt, chèn vào đầu mọi trang.
-// Google Analytics (chỉ tải khi người xem đồng ý) là nguồn bên ngoài duy nhất được phép.
+// GoatCounter (đếm lượt xem, không cookie) là nơi bên ngoài duy nhất trang được gửi dữ liệu tới.
 export const CSP=[
  "default-src 'self'",
- "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com",
+ "script-src 'self' 'unsafe-inline'",
  "style-src 'self' 'unsafe-inline'",
- "img-src 'self' data: blob: https://*.google-analytics.com https://*.googletagmanager.com",
- "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com",
+ "img-src 'self' data: blob: https://phucan.goatcounter.com",
+ "connect-src 'self' https://phucan.goatcounter.com",
  "object-src 'none'",
  "base-uri 'self'",
  "form-action 'self'"
