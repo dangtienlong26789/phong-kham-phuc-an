@@ -1,14 +1,32 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {holiday} from '../scripts/holiday-notice.mjs';
+import {holidays,holidaySchema} from '../scripts/holiday-notice.mjs';
 const read=f=>readFileSync(new URL('../dist/'+f,import.meta.url),'utf8');
 const count=(s,x)=>s.split(x).length-1;
 const home=read('index.html'),clinic=read('phong-kham-phuc-an.html');
-assert.equal(count(home,'class="holiday-notice"'),1);
-assert.equal(count(clinic,'class="holiday-notice"'),2);
-for(const h of [home,clinic]){assert.ok(h.includes(holiday.title));assert.ok(h.includes(holiday.until));assert.ok(h.includes(holiday.urgent));}
-// Hết đúng 24 giờ của ngày nghỉ, theo giờ Việt Nam.
-assert.equal(Date.parse(holiday.until)-Date.parse(holiday.date+'T00:00:00+07:00'),864e5);
+assert.equal(count(home,'class="holiday-notice"'),holidays.length);
+assert.equal(count(clinic,'class="holiday-notice"'),2*holidays.length);
+for(const h of holidays){
+ for(const page of [home,clinic]){assert.ok(page.includes(h.title));assert.ok(page.includes(h.urgent));}
+ assert.ok(clinic.includes(h.short));
+ // Ẩn đúng lúc hết ngày nghỉ cuối, theo giờ Việt Nam.
+ assert.equal(Date.parse(h.until)-Date.parse(h.last+'T00:00:00+07:00'),864e5);
+}
+// Mỗi lúc chỉ hiện một kỳ nghỉ.
+holidays.slice(1).forEach((h,i)=>assert.ok(Date.parse(h.from)>=Date.parse(holidays[i].until)));
+// Chạy đoạn mã trên trang tại các mốc giờ, đếm kỳ nghỉ đang hiện.
+const code=home.match(/<script data-holiday>([\s\S]*?)<\/script>/)[1];
+const shown=time=>{
+ const els=holidays.map(h=>({dataset:{from:h.from,until:h.until}}));
+ new Function('document','Date',code)({querySelectorAll:()=>els},{now:()=>Date.parse(time),parse:Date.parse});
+ return els.map((x,i)=>x.hidden?null:holidays[i].date).filter(Boolean);
+};
+assert.deepEqual(shown('2027-01-01T23:59:00+07:00'),['2027-01-01']);
+assert.deepEqual(shown('2027-01-02T00:00:00+07:00'),[]);
+assert.deepEqual(shown('2027-01-14T23:59:00+07:00'),[]);
+assert.deepEqual(shown('2027-01-15T00:00:00+07:00'),['2027-02-05']);
+assert.deepEqual(shown('2027-02-10T23:59:00+07:00'),['2027-02-05']);
+assert.deepEqual(shown('2027-02-11T00:00:00+07:00'),[]);
 const schema=[...clinic.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map(m=>JSON.parse(m[1])).find(s=>s.openingHoursSpecification);
-assert.deepEqual(schema.specialOpeningHoursSpecification,[{'@type':'OpeningHoursSpecification',validFrom:holiday.date,validThrough:holiday.date,opens:'00:00',closes:'00:00'}]);
+assert.deepEqual(schema.specialOpeningHoursSpecification,holidaySchema());
 console.log('PASS: thông báo ngày nghỉ.');

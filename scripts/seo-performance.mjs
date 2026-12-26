@@ -1,4 +1,4 @@
-import {holiday} from './holiday-notice.mjs';
+import {holidaySchema} from './holiday-notice.mjs';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {responsiveClinicImages} from './responsive-clinic.mjs';
 import {fileURLToPath} from 'node:url';
@@ -39,7 +39,7 @@ export function optimizePage(html,file){
    {'@type':'OpeningHoursSpecification',dayOfWeek:['Saturday','Sunday'],opens:'07:00',closes:'12:00'}
   ];
   // Google hiểu mở 00:00 và đóng 00:00 là nghỉ cả ngày.
-  schema.specialOpeningHoursSpecification=[{'@type':'OpeningHoursSpecification',validFrom:holiday.date,validThrough:holiday.date,opens:'00:00',closes:'00:00'}];
+  schema.specialOpeningHoursSpecification=holidaySchema();
   delete schema.founder;
   html=html.replace(/<img\b[^>]*\bsrc="\.\/images\/bs-dang-tien-long\.jpeg"[^>]*>/,tag=>{
    const base=tag.replace(/\s+(?:srcset|sizes|fetchpriority|loading)="[^"]*"/g,'');
