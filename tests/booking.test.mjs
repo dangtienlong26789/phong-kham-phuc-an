@@ -51,7 +51,7 @@ console.log('PASS: lời mời đặt lịch theo bài, bài nguy hiểm không 
 
 const clinicPage=read('phong-kham-phuc-an.html');
 assert.equal((clinicPage.match(/id="bang-gia"/g)||[]).length,1);
-assert.ok(clinicPage.includes('350.000 đồng')&&clinicPage.includes('Khám thai và tư vấn miễn phí'));
+assert.ok(clinicPage.includes('350.000 đồng')&&clinicPage.includes('Tư vấn miễn phí'));
 assert.ok(read('dich-vu/tu-van-hiem-muon.html').includes('Phòng khám không thực hiện IUI'));
 // Tổng chi phí hồ sơ sinh ghi trên trang phải khớp với các giá thành phần.
 import {price} from '../content/prices.mjs';

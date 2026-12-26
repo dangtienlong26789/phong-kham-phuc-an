@@ -60,10 +60,8 @@ const serviceLink={
  'tu-van-truoc-mang-thai':'Buổi tư vấn trước mang thai gồm những gì',
  'cham-soc-sau-sinh':'Buổi khám sau sinh gồm những gì'
 };
-// Khám thai miễn phí, còn khám phụ khoa có thu phí, nên chỉ bài thai kỳ mới ghi "Khám thai".
-const adviceOnly=new Set(['phu-khoa','tranh-thai','tien-hon-nhan','hau-san','sua-me']);
-const adviceOnlyIds=new Set(['sang-loc-ung-thu-vu','phat-hien-khoi-o-vu']);
-export const freeLine=article=>adviceOnly.has(article.cat)||adviceOnlyIds.has(article.id)?'Tư vấn miễn phí':article.cat==='hiem-muon'?'Khám và tư vấn miễn phí':'Khám thai và tư vấn miễn phí';
+// Phòng khám chỉ miễn phí tư vấn; khám, siêu âm và xét nghiệm không ghi là miễn phí.
+export const freeLine=()=>'Tư vấn miễn phí';
 export const isUrgentTopic=id=>urgentTopics.has(id);
 export function invite(article){
  if(isUrgentTopic(article.id))return null;
