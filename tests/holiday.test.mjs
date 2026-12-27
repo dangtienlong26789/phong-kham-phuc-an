@@ -30,3 +30,7 @@ assert.deepEqual(shown('2027-02-11T00:00:00+07:00'),[]);
 const schema=[...clinic.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map(m=>JSON.parse(m[1])).find(s=>s.openingHoursSpecification);
 assert.deepEqual(schema.specialOpeningHoursSpecification,holidaySchema());
 console.log('PASS: thông báo ngày nghỉ.');
+// Trang Tết ghi đúng lịch nghỉ Tết Nguyên đán, không lẫn lịch nghỉ Tết Dương lịch.
+const tet=read('tet.html'),dm=x=>Number(x.slice(8))+'/'+Number(x.slice(5,7)),lunar=holidays.find(h=>h.date==='2027-02-05');
+assert.ok(tet.includes('nghỉ Tết Nguyên đán từ thứ Sáu '+dm(lunar.date)+' đến hết thứ Tư '+dm(lunar.last)+'/2027'));
+assert.ok(!tet.includes('Dương lịch')&&!tet.includes('holiday-notice'));
