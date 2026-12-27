@@ -22,7 +22,7 @@ const groups={
  ],
  'hoi-dap':[
   ['Ra máu, rỉ ối, bị ngã, bé ít đạp',['ra-mau','ri-oi','nga-va-dap-bung-khi-mang-thai','thai-may']],
-  ['Đau bụng và cơn gò',['dau-bung-lam-ram-khi-mang-thai','phan-biet-be-truon-con-go']],
+  ['Đau bụng, cơn gò, bé trườn và bé nấc',['dau-bung-lam-ram-khi-mang-thai','phan-biet-be-truon-con-go','be-nac-trong-bung']],
   ['Đau đầu, đau lưng, chuột rút',['dau-dau-khi-mang-thai','dau-lung-dau-khung-chau-thai-ky','chuot-rut-bap-chan-khi-mang-thai']],
   ['Khó thở, hồi hộp, chóng mặt',['kho-tho-khi-mang-thai','hoi-hop-tim-dap-nhanh-khi-mang-thai','chong-mat-choang-khi-mang-thai']],
   ['Nôn nghén, táo bón, tiểu buốt',['nghen','tao-bon-va-tri-khi-mang-thai','tieu-buot']],

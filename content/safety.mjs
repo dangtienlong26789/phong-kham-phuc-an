@@ -1,4 +1,4 @@
-// Các bài về tình huống cần đi viện ngay (té ngã, vàng da), bài tăng cân thai kỳ và bài bé khóc đêm. Dùng chung khuôn với cụm mùa đông (content/winter.mjs).
+// Các bài về tình huống cần đi viện ngay (té ngã, vàng da), bài tăng cân thai kỳ, bé khóc đêm và bé nấc trong bụng. Dùng chung khuôn với cụm mùa đông (content/winter.mjs).
 import {seasonal} from './winter.mjs';
 const s=(title,url)=>({title,url});
 export const safetySources={
@@ -30,7 +30,12 @@ export const safetySources={
  cryICON:s('NHS Gloucestershire · Tờ rơi ICON: bé khóc, bố mẹ có thể vượt qua','https://www.gloshospitals.nhs.uk/documents/9716/Gloucestershire_ICON_Leaflet.pdf'),
  cryMSD:s('MSD Manual · Colic','https://www.msdmanuals.com/home/children-s-health-issues/symptoms-in-infants-and-children/colic'),
  cryGripe:s('Cleveland Clinic · Gripe water for babies','https://health.clevelandclinic.org/gripe-water-for-babies'),
- crySleep:s('AAP · Giấc ngủ an toàn','https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/a-parents-guide-to-safe-sleep.aspx')
+ crySleep:s('AAP · Giấc ngủ an toàn','https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/a-parents-guide-to-safe-sleep.aspx'),
+ hicUTSW:s('UT Southwestern · Fetal hiccups in pregnancy','https://utswmed.org/medblog/fetal-hiccups-pregnancy/'),
+ hicKick:s('Cleveland Clinic · Đếm cử động thai','https://my.clevelandclinic.org/health/articles/23497-kick-counts'),
+ hicStudy:s('Heazell và cộng sự, 2018 · Cử động thai mẹ cảm nhận và thai lưu muộn (nghiên cứu MiNESS)','https://pmc.ncbi.nlm.nih.gov/articles/PMC6042603'),
+ hicRFM:s('NHS Cambridge · Bé cử động ít','https://cuh.nhs.uk/patient-information/reduced-fetal-movements'),
+ hicTommy:s('Tommy’s · Cử động của bé trong thai kỳ','https://www.tommys.org/pregnancy/symptom-checker/baby-fetal-movements')
 };
 const F=seasonal(safetySources,{batch:'safety1',stages:['q1','q2','q3']});
 export const safetyArticles=[
@@ -157,5 +162,34 @@ export const safetyArticles=[
   questions:[['Bé khóc đêm có phải do thiếu canxi không?','Khóc đêm không đủ để nói bé thiếu canxi. Không tự cho bé uống canxi. Bé cần vitamin D hay không thì hỏi bác sĩ Nhi.'],['Mẹ kiêng ăn thì bé có bớt khóc không?','Phần lớn mẹ cho bú không cần kiêng. Nếu bé khóc nhiều kèm nôn, tiêu chảy, máu trong phân hoặc nổi ban, đưa bé đi khám Nhi. Bác sĩ sẽ xem có phải dị ứng đạm sữa bò không.'],['Mẹ cũng khóc và kiệt sức thì sao?','Mẹ nói với người thân và nhờ trông bé để được ngủ. Nếu buồn bã kéo dài hơn 2 tuần, mẹ đi khám. Nếu mẹ có ý nghĩ làm hại mình hoặc bé, đừng ở một mình với bé, tìm giúp đỡ y tế ngay hoặc gọi 115.']],
   prompts:['Bé khóc nhiều như vậy có phải do bệnh không?','Bé bú và tăng cân như thế này đã đủ chưa?','Bé có cần kiểm tra dị ứng đạm sữa bò không?','Tôi quá mệt, ai có thể giúp tôi?'],
   related:['giac-ngu-an-toan-so-sinh','dau-hieu-nguy-hiem-so-sinh','be-bu-du','non-tro-so-sinh','tram-cam-sau-sinh']
+ }),
+ F({
+  id:'be-nac-trong-bung',cat:'hoi-dap',stages:['q2','q3'],sourceDate:'27/12/2026',
+  title:'Em bé nấc trong bụng có sao không?',
+  summary:'Nấc cảm thấy thế nào, khác thai máy ra sao, có tính vào số lần đếm cử động không và khi nào phải đi khám ngay.',
+  refs:['hicUTSW','hicKick','hicStudy','hicRFM','hicTommy'],
+  keywords:'em bé nấc trong bụng thai nhi nấc cụt bé nấc nhiều bụng giật giật đều từng nhịp thai nấc nấc có phải thai máy không dây rốn',
+  quick:['Bé nấc trong bụng thường là bình thường. Mẹ thấy bụng giật nhẹ, đều từng nhịp ở một chỗ.','Không tính cơn nấc vào số lần đếm cử động thai.','Bé cử động ít hơn hoặc khác hẳn mọi ngày: đến khoa sản ngay, dù mẹ vẫn thấy bé nấc.'],
+  table:{title:'Bé đang nấc hay đang máy?',headers:['So sánh','Bé nấc','Bé máy (đạp, xoay, trườn)'],rows:[
+   ['Nhịp','Đều, lặp lại như nhịp gõ','Không đều, lúc mạnh lúc nhẹ'],
+   ['Vị trí','Thường ở một chỗ','Đổi chỗ, có thể khắp bụng'],
+   ['Cảm giác','Giật nhẹ, nảy nhẹ','Đạp, huých, xoay hoặc trườn'],
+   ['Có đếm vào cử động thai không?','Không','Có']
+  ],note:'Nhịp đập đều, trùng với nhịp mạch ở cổ tay mẹ, có thể là mạch máu trong bụng mẹ chứ không phải bé nấc.'},
+  guideTitle:'Hiểu về cơn nấc của bé',
+  faq:[
+   ['Vì sao bé nấc trong bụng?','Nấc là khi cơ hoành của bé co lại từng nhịp. Cơ hoành là cơ giúp bé thở sau này. Bé không chủ động làm việc đó, và cơn nấc thường tự hết.'],
+   ['Từ tháng mấy mẹ cảm nhận được?','Nhiều mẹ nhận ra trong 3 tháng giữa hoặc 3 tháng cuối, khi đã quen với thai máy. Có mẹ không bao giờ cảm thấy bé nấc. Điều đó không có nghĩa là bé có vấn đề.'],
+   ['Bé nấc bao nhiêu lần một ngày là bình thường?','Không có con số chuẩn cho mọi bé. Có bé nấc hằng ngày, có bé thỉnh thoảng mới nấc. Mẹ để ý thói quen riêng của bé mình.'],
+   ['Bé nấc nhiều có phải do dây rốn quấn cổ không?','Chỉ dựa vào cơn nấc thì không kết luận được như vậy. Một nghiên cứu lớn ở Anh thấy nhóm mẹ cảm nhận bé nấc hằng ngày ở cuối thai kỳ có tỷ lệ thai lưu thấp hơn. Nhưng nghiên cứu này không chứng minh nấc bảo vệ bé, nên mẹ không dùng cơn nấc để yên tâm rằng bé khỏe.'],
+   ['Vì sao không đếm cơn nấc?','Nấc là phản xạ, không phải bé chủ động cử động. Nếu đếm cả cơn nấc, mẹ có thể tưởng bé máy đủ trong khi bé đang cử động ít đi.']
+  ],
+  actions:['Ngồi hoặc nằm nghiêng nghỉ vài phút, đặt tay lên bụng để cảm nhận nhịp.','Phân biệt nấc với thai máy theo bảng trên.','Để ý bé có vẫn đạp, xoay như mọi ngày không. Đây mới là điều quan trọng.','Không cần làm gì để bé hết nấc. Không lắc hoặc ấn mạnh vào bụng.','Không dùng máy nghe tim thai tại nhà để tự trấn an.','Kể với bác sĩ ở lần khám tới nếu mẹ còn băn khoăn.'],
+  attention:'Bé cử động ít hơn, ngừng cử động hoặc khác hẳn mọi ngày: đến khoa sản ngay, kể cả ban đêm. Không chờ đến hôm sau, không chờ đếm đủ số lần, dù mẹ vẫn thấy bé nấc. Cơn nấc bỗng dài hoặc nhiều hơn hẳn mọi ngày làm mẹ lo: liên hệ khoa sản trong ngày để được kiểm tra. Ra máu, rỉ ối hoặc đau bụng nhiều: đến khoa sản ngay. Ra máu ồ ạt, ngất hoặc co giật: gọi 115.',
+  myth:'Bé còn nấc nghĩa là bé vẫn khỏe?',
+  answer:'Chưa chắc. Cơn nấc không cho biết chắc bé có khỏe hay không. Nếu bé đạp, xoay ít hơn mọi ngày, mẹ vẫn phải đến khoa sản ngay.',
+  questions:[['Bé nấc có khó chịu hay thiếu oxy không?','Bé chưa thở bằng phổi trong bụng mẹ, mà nhận oxy qua dây rốn. Cơn nấc thông thường không làm bé ngạt.'],['Mẹ ăn cay hoặc uống nước lạnh có làm bé nấc không?','Chưa có bằng chứng rõ. Mẹ không cần kiêng món nào chỉ vì bé nấc.'],['Bé nấc trong bụng thì sinh ra có hay nấc không?','Trẻ sơ sinh nào cũng có thể nấc, nhất là sau bú. Nấc trong bụng không cho biết trước điều gì.']],
+  prompts:['Bé nấc nhiều như vậy có cần siêu âm không?','Bé của tôi cử động thế nào là bình thường?','Tôi có cần đếm cử động thai hằng ngày không?','Khi thấy bé máy ít, tôi gọi hoặc đến đâu?'],
+  related:['thai-may','day-ron-quan-co','phan-biet-be-truon-con-go','non-tro-so-sinh']
  })
 ];
