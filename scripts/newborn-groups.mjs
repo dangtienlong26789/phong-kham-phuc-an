@@ -4,7 +4,7 @@ const groups=[
  ['Dinh dưỡng và bú sữa',['be-bu-du','sut-can-so-sinh','non-tro-so-sinh']],
  ['Các vấn đề thường gặp',['vang-da-so-sinh','phan-tre-so-sinh','tre-so-sinh-nhieu-ri-mat','cham-soc-ron-tre-so-sinh','tam-va-cham-soc-da-so-sinh']],
  ['Dấu hiệu bất thường cần đi khám',['dau-hieu-nguy-hiem-so-sinh','sot-ha-than-nhiet-so-sinh','tho-kho-khe-tho-nhanh-so-sinh']],
- ['Giấc ngủ và an toàn',['giac-ngu-an-toan-so-sinh']],
+ ['Giấc ngủ, quấy khóc và an toàn',['be-khoc-dem','giac-ngu-an-toan-so-sinh']],
  ['Sàng lọc, tiêm chủng và lịch khám',['sang-loc-so-sinh','lich-tiem-kham-tre-so-sinh']]
 ];
 export function newbornIndex(articles,esc,prefix='./',heading=true){

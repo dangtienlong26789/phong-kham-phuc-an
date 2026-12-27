@@ -145,6 +145,7 @@ const INTENTS=[
  [w('dat vong|vong tranh thai|que cay|cay que'),['tranh-thai-dai-han']],
  [q=>BABY.test(q)&&!inBelly(q)&&!w('ho dau hong').test(q)&&w('ho|so mui').test(q)&&!w('ho hap|ho so|ho tro|ho ga|ho ham|thai').test(q),['tho-kho-khe-tho-nhanh-so-sinh']],
  [w('san dich|hau san ra mau'),['san-dich-sau-sinh']],
+ [q=>!inBelly(q)&&(w('khoc dem|quay khoc|khoc da de|colic|rung lac (?:be|con|em be)').test(q)||BABY.test(q)&&w('khoc|quay dem|hay quay').test(q))&&!w('me (?:hay |cu )?(?:khoc|buon)|toi (?:hay |cu )?khoc|muon khoc').test(q)&&!w('sot|co giat|tim tai|tim moi|kho tho|bo bu|khong bu|lo do|li bi|non|vang da|lanh nguoi').test(q),['be-khoc-dem']],
  [w('trong nguoi buon|buon chan|tram cam|hay khoc|baby blues|stress|lo au'),['tram-cam-sau-sinh']],
  [w('chay mau chan rang|chay mau rang|dau rang|nho rang|tram rang|sau rang|cao rang|rang khon'),['cham-soc-rang-mieng-khi-mang-thai']],
  [q=>BLEED.test(q)&&!BLEEDNOT.test(q)&&!w('kinh|sau khoet chop|que cay|dat vong').test(q),['ra-mau','thai-ngoai-tu-cung']],

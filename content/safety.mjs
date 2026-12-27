@@ -1,4 +1,4 @@
-// Các bài về tình huống cần đi viện ngay (té ngã, vàng da) và bài tăng cân thai kỳ. Dùng chung khuôn với cụm mùa đông (content/winter.mjs).
+// Các bài về tình huống cần đi viện ngay (té ngã, vàng da), bài tăng cân thai kỳ và bài bé khóc đêm. Dùng chung khuôn với cụm mùa đông (content/winter.mjs).
 import {seasonal} from './winter.mjs';
 const s=(title,url)=>({title,url});
 export const safetySources={
@@ -23,7 +23,14 @@ export const safetySources={
  gainMayo:s('Mayo Clinic · Pregnancy weight gain: What’s healthy?','https://www.mayoclinic.org/health/pregnancy-weight-gain/pr00111'),
  gainObesity:s('AAFP · Obesity in pregnancy (tóm tắt khuyến cáo ACOG)','https://www.aafp.org/pubs/afp/issues/2013/0501/p606.html'),
  gainAsian:s('Nghiên cứu Đông Nam Á · Áp dụng mức tăng cân IOM và ngưỡng BMI châu Á','https://pmc.ncbi.nlm.nih.gov/articles/PMC11703048/'),
- gainPre:s('Kaiser Permanente · Preeclampsia','https://healthy.kaiserpermanente.org/health-wellness/health-encyclopedia/he.preeclampsia.hw2834')
+ gainPre:s('Kaiser Permanente · Preeclampsia','https://healthy.kaiserpermanente.org/health-wellness/health-encyclopedia/he.preeclampsia.hw2834'),
+ cryNHS:s('NHS · Dỗ bé khóc','https://www.nhs.uk/baby/caring-for-a-newborn/soothing-a-crying-baby/'),
+ cryColic:s('NHS · Colic (khóc dạ đề)','https://www.nhs.uk/conditions/colic/'),
+ cryAAP:s('AAP · Calming a fussy baby','https://www.healthychildren.org/English/ages-stages/baby/crying-colic/Pages/Calming-A-Fussy-Baby.aspx'),
+ cryICON:s('NHS Gloucestershire · Tờ rơi ICON: bé khóc, bố mẹ có thể vượt qua','https://www.gloshospitals.nhs.uk/documents/9716/Gloucestershire_ICON_Leaflet.pdf'),
+ cryMSD:s('MSD Manual · Colic','https://www.msdmanuals.com/home/children-s-health-issues/symptoms-in-infants-and-children/colic'),
+ cryGripe:s('Cleveland Clinic · Gripe water for babies','https://health.clevelandclinic.org/gripe-water-for-babies'),
+ crySleep:s('AAP · Giấc ngủ an toàn','https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/a-parents-guide-to-safe-sleep.aspx')
 };
 const F=seasonal(safetySources,{batch:'safety1',stages:['q1','q2','q3']});
 export const safetyArticles=[
@@ -118,5 +125,37 @@ export const safetyArticles=[
   questions:[['Một tuần tăng 1 kg có đáng lo không?','Nếu mẹ thấy khỏe, không phù mặt, phù tay, không đau đầu, thì cân lại sau vài ngày và báo ở lần khám tới. Nếu có các dấu hiệu đó, mẹ đến khoa sản ngay.'],['Mẹ không tăng cân nhưng bé vẫn lớn thì sao?','Nếu bé phát triển tốt và mẹ ăn uống được, bác sĩ có thể chỉ cần theo dõi thêm. Mẹ vẫn nên báo để được kiểm tra.'],['Ăn Tết xong tăng 2–3 kg thì làm gì?','Mẹ không nhịn ăn để bù lại. Quay về bữa ăn thường ngày, bớt bánh kẹo, nước ngọt và báo bác sĩ ở lần khám tới. Có phù mặt, đau đầu hoặc nhìn mờ thì đi khám ngay.']],
   prompts:['Cả thai kỳ mẹ nên tăng bao nhiêu cân?','Theo BMI của tôi, mức tăng nào là phù hợp?','Tôi đang tăng nhanh hay chậm so với tuổi thai này?','Tôi có cần gặp chuyên gia dinh dưỡng không?'],
   related:['an-uong','van-dong','dai-thao-duong','thai-nho','tien-san-giat','an-tet-khi-mang-thai']
+ }),
+ F({
+  id:'be-khoc-dem',cat:'so-sinh',stages:['post'],sourceDate:'27/12/2026',
+  title:'Bé khóc đêm: vì sao và dỗ bé thế nào?',
+  summary:'Các lý do bé hay khóc, cách dỗ từng bước, khóc kiểu nào phải đi khám ngay và làm gì khi bố mẹ quá mệt.',
+  refs:['cryNHS','cryColic','cryAAP','cryICON','cryMSD','cryGripe','crySleep'],
+  keywords:'bé khóc đêm quấy khóc khóc dạ đề colic khóc không nín khóc thét dỗ bé bé không chịu ngủ con quấy đêm đầy hơi rung lắc bé',
+  quick:['Xem lần lượt: bé đói, tã bẩn, nóng hoặc lạnh, cần ợ hơi, hay chỉ muốn được bế.','Khóc kèm sốt, bỏ bú, lừ đừ, nôn xanh hoặc tiếng khóc khác hẳn mọi khi: đưa bé đi khám ngay.','Quá mệt thì đặt bé nằm ngửa trong nôi trống rồi ra ngoài vài phút. Không bao giờ rung lắc bé.'],
+  table:{title:'Bé khóc, bố mẹ kiểm tra gì trước?',headers:['Lý do hay gặp','Dấu hiệu','Bố mẹ làm gì'],rows:[
+   ['Đói','Quay đầu tìm vú, mút tay','Cho bú, kể cả khi vừa bú cách đó không lâu'],
+   ['Tã ướt hoặc bẩn','Tã nặng, da mông đỏ','Thay tã, lau sạch và để da khô'],
+   ['Nóng hoặc lạnh','Sờ ngực hoặc gáy thấy nóng, đổ mồ hôi hoặc thấy lạnh','Bớt hoặc thêm một lớp áo. Thấy bé nóng hoặc lạnh khác thường thì đo nhiệt độ'],
+   ['Đầy hơi','Vặn mình, co chân sau bú','Bế thẳng, vỗ lưng nhẹ cho bé ợ'],
+   ['Mệt hoặc bị kích thích nhiều','Ngáp, quay mặt đi','Tắt bớt đèn, giảm tiếng ồn, ôm bé yên tĩnh'],
+   ['Muốn được bế','Nín khi được ôm','Ôm bé. Bế nhiều không làm hư bé']
+  ],note:'Có lúc bé khóc mà không tìm ra lý do. Nếu bé vẫn bú tốt, không sốt và tỉnh táo giữa các cơn khóc, thường không phải do bố mẹ làm sai.'},
+  guideTitle:'Hiểu tiếng khóc của bé',
+  faq:[
+   ['Bé khóc bao nhiêu là bình thường?','Bé nào cũng khóc, có bé khóc nhiều hơn hẳn. Bé thường khóc tăng dần từ khoảng 2 tuần tuổi, nhiều nhất lúc 6–8 tuần, rồi giảm dần. Cơn khóc hay đến vào chiều tối và ban đêm.'],
+   ['Khóc dạ đề là gì?','Đó là khi bé khỏe mạnh nhưng khóc nhiều, khó dỗ mà không rõ lý do. Bác sĩ hay nghĩ đến khi bé khóc hơn 3 giờ mỗi ngày, hơn 3 ngày mỗi tuần. Phần lớn bé đỡ khi được 3–4 tháng. Trước khi gọi là khóc dạ đề, bé cần được khám để loại trừ bệnh.'],
+   ['Có nên cho bé uống men, thuốc đầy hơi hoặc nước lá không?','Không tự cho bé uống. Chưa có bằng chứng tốt rằng thuốc đầy hơi hoặc siro thảo dược làm bé bớt khóc. Nước lá, nước đường và mật ong không an toàn cho bé sơ sinh.'],
+   ['Dỗ bé ngủ thế nào cho an toàn?','Khi bé ngủ, đặt bé nằm ngửa trong nôi riêng, nệm phẳng, không gối, chăn lỏng hay thú bông. Nếu quấn bé, quấn vừa phải và ngừng khi bé có dấu hiệu tập lẫy. Không nằm ôm bé ngủ trên ghế sofa, vì rất dễ ngủ quên.'],
+   ['Bố mẹ quá mệt, muốn nổi cáu thì sao?','Nhiều bố mẹ từng thấy như vậy. Đặt bé nằm ngửa trong nôi trống, đóng cửa và ra ngoài vài phút để thở. Gọi người thân đến giúp. Khi đã bình tĩnh, quay lại xem bé. Để bé khóc vài phút trong nôi an toàn không làm hại bé.'],
+   ['Vì sao không được rung lắc bé?','Đầu bé nặng và cổ còn yếu. Rung lắc mạnh, dù chỉ vài giây, có thể gây chảy máu não, mù hoặc tử vong. Dặn cả ông bà và người trông bé điều này.']
+  ],
+  actions:['Nhìn bé trước: màu môi, nhịp thở, bé có tỉnh táo không. Có dấu hiệu lạ thì đi khám, không dỗ tiếp.','Cho bú, thay tã và xem bé nóng hay lạnh.','Bế thẳng, vỗ lưng nhẹ cho bé ợ hơi.','Tìm sợi tóc hoặc chỉ quấn ở ngón tay, ngón chân bé. Nới quần áo chật.','Ôm bé sát người, đi lại chậm, hát nhỏ hoặc bật tiếng ồn đều đều, để nhỏ và xa bé.','Thử mỗi cách khoảng 5 phút rồi mới đổi. Đổi liên tục dễ làm bé khó chịu hơn.','Thay phiên nhau trông bé để ai cũng được ngủ.'],
+  attention:'Bé khóc kèm một trong các dấu hiệu sau thì đưa bé đi khám ngay: sốt từ 38°C hoặc lạnh bất thường, bỏ bú, lừ đừ, mềm nhũn, nôn xanh, bụng chướng, máu trong phân, sưng ở bẹn hoặc bìu. Khóc thét the thé, khóc yếu ớt, khóc liên tục dỗ cách nào cũng không nín, hoặc khóc sau khi bị ngã, bị rung lắc: cũng đi khám ngay. Tím môi, ngừng thở, khó thở rõ, co giật hoặc không đáp ứng: gọi 115.',
+  myth:'Bé khóc là bế ngay thì sẽ quen hơi, hư bé?',
+  answer:'Không. Bé sơ sinh chưa biết “làm nũng”. Được bế và vỗ về giúp bé thấy an toàn. Bố mẹ cứ ôm bé khi bé cần.',
+  questions:[['Bé khóc đêm có phải do thiếu canxi không?','Khóc đêm không đủ để nói bé thiếu canxi. Không tự cho bé uống canxi. Bé cần vitamin D hay không thì hỏi bác sĩ Nhi.'],['Mẹ kiêng ăn thì bé có bớt khóc không?','Phần lớn mẹ cho bú không cần kiêng. Nếu bé khóc nhiều kèm nôn, tiêu chảy, máu trong phân hoặc nổi ban, đưa bé đi khám Nhi. Bác sĩ sẽ xem có phải dị ứng đạm sữa bò không.'],['Mẹ cũng khóc và kiệt sức thì sao?','Mẹ nói với người thân và nhờ trông bé để được ngủ. Nếu buồn bã kéo dài hơn 2 tuần, mẹ đi khám. Nếu mẹ có ý nghĩ làm hại mình hoặc bé, đừng ở một mình với bé, tìm giúp đỡ y tế ngay hoặc gọi 115.']],
+  prompts:['Bé khóc nhiều như vậy có phải do bệnh không?','Bé bú và tăng cân như thế này đã đủ chưa?','Bé có cần kiểm tra dị ứng đạm sữa bò không?','Tôi quá mệt, ai có thể giúp tôi?'],
+  related:['giac-ngu-an-toan-so-sinh','dau-hieu-nguy-hiem-so-sinh','be-bu-du','non-tro-so-sinh','tram-cam-sau-sinh']
  })
 ];
