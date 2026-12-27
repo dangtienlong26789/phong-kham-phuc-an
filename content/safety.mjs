@@ -1,4 +1,4 @@
-// Các bài về tình huống cần đi viện ngay (té ngã, vàng da), bài tăng cân thai kỳ, bé khóc đêm và bé nấc trong bụng. Dùng chung khuôn với cụm mùa đông (content/winter.mjs).
+// Các bài về tình huống cần đi viện ngay (té ngã, vàng da), bài tăng cân thai kỳ, bé khóc đêm, bé nấc trong bụng và thai to. Dùng chung khuôn với cụm mùa đông (content/winter.mjs).
 import {seasonal} from './winter.mjs';
 const s=(title,url)=>({title,url});
 export const safetySources={
@@ -35,7 +35,12 @@ export const safetySources={
  hicKick:s('Cleveland Clinic · Đếm cử động thai','https://my.clevelandclinic.org/health/articles/23497-kick-counts'),
  hicStudy:s('Heazell và cộng sự, 2018 · Cử động thai mẹ cảm nhận và thai lưu muộn (nghiên cứu MiNESS)','https://pmc.ncbi.nlm.nih.gov/articles/PMC6042603'),
  hicRFM:s('NHS Cambridge · Bé cử động ít','https://cuh.nhs.uk/patient-information/reduced-fetal-movements'),
- hicTommy:s('Tommy’s · Cử động của bé trong thai kỳ','https://www.tommys.org/pregnancy/symptom-checker/baby-fetal-movements')
+ hicTommy:s('Tommy’s · Cử động của bé trong thai kỳ','https://www.tommys.org/pregnancy/symptom-checker/baby-fetal-movements'),
+ bigVN:s('Bệnh viện Nguyễn Tri Phương · Quan điểm về thai to theo ACOG 2020','https://bvnguyentriphuong.com.vn/nghien-cuu-duoc-dang-tai-tren-tap-chi-quoc-te/quan-diem-ve-thai-to-theo-acog-2020'),
+ bigCRICO:s('CRICO/Harvard · Hướng dẫn về thai to','https://www.rmf.harvard.edu/clinician-resources/guidelines-algorithms/2022/ob-guideline-files/guideline23-macrosomia'),
+ bigQN:s('Bệnh viện Đa khoa Quảng Nam · Chẩn đoán và xử trí thai to','https://bvdkquangnam.vn/index.php/ao-to-nckh/ao-to-nhan-vien-bv/5514-2025-01-19-01-33-43'),
+ bigTG:s('Bệnh viện Phụ Sản Tiền Giang · Thai to: nguy cơ cho mẹ và bé','https://bvphusantiengiang.vn/chuyen-de-thai-to-fetal-macrosomia-nguy-co-gi-cho-me-va-be/'),
+ bigTrial:s('Đại học Warwick · Nghiên cứu Big Baby (Lancet, 2025)','https://warwick.ac.uk/fac/med/research/ctu/trials/bigbaby/')
 };
 const F=seasonal(safetySources,{batch:'safety1',stages:['q1','q2','q3']});
 export const safetyArticles=[
@@ -191,5 +196,33 @@ export const safetyArticles=[
   questions:[['Bé nấc có khó chịu hay thiếu oxy không?','Bé chưa thở bằng phổi trong bụng mẹ, mà nhận oxy qua dây rốn. Cơn nấc thông thường không làm bé ngạt.'],['Mẹ ăn cay hoặc uống nước lạnh có làm bé nấc không?','Chưa có bằng chứng rõ. Mẹ không cần kiêng món nào chỉ vì bé nấc.'],['Bé nấc trong bụng thì sinh ra có hay nấc không?','Trẻ sơ sinh nào cũng có thể nấc, nhất là sau bú. Nấc trong bụng không cho biết trước điều gì.']],
   prompts:['Bé nấc nhiều như vậy có cần siêu âm không?','Bé của tôi cử động thế nào là bình thường?','Tôi có cần đếm cử động thai hằng ngày không?','Khi thấy bé máy ít, tôi gọi hoặc đến đâu?'],
   related:['thai-may','day-ron-quan-co','phan-biet-be-truon-con-go','non-tro-so-sinh']
+ }),
+ F({
+  id:'thai-to',cat:'benh-ly',stages:['q3'],sourceDate:'27/12/2026',
+  title:'Thai to: mẹ cần biết gì và có phải sinh mổ không?',
+  summary:'Thế nào là thai to, vì sao số cân trên siêu âm chỉ là ước tính, khi nào bác sĩ bàn chuyện sinh mổ và mẹ nên làm gì.',
+  refs:['bigVN','bigCRICO','bigQN','bigTG','bigTrial'],
+  keywords:'thai to thai nhi to con to bé to quá thai lớn thai 4kg thai 4000g thai nặng cân có phải mổ không macrosomia kẹt vai',
+  quick:['Thai to thường được hiểu là bé nặng từ khoảng 4 kg trở lên. Phần lớn các bé này vẫn khỏe.','Số cân trên siêu âm chỉ là ước tính, có thể lệch vài trăm gam.','Thai to không có nghĩa là chắc chắn phải mổ. Mẹ không nhịn ăn để bé nhỏ lại.'],
+  table:{title:'Khi nào bác sĩ bàn đến sinh mổ vì thai to?',headers:['Tình huống','Cân nặng ước tính','Ý nghĩa'],rows:[
+   ['Mẹ không bị đái tháo đường (ACOG, Mỹ)','Từ 5 kg','Có thể cân nhắc mổ chủ động'],
+   ['Mẹ bị đái tháo đường (ACOG, Mỹ)','Từ 4,5 kg','Có thể cân nhắc mổ chủ động'],
+   ['Một số bệnh viện ở Việt Nam','Từ khoảng 4 kg','Bàn cách sinh sớm hơn, tùy khung chậu và sức khỏe của mẹ']
+  ],note:'Đây là mốc để bác sĩ và mẹ cùng bàn, không phải mốc bắt buộc phải mổ. Mỗi bệnh viện có quy trình riêng.'},
+  guideTitle:'Hiểu về thai to',
+  faq:[
+   ['Vì sao số cân trên siêu âm có thể sai?','Máy không cân được bé. Máy đo đầu, bụng và xương đùi rồi tính ra cân nặng. Sai số thường khoảng 10–15%, và bé càng to thì càng dễ sai. Ví dụ siêu âm báo 4 kg, khi sinh bé có thể nặng từ khoảng 3,4 đến 4,6 kg.'],
+   ['Vì sao bé to?','Lý do hay gặp là đái tháo đường khi mang thai, mẹ thừa cân từ trước, tăng cân nhiều, từng sinh bé to hoặc thai quá ngày dự sinh. Có bé to chỉ vì bố mẹ cao lớn.'],
+   ['Bé to có nguy cơ gì khi sinh?','Mẹ có thể chuyển dạ lâu, rách tầng sinh môn, chảy máu nhiều sau sinh hoặc phải mổ. Bé có thể bị kẹt vai khi sinh, hoặc hạ đường huyết sau sinh. Những việc này không xảy ra với mọi bé to, và ê-kíp đỡ sinh được tập huấn để xử trí.'],
+   ['Có nên gây chuyển dạ sớm cho bé đỡ to không?','Không tự xin sinh sớm. Hướng dẫn của Mỹ không khuyên gây chuyển dạ trước 39 tuần chỉ vì nghi thai to. Một nghiên cứu lớn ở Anh năm 2025 thử gây chuyển dạ từ 38 tuần, và kết quả chưa thật rõ ràng. Mẹ có đái tháo đường hoặc bệnh khác thì thời điểm sinh do bác sĩ quyết định riêng.'],
+   ['Từng mổ lấy thai, lần này thai to thì sao?','Nghi thai to không có nghĩa là mẹ chắc chắn không được sinh thường. Bác sĩ sẽ xem vết mổ cũ, cân nặng bé và nơi sinh có mổ cấp cứu ngay được không.']
+  ],
+  actions:['Chưa làm nghiệm pháp đường huyết thì hỏi bác sĩ để làm. Đã làm rồi thì hỏi có cần kiểm tra lại không.','Ăn đủ bữa, đủ đạm và rau. Bớt nước ngọt, trà sữa, bánh kẹo. Không nhịn ăn và không cắt hết tinh bột.','Đi bộ hoặc vận động vừa sức nếu bác sĩ không dặn hạn chế.','Đang điều trị đái tháo đường thì đo đường huyết và dùng thuốc đúng lời dặn.','Đi khám đúng hẹn, nhất là khi gần hoặc quá ngày dự sinh.','Chọn nơi sinh có thể mổ cấp cứu và có bác sĩ sơ sinh. Bàn trước kế hoạch sinh thường và kế hoạch dự phòng.'],
+  attention:'Bé cử động ít hơn hoặc khác hẳn mọi ngày, vỡ ối, ra máu, đau bụng nhiều hoặc cơn gò đều và mạnh dần: đến khoa sản ngay, không chờ lịch hẹn. Mẹ khát nhiều, tiểu nhiều kèm nôn hoặc rất mệt: đi khám ngay, nhất là khi có đái tháo đường. Ra máu ồ ạt, ngất, co giật hoặc thấy dây rốn thò ra ngoài: gọi 115.',
+  myth:'Thai to là bé khỏe, càng to càng tốt?',
+  answer:'Không hẳn. Bé quá to có thể khó sinh hơn, và đôi khi là dấu hiệu đường huyết của mẹ cao. Bé có cân nặng phù hợp và mẹ khỏe mới là tốt nhất.',
+  questions:[['Siêu âm báo bé to hơn tuổi thai 1–2 tuần có phải thai to không?','Chưa chắc. Máy so số đo của bé với mức trung bình. Bác sĩ cần xem bách phân vị, ngày dự sinh đã tính đúng chưa và đà lớn qua nhiều lần siêu âm.'],['Nước ối nhiều kèm bé to thì sao?','Mẹ nên hỏi bác sĩ về đường huyết. Hai dấu hiệu này có thể đi cùng nhau khi mẹ bị đái tháo đường, nhưng cũng có lý do khác.'],['Sau sinh, bé to cần theo dõi gì?','Bé có thể cần cho bú sớm và kiểm tra đường huyết, nhất là khi mẹ bị đái tháo đường. Nhân viên y tế cũng xem tay và vai bé cử động đều không.']],
+  prompts:['Bé của tôi có to thật không, sai số khoảng bao nhiêu?','Tôi có thể sinh thường không, vì sao?','Tôi có cần kiểm tra lại đường huyết không?','Nếu quá ngày dự sinh thì kế hoạch là gì?'],
+  related:['sai-so-can-nang-thai','dai-thao-duong','danh-gia-sinh-thuong-hay-mo','tang-can-khi-mang-thai','thai-qua-ngay-du-sinh']
  })
 ];

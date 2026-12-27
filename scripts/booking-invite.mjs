@@ -11,7 +11,7 @@ set('sieu-am-hinh-thai sieu-am-binh-thuong-van-co-di-tat sieu-am-tim-thai-chuyen
 set('tan-mau-bam-sinh-thalassemia-thai-ky','Hỏi bác sĩ về xét nghiệm Thalassemia','Mang theo phiếu công thức máu gần nhất của hai vợ chồng, nếu có.');
 set('nipt','Khám và tư vấn NIPT tại Phúc An','Không cần nhịn ăn, làm được trong mọi giờ khám. Mang theo phiếu siêu âm gần nhất.');
 set('so-sanh-xet-nghiem-di-truyen-thai choc-oi sinh-thiet-gai-rau nipt-thap-sieu-am-bat-thuong do-mo-da-gay-tang','Hỏi bác sĩ về lựa chọn sàng lọc phù hợp',phieu);
-set('hieu-sieu-am sai-so-can-nang-thai thai-nho vong-dau-vong-bung-thai vong-dau-thai-nho vong-dau-thai-lon xuong-dui-ngan','Kiểm tra sự phát triển của bé',phieu);
+set('hieu-sieu-am sai-so-can-nang-thai thai-nho thai-to vong-dau-vong-bung-thai vong-dau-thai-nho vong-dau-thai-lon xuong-dui-ngan','Kiểm tra sự phát triển của bé',phieu);
 set('nghiem-phap-duong-huyet','Đặt lịch làm nghiệm pháp đường huyết','Chọn giờ trước 9h sáng thứ 7 hoặc Chủ nhật. Hết giờ sớm, mẹ đến trước 9h để lấy số chờ.');
 set('dai-thao-duong dai-thao-duong-thai-ky-ngay-tet','Trao đổi về đường huyết thai kỳ','Mang theo kết quả xét nghiệm và nhật ký đường huyết nếu có.');
 set('xet-nghiem-ban-dau thu-thai-hai-vach beta-hcg nghen','Đặt lịch khám thai lần đầu','Mang theo kết quả que thử, xét nghiệm và danh sách thuốc đang dùng.');

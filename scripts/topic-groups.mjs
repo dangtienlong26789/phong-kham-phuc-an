@@ -18,7 +18,7 @@ const groups={
   ['Phù chân, tê tay',['phu-chan-cuoi-thai-ky','hoi-chung-ong-co-tay']],
   ['Thiếu máu, tan máu bẩm sinh, huyết khối',['thieu-mau','tan-mau-bam-sinh-thalassemia-thai-ky','giam-tieu-cau-thai-ky','huyet-khoi-thai-ky']],
   ['Tử cung, buồng trứng và túi thai',['tu-dich-duoi-mang-dem','u-xo-tu-cung-thai-ky','nang-buong-trung-thai-ky']],
-  ['Thai nhỏ, thai quá ngày',['thai-nho','thai-qua-ngay-du-sinh']]
+  ['Thai nhỏ, thai to, thai quá ngày',['thai-nho','thai-to','thai-qua-ngay-du-sinh']]
  ],
  'hoi-dap':[
   ['Ra máu, rỉ ối, bị ngã, bé ít đạp',['ra-mau','ri-oi','nga-va-dap-bung-khi-mang-thai','thai-may']],
