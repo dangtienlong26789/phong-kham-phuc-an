@@ -86,7 +86,7 @@ export const illustrations={
   ['day-an-toan-dung','Dây chéo đi qua vai, giữa hai vú và cạnh bụng bầu; dây ngang nằm thấp dưới bụng.','<strong>Đúng:</strong> dây chéo qua vai và giữa hai vú. Dây ngang đặt thấp, dưới bụng.'],
   ['day-an-toan-sai','Dây ngang thắt qua giữa bụng bầu và không có dây chéo trước ngực.','<strong>Sai:</strong> dây ngang đè lên bụng, dây chéo luồn ra sau lưng.']]},
  'be-khoc-dem':{afterWarning:true,small:true,title:'Dỗ bé trong đêm: xem nhanh bằng hình',note:'Bé có một trong các dấu hiệu ở khung đỏ phía trên thì đưa đi khám ngay, không dỗ tiếp.',panels:[
-  ['khoc-1-vo-o-hoi','Mẹ bế bé thẳng đứng, đầu bé tựa vai mẹ, một tay đỡ mông, một tay vỗ lưng bé.','<strong>1. Vỗ ợ hơi:</strong> bế bé thẳng, đỡ mông, vỗ lưng nhẹ.'],
+  ['khoc-1-vo-o-hoi','Mẹ bế bé thẳng đứng, đầu bé tựa vai mẹ, một tay đỡ mông, một tay vỗ lưng bé.','<strong>1. Vỗ ợ hơi:</strong> bế bé thẳng, đỡ mông, vỗ lưng nhẹ. Bé chưa cứng cổ thì đỡ cả đầu và cổ.'],
   ['khoc-2-om-di-lai','Bố ôm bé sát ngực, đi lại chậm và hát nhỏ trong đêm.','<strong>2. Ôm bé sát người,</strong> đi lại chậm, hát nhỏ. Để mặt bé luôn thoáng.'],
   ['khoc-3-dat-noi-nghi','Bé nằm ngửa trong nôi trống, mẹ ngồi nghỉ ở phòng bên cạnh.','<strong>3. Quá mệt:</strong> đặt bé nằm ngửa trong nôi trống, ra ngoài nghỉ vài phút rồi quay lại xem bé.'],
   ['khoc-4-khong-rung-lac','Hai tay người lớn rung lắc bé, có dấu gạch chéo đỏ.','<strong>4. Không bao giờ rung lắc bé,</strong> dù chỉ vài giây.']]},
