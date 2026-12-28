@@ -25,7 +25,9 @@ const alert=(q,part)=>assert.ok(alertFor(q)?.title.includes(part),q+' → '+aler
 for(const q of ['em bé ít đạp','be it dap','thai máy yếu','không thấy thai máy','thai máy giảm','con khong dap'])alert(q,'cử động');
 for(const q of ['ra máu','ra huyết','ra dịch hồng','bầu ra máu nâu'])alert(q,'ra máu');
 alert('ra máu sau sinh','sau sinh');alert('rỉ ối','ối');alert('ra nước','ối');alert('nhìn mờ','tiền sản giật');alert('huyết áp cao','tiền sản giật');
-alert('co giật','115');alert('khó thở','115');alert('bé bỏ bú','Bé sơ sinh');alert('bé sốt','Bé sơ sinh');alert('vàng da','vàng da');
+alert('co giật','115');alert('khó thở','115');alert('bé bỏ bú','Bé sơ sinh');alert('bé sốt','Bé sơ sinh');
+for(const q of ['bé mềm nhũn','bé khó đánh thức','bé vàng da khó đánh thức']){alert(q,'Bé sơ sinh');assert.match(alertFor(q).text,/mềm nhũn, khó đánh thức hoặc không đáp ứng: gọi 115/);assert.ok(rankResults(records,q)[0].url.includes('dau-hieu-nguy-hiem-so-sinh'),q);}
+assert.equal(alertFor('phân bé mềm nhũn'),null);alert('vàng da','vàng da');
 alert('đau bụng dữ dội','Đau bụng');alert('bầu sốt 39 độ','38°C');for(const q of ['bà bầu bị ngã','ngã cầu thang','nga xe may','va đập bụng','té ngồi','ngã có ảnh hưởng đến em bé không'])alert(q,'bị ngã');
 alert('muốn tự tử','làm hại');alert('không muốn sống nữa','làm hại');
 for(const q of ['ngứa','ngua','ngứa tay','ngứa lòng bàn chân','bầu bị ngứa','ngứa về đêm','ngứa khắp người','ngứa bụng','ngứa có ảnh hưởng đến em bé không','bà bầu nổi mẩn ngứa','ứ mật thai kỳ','ngua long ban tay','da bị ngứa khi mang thai']){alert(q,'bị ngứa');assert.equal(alertFor(q).level,'soon');assert.ok(rankResults(records,q)[0].url.includes('u-mat'),q);}

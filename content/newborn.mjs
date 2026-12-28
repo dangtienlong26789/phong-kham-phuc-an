@@ -2,6 +2,7 @@ const s=(title,url)=>({title,url});
 export const newbornSources={
  nbWHO:s('WHO · Chăm sóc trẻ sơ sinh','https://www.who.int/tools/your-life-your-health/life-phase/newborns-and-children-under-5-years/caring-for-newborns'),
  nbPNC:s('WHO · Chăm sóc sau sinh, hướng dẫn 2022','https://iris.who.int/bitstream/handle/10665/352658/9789240045989eng.pdf'),
+ nbUrgentNHS:s('NHS · Khi nào cần cấp cứu cho trẻ dưới 5 tuổi','https://www.nhs.uk/baby/health/when-to-get-urgent-medical-help-for-babies-and-children-under-5/'),
  nbDanger:s('WHO · Essential Newborn Care: dấu hiệu nguy hiểm','https://cdn.who.int/media/docs/default-source/mca-documents/nbh/enc-course/provider-guides/who-enc-2-provider-guide-11.03.2022c.pdf'),
  nbMilk:s('AAP · Nhận biết bé bú đủ','https://www.healthychildren.org/English/ages-stages/baby/breastfeeding/Pages/How-to-Tell-if-Baby-is-Getting-Enough-Milk.aspx'),
  nbWeek:s('AAP · Tuần đầu của trẻ sơ sinh','https://www.healthychildren.org/English/ages-stages/prenatal/delivery-beyond/Pages/Bringing-Baby-Home.aspx'),
@@ -19,6 +20,8 @@ export const newbornSources={
  nbVisit:s('WHO · Chăm sóc sức khỏe sau sinh','https://www.who.int/tools/your-life-your-health/life-phase/pregnancy--birth-and-after-childbirth/getting-the-health-services-you-need')
 };
 const alert='Nếu bé tím môi/lưỡi, ngừng thở, khó thở rõ, co giật hoặc không đáp ứng, gọi 115. Bé sơ sinh sốt, lạnh bất thường, bỏ bú hoặc lừ đừ cần được khám cấp cứu ngay, không chờ lịch hẹn.';
+// Riêng bài dấu hiệu nguy hiểm: mềm nhũn, khó đánh thức thuộc nhóm gọi 115.
+const alertDanger='Nếu bé tím môi/lưỡi, ngừng thở, khó thở rõ, co giật, mềm nhũn, khó đánh thức hoặc không đáp ứng, gọi 115. Bé sơ sinh sốt, lạnh bất thường, bỏ bú, hoặc lừ đừ nhưng vẫn đánh thức được cần được khám cấp cứu ngay, không chờ lịch hẹn.';
 const A=(id,title,summary,faq,actions,attention,refs,keywords,related,urgent=false)=>({id,cat:'so-sinh',stages:['post'],title,summary,faq,know:faq.map(x=>x[1]),actions,attention,refs,keywords,related,urgent,sourceDate:'18/12/2026',batch:'newborn12'});
 export const newbornArticles=[
 A('vang-da-so-sinh','Vàng da trẻ sơ sinh: khi nào cần đi khám?','Phân biệt vàng da thường gặp với dấu hiệu cần đo bilirubin và điều trị kịp thời.',[
@@ -47,10 +50,10 @@ A('sot-ha-than-nhiet-so-sinh','Trẻ sơ sinh sốt hoặc hạ thân nhiệt: x
 ],['Ghi nhiệt độ, thời điểm, cách đo và biểu hiện đi kèm.','Giữ bé ấm vừa phải trên đường đi viện.','Nếu bé có sốt hoặc thân nhiệt bất thường kèm bỏ bú, đi khám ngay.'],alert,['nbFever','nbDanger','nbPNC'],'sốt 38 độ hạ thân nhiệt nhiệt kế lạnh nhiễm trùng',['dau-hieu-nguy-hiem-so-sinh','tho-kho-khe-tho-nhanh-so-sinh'],true),
 A('dau-hieu-nguy-hiem-so-sinh','Dấu hiệu nguy hiểm ở trẻ sơ sinh: khi nào cần cấp cứu?','Danh sách dễ nhớ dành cho gia đình trong 28 ngày đầu; không chờ bé có đủ các dấu hiệu.',[
 ['Hô hấp và màu da','Tím môi hoặc lưỡi, thở rên, lõm ngực rõ, thở nhanh kéo dài từ khoảng 60 lần/phút khi yên, ngừng thở hoặc khó thở đều là dấu hiệu cần xử trí ngay.'],
-['Bú và tri giác','Bé đột ngột bỏ bú, bú rất yếu, khó đánh thức, mềm nhũn, ít cử động, co giật hoặc phản ứng khác thường cần khám cấp cứu.'],
+['Bú và tri giác','Bé mềm nhũn, khó đánh thức hoặc co giật: gọi 115. Bé đột ngột bỏ bú, bú rất yếu, ít cử động, lừ đừ nhưng vẫn đánh thức được hoặc phản ứng khác thường: đưa đi cấp cứu ngay.'],
 ['Nhiệt độ, vàng da và tiêu hóa','Sốt hoặc hạ thân nhiệt, vàng da trong 24 giờ đầu hoặc đến lòng bàn tay chân, nôn xanh, bụng chướng, máu trong phân, tiểu ít rõ đều đáng lo.'],
 ['Nhiễm trùng tại chỗ','Rốn đỏ lan, mủ rốn kèm bé mệt, mắt đỏ sưng có mủ hoặc tổn thương da lan rộng cần đánh giá nhanh. Trẻ sơ sinh có thể bệnh nặng dù chưa sốt.']
-],['Nếu có dấu hiệu nguy hiểm, đến khoa Cấp cứu/Nhi/Sơ sinh ngay.','Nếu bé không thở bình thường, tím hoặc không đáp ứng, gọi 115, bật loa ngoài và làm theo lời nhân viên cấp cứu.','Mang giấy ra viện và thông tin bú, nhiệt độ, số tã nếu có; không trì hoãn để thu thập đủ.'],alert,['nbPNC','nbDanger','nbFever'],'cấp cứu sơ sinh bỏ bú tím tái lừ đừ co giật thở nhanh nôn xanh',['sot-ha-than-nhiet-so-sinh','tho-kho-khe-tho-nhanh-so-sinh','vang-da-so-sinh'],true),
+],['Nếu có dấu hiệu nguy hiểm, đến khoa Cấp cứu/Nhi/Sơ sinh ngay.','Nếu bé không thở bình thường, tím, co giật, mềm nhũn, khó đánh thức hoặc không đáp ứng, gọi 115, bật loa ngoài và làm theo lời nhân viên cấp cứu.','Mang giấy ra viện và thông tin bú, nhiệt độ, số tã nếu có; không trì hoãn để thu thập đủ.'],alertDanger,['nbPNC','nbDanger','nbFever','nbUrgentNHS'],'cấp cứu sơ sinh bỏ bú tím tái lừ đừ co giật thở nhanh nôn xanh',['sot-ha-than-nhiet-so-sinh','tho-kho-khe-tho-nhanh-so-sinh','vang-da-so-sinh'],true),
 A('non-tro-so-sinh','Nôn trớ, ọc sữa ở trẻ sơ sinh','Trớ nhẹ thường gặp, nhưng nôn xanh hoặc nôn mạnh cần khám ngay.',[
 ['Trớ khác nôn thế nào?','Trớ thường là một ít sữa chảy ra miệng, bé vẫn thoải mái và tăng cân. Nôn là tống dịch ra mạnh hơn, có thể kèm quấy khóc, mệt hoặc bụng chướng.'],
 ['Giảm trớ an toàn?','Cho bú theo tín hiệu đói no, không ép hết bình; giữ bé thẳng khi thức trong tay người lớn sau bú, vỗ ợ nhẹ nếu cần. Kiểm tra khớp ngậm và tốc độ núm bình.'],

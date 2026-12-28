@@ -72,7 +72,9 @@ const foulLochia=(q,raw)=>(w('san dich').test(q)||(POST.test(q)&&w('dich|khi hu'
  &&(!hasAccent(raw)||/hôi|thối|mùi lạ|mùi khó chịu/.test(raw))&&!w('khong (?:co )?(?:mui )?hoi').test(q);
 const FEVER=w('sot|non ra mau|non nhieu|khong giu duoc nuoc|non lien tuc|non khong ngung');
 const CHEST=w('kho tho|hut hoi|dau nguc|tuc nguc|ngat|ngat xiu|xiu|co giat|bat tinh');
-const BABYSICK=w('sot|bo bu|khong bu|khong chiu bu|bu kem|bu yeu|tim tai|tim moi|tim nguoi|co giat|kho tho|ngung tho|tho nhanh|tho rit|lo do|lu du|li bi|ngu li bi|kho danh thuc|ha than nhiet|lanh nguoi|vang da|non (?:ra )?(?:dich |mat |nuoc )?(?:mau )?(?:xanh|mat)');
+// "Phân bé mềm nhũn", "rốn mềm nhũn" không phải bé mềm nhũn.
+const LIMPNOT=w('(?:phan|ron|thop|bung)(?: [a-z]+){0,3} mem nhun');
+const BABYSICK=w('sot|bo bu|khong bu|khong chiu bu|bu kem|bu yeu|tim tai|tim moi|tim nguoi|co giat|kho tho|ngung tho|tho nhanh|tho rit|lo do|lu du|li bi|ngu li bi|kho danh thuc|mem nhun|ha than nhiet|lanh nguoi|vang da|non (?:ra )?(?:dich |mat |nuoc )?(?:mau )?(?:xanh|mat)');
 const SELF_ACCENT=/tự tử|tự sát|tự hại|muốn chết|không muốn sống|chết đi|làm hại (?:mình|bản thân|bé|con|em bé)/;
 const SELF=w('tu sat|muon chet|khong muon song|lam hai ban than|lam hai con|lam hai be|tu lam hai');
 
@@ -164,7 +166,7 @@ const INTENTS=[
  [q=>BABY.test(q)&&!inBelly(q)&&w('bo bu|khong bu|khong chiu bu|bu kem|bu yeu|bu it|luoi bu|bu bao nhieu').test(q),['dau-hieu-nguy-hiem-so-sinh','be-bu-du']],
  [q=>BABY.test(q)&&!inBelly(q)&&w('sot|ha than nhiet|lanh nguoi').test(q),['sot-ha-than-nhiet-so-sinh','dau-hieu-nguy-hiem-so-sinh']],
  [q=>BABY.test(q)&&!inBelly(q)&&w('kho tho|tho nhanh|kho khe|tho rit|khut khit|nghet mui').test(q),['tho-kho-khe-tho-nhanh-so-sinh']],
- [q=>BABY.test(q)&&!inBelly(q)&&w('co giat|tim tai|tim moi|tim nguoi|lo do|li bi|ngu li bi|ngung tho|kho danh thuc').test(q),['dau-hieu-nguy-hiem-so-sinh']],
+ [q=>BABY.test(q)&&!inBelly(q)&&w('co giat|tim tai|tim moi|tim nguoi|lo do|li bi|ngu li bi|ngung tho|kho danh thuc|mem nhun').test(q)&&!LIMPNOT.test(q),['dau-hieu-nguy-hiem-so-sinh']],
  [(q,raw)=>motherYellow(q,raw)||w('gan nhiem mo|hellp|suy gan|viem gan e').test(q),['vang-da-khi-mang-thai','u-mat-thai-ky','viem-gan-b-thai-ky']],
  [(q,raw)=>w('vang da|vang mat').test(q)&&!motherYellow(q,raw),['vang-da-so-sinh']],[w('tro sua|oc sua|non tro|tro|oc'),['non-tro-so-sinh']],
  [w('ghen mat|ri mat|dau mat|do ghen'),['tre-so-sinh-nhieu-ri-mat']],[w('rung ron|cham soc ron|ve sinh ron|ron tre|ron be|ron uot'),['cham-soc-ron-tre-so-sinh']],
@@ -257,8 +259,8 @@ const HOSPITAL='Đến khoa sản của bệnh viện gần nhất. Không chờ
 const ALERTS={
  fall:{title:'Mẹ bầu bị ngã, va đập bụng: khi nào đi ngay?',text:'Va đập vào bụng, tai nạn xe, hoặc ngã khi thai từ 20 tuần: đến khoa sản ngay, dù chưa thấy đau. Ra máu, rỉ ối, đau bụng, gò cứng hoặc bé ít đạp: đi ngay ở mọi tuổi thai. Đau dữ dội, ngất hoặc ra máu nhiều: gọi 115.',link:bv('nga-va-dap-bung-khi-mang-thai'),label:'Bị ngã phải làm gì'},
  self:{title:'Mẹ đang nghĩ đến việc làm hại mình hoặc em bé?',text:'Mẹ không có lỗi và có thể được giúp. Tìm sự giúp đỡ y tế ngay, nhờ người tin cậy ở bên cạnh. Nếu đang gặp nguy hiểm, gọi 115.',link:bv('tram-cam-sau-sinh'),label:'Đọc cách tìm hỗ trợ'},
- baby:{title:'Bé sơ sinh có dấu hiệu này: đưa đi khám ngay',text:'Bé sơ sinh sốt, lạnh bất thường, bỏ bú hoặc lừ đừ cần khám cấp cứu ngay, không chờ lịch hẹn. Tím môi, ngừng thở, khó thở rõ, co giật hoặc không đáp ứng: gọi 115.',link:bv('dau-hieu-nguy-hiem-so-sinh'),label:'Dấu hiệu nguy hiểm ở bé'},
- jaundice:{title:'Bé vàng da: khi nào đi khám ngay?',text:'Vàng da trong 24 giờ đầu, vàng tới lòng bàn tay hoặc bàn chân, bú kém, lừ đừ, khó đánh thức hoặc phân bạc màu: đi viện ngay. Nếu chính mẹ đang mang thai hoặc mới sinh bị vàng da, mẹ cũng cần đến bệnh viện ngay.',link:bv('vang-da-so-sinh'),label:'Đọc về vàng da'},
+ baby:{title:'Bé sơ sinh có dấu hiệu này: đưa đi khám ngay',text:'Bé sơ sinh sốt, lạnh bất thường, bỏ bú, hoặc lừ đừ nhưng vẫn đánh thức được: cần khám cấp cứu ngay, không chờ lịch hẹn. Tím môi, ngừng thở, khó thở rõ, co giật, mềm nhũn, khó đánh thức hoặc không đáp ứng: gọi 115.',link:bv('dau-hieu-nguy-hiem-so-sinh'),label:'Dấu hiệu nguy hiểm ở bé'},
+ jaundice:{title:'Bé vàng da: khi nào đi khám ngay?',text:'Vàng da trong 24 giờ đầu, vàng tới lòng bàn tay hoặc bàn chân, bú kém, lừ đừ hoặc phân bạc màu: đi viện ngay. Mềm nhũn hoặc khó đánh thức: gọi 115. Nếu chính mẹ đang mang thai hoặc mới sinh bị vàng da, mẹ cũng cần đến bệnh viện ngay.',link:bv('vang-da-so-sinh'),label:'Đọc về vàng da'},
  liver:{title:'Mẹ bầu vàng da hoặc vàng mắt: đến bệnh viện ngay',text:'Đây có thể là dấu hiệu bệnh gan nặng khi mang thai, cần khám và xét nghiệm máu ngay. Đến bệnh viện có khoa sản và khoa cấp cứu, không chờ lịch hẹn. Mẹ mới sinh cũng vậy. Lơ mơ, lú lẫn, co giật, ngất hoặc chảy máu nhiều: gọi 115.',link:bv('vang-da-khi-mang-thai'),label:'Vì sao phải đi ngay'},
  move:{title:'Bé cử động ít hơn hoặc mất cử động: đi khám ngay',text:'Nếu mẹ đã cảm nhận thai máy mà bé cử động ít hơn, mất hoặc khác hẳn thường ngày: đến khoa sản của bệnh viện gần nhất ngay, không chờ đến hôm sau.',link:bv('thai-may'),label:'Đọc về thai máy'},
  bleed:{title:'Mẹ bầu ra máu: đi khám ngay',text:HOSPITAL+' Ra máu nhiều, đau bụng dữ dội, đau vai, choáng hoặc ngất: gọi 115.',link:bv('ra-mau'),label:'Ra máu phải làm gì'},
@@ -280,7 +282,7 @@ export function alertFor(query){
  if(fell(q,raw))return ALERTS.fall;
  if(notMoving(q,raw))return ALERTS.move;
  const yellow=motherYellow(q,raw);
- if(!yellow&&BABY.test(q)&&!inBelly(q)&&!w('cho con bu|cho be bu').test(q)&&BABYSICK.test(q))return w('vang da').test(q)&&!w('bo bu|sot|li bi|lo do').test(q)?ALERTS.jaundice:ALERTS.baby;
+ if(!yellow&&BABY.test(q)&&!inBelly(q)&&!w('cho con bu|cho be bu').test(q)&&BABYSICK.test(q)&&!LIMPNOT.test(q))return w('vang da').test(q)&&!w('bo bu|sot|li bi|lo do|kho danh thuc|mem nhun').test(q)?ALERTS.jaundice:ALERTS.baby;
  if(!yellow&&w('vang da|vang mat').test(q)&&(!hasAccent(raw)||/vàng (?:da|mắt)/.test(raw)))return ALERTS.jaundice;
  if(BLEED.test(q)&&!BLEEDNOT.test(q)&&!MENO.test(q)&&!w('kinh').test(q))return POST.test(q)?ALERTS.postbleed:ALERTS.bleed;
  if(WATER.test(q)&&!w('hut|vat|sua|mat|mui|mieng|mo hoi|quan ao|nuoc tieu|nuoc dai|vet mo|vet khau|ron|tai').test(q)&&!(babyOut(q)&&!w('oi').test(q)))return ALERTS.water;
