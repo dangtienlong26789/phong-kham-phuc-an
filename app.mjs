@@ -240,7 +240,9 @@ get('clear-form').addEventListener('click', () => {
   get('weeks').focus();
 });
 
-showExample();
+// Mở trang để trống: số mẫu chỉ hiện khi bấm “Dùng ca mẫu”, tránh nhầm với kết quả của mẹ.
+syncFields();
+render();
 
 const openDoppler = setupDoppler(() => ({ weeks: get('weeks').value, days: get('days').value }));
 const tools = [

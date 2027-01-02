@@ -18,7 +18,7 @@ holidays.slice(1).forEach((h,i)=>assert.ok(Date.parse(h.from)>=Date.parse(holida
 const code=home.match(/<script data-holiday>([\s\S]*?)<\/script>/)[1];
 const shown=time=>{
  const els=holidays.map(h=>({dataset:{from:h.from,until:h.until}}));
- new Function('document','Date',code)({querySelectorAll:()=>els},{now:()=>Date.parse(time),parse:Date.parse});
+ new Function('document','Date','matchMedia',code)({querySelectorAll:q=>q==='.holiday-notice'?els:[]},{now:()=>Date.parse(time),parse:Date.parse},()=>({matches:false}));
  return els.map((x,i)=>x.hidden?null:holidays[i].date).filter(Boolean);
 };
 assert.deepEqual(shown('2027-01-01T23:59:00+07:00'),['2027-01-01']);
@@ -32,3 +32,6 @@ console.log('PASS: thông báo ngày nghỉ.');
 const tet=read('tet.html'),dm=x=>Number(x.slice(8))+'/'+Number(x.slice(5,7)),lunar=holidays.find(h=>h.date==='2027-02-05');
 assert.ok(tet.includes('nghỉ Tết Nguyên đán từ thứ Sáu '+dm(lunar.date)+' đến hết thứ Tư '+dm(lunar.last)+'/2027'));
 assert.ok(!tet.includes('Dương lịch')&&!tet.includes('holiday-notice'));
+// Dòng rút gọn trên điện thoại ghi đủ ngày nghỉ.
+for(const h of holidays)for(const page of [home,clinic])assert.ok(page.includes('<summary>'+h.line+'</summary>')&&h.line.includes(dm(h.last)+'/2027'));
+assert.ok(lunar.line.includes(dm(lunar.date)));

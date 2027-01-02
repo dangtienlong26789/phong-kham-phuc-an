@@ -32,6 +32,7 @@ export function compactHeader(s,file,prefix){
  s=s.replace(/<div class="head-tools">[\s\S]*?<\/div>/,'').replace(/<script data-head-js>[\s\S]*?<\/script>/,'').replace(/<script type="module" src="[^"]*site-header\.mjs[^"]*"><\/script>/,'');
  const alert=(file==='index.html'?'':prefix+'index.html')+'#canh-bao';
  const tools='<div class="head-tools"><a class="head-alert" href="'+alert+'" aria-label="Dấu hiệu cảnh báo">Cảnh báo</a><button type="button" data-head="tim" aria-expanded="false" aria-controls="tim-toan-trang" aria-label="Tìm kiếm">'+icon(magnifier)+'</button><button type="button" data-head="menu" aria-expanded="false" aria-controls="menu-chinh">'+icon('M4 7h16 M4 12h16 M4 17h16')+'Menu</button></div>';
+ s=s.replace(/<a class="nav-clinic"[^>]*>[^<]*<\/a>/g,'').replace('<a class="nav-alert"',()=>'<a class="nav-clinic" href="'+prefix+'phong-kham-phuc-an.html">Phòng khám</a><a class="nav-clinic" href="'+prefix+'phong-kham-phuc-an.html#bang-gia">Bảng giá</a><a class="nav-alert"');
  return s.replace(/<header class="header"[^>]*>/,'<header class="header"'+(searchOpen.includes(file)?' data-tim-san':'')+'>')
   .replace(/<nav (?:id="menu-chinh" )?aria-label="Điều hướng chính">/,tools+'<nav id="menu-chinh" aria-label="Điều hướng chính">')
   .replace(/<form (?:id="tim-toan-trang" )?class="site-search shell"/,'<form id="tim-toan-trang" class="site-search shell"')
@@ -59,9 +60,10 @@ export function enhance(s,file,prefix){
   if([...early,...prenatal].some(a=>file==='bai-viet/'+a.id+'.html'))s=s.replace('Tác giả · ThS. BSCKII Đặng Tiến Long','Thư viện · Đồng hành cùng mẹ và bé');
  }
  if(file!=='index.html')s=s.replace('index.html#thai-ky">Thai kỳ của tôi</a>','index.html#thai-ky">Thai kỳ</a>');
- s=s.replace(/<link rel="stylesheet" data-reader[^>]*>/g,'').replace('</head>','<link rel="stylesheet" data-reader href="'+prefix+'reader.css?v=84"></head>');
+ s=s.replace(/<link rel="stylesheet" data-reader[^>]*>/g,'').replace('</head>','<link rel="stylesheet" data-reader href="'+prefix+'reader.css?v=85"></head>');
  s=s.replace(/<nav class="policy-links shell"[\s\S]*?<\/nav>/g,'').replace(/<nav class="care-bar"[\s\S]*?<\/nav>/g,'').replaceAll(' · Phiên bản 3.3','');
  const info=prefix+'chinh-sach.html';
- const booking=file==='phong-kham-phuc-an.html'?'#dat-lich':prefix+'phong-kham-phuc-an.html#dat-lich';
+ // Trang phòng khám đã có hướng dẫn đặt lịch, nên nút ở thanh dưới mở thẳng trang chọn giờ.
+ const booking=file==='phong-kham-phuc-an.html'?'https://cal.com/phongkhamphucan/dat-lich-kham':prefix+'phong-kham-phuc-an.html#dat-lich';
  return s.replace('</footer>','<nav class="policy-links shell" aria-label="Thông tin website"><a href="'+info+'#bien-tap">Biên tập y khoa</a><a href="'+info+'#bao-mat">Quyền riêng tư</a><a href="'+info+'#pham-vi">Giới hạn sử dụng</a></nav></footer><nav class="care-bar" aria-label="Thao tác nhanh"><a href="'+prefix+'tim-kiem.html" data-tim-nhanh aria-label="Tìm kiếm">'+icon(magnifier)+'Tìm</a><a href="tel:0942396669" aria-label="Gọi phòng khám">'+icon('M6 3h4l2 5-2.5 1.5a11 11 0 0 0 5 5L16 12l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2z')+'Gọi</a><a href="https://zalo.me/0942396669" target="_blank" rel="noopener noreferrer">'+icon(chat)+'Zalo</a><a href="'+booking+'">'+icon(calendar)+'Đặt lịch khám</a></nav>');
 }

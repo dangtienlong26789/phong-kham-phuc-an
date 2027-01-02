@@ -23,7 +23,7 @@ assert.match(css,/\.care-bar\{display:flex;position:fixed;[^}]*bottom:0/);
 assert.doesNotMatch(css,/body:has\([^\n]*\)\s*\.care-bar\s*\{\s*display:none/);
 for(const file of readdirSync(base,{recursive:true}).filter(x=>x.endsWith('.html')&&!/(^|\/)(google[0-9a-f]+\.html$|content\/)|^dist\//.test(x))){
  const html=readFileSync(new URL(file,base),'utf8');
- assert.match(html,/data-reader href="(?:\.\.\/|\.\/)reader\.css\?v=84"/,file);
+ assert.match(html,/data-reader href="(?:\.\.\/|\.\/)reader\.css\?v=85"/,file);
  const nav=html.match(/<nav class="care-bar"[^>]*>[\s\S]*?<\/nav>/)?.[0];
- assert.ok(nav?.includes('https://zalo.me/0942396669')&&nav.includes('#dat-lich')&&nav.includes('tel:0942396669'),file);
+ assert.ok(nav?.includes('https://zalo.me/0942396669')&&nav.includes(file==='phong-kham-phuc-an.html'?'https://cal.com/phongkhamphucan/dat-lich-kham':'#dat-lich')&&nav.includes('tel:0942396669'),file);
 }
