@@ -7,7 +7,7 @@ export const holidays=[
   title:'Phòng khám nghỉ Tết Dương lịch thứ Sáu 1/1/2027',
   text:'Ngày này phòng khám không nhận đặt lịch và không khám trực tiếp. Các ngày khác khám bình thường; thứ Bảy 2/1 mở cửa 07:00 – 12:00.',
   short:'<strong>Phòng khám xin nghỉ Tết Dương lịch 1 ngày, thứ Sáu 1/1/2027.</strong> Các mẹ chọn giúp phòng khám một ngày khác để đến khám nhé. Chúc mẹ và bé năm mới bình an, mạnh khỏe!'},
- {date:'2027-02-05',last:'2027-02-10',from:'2027-01-15T00:00:00+07:00',until:'2027-02-11T00:00:00+07:00',name:'Lịch nghỉ Tết Nguyên đán',
+ {date:'2027-02-05',last:'2027-02-10',from:'2027-01-02T00:00:00+07:00',until:'2027-02-11T00:00:00+07:00',name:'Lịch nghỉ Tết Nguyên đán',
   title:'Phòng khám nghỉ Tết Nguyên đán từ 5/2 đến hết 10/2/2027',
   text:'Buổi khám cuối trước Tết là thứ Năm 4/2 (28 tháng Chạp), 17:00 – 20:00. Phòng khám mở lại thứ Năm 11/2 (mùng 6), 17:00 – 20:00. Mẹ có hẹn khám rơi vào những ngày nghỉ, mẹ đặt lịch sớm trước Tết giúp phòng khám nhé.',
   short:'<strong>Phòng khám xin nghỉ Tết Nguyên đán từ thứ Sáu 5/2 đến hết thứ Tư 10/2/2027.</strong> Phòng khám đón các mẹ trở lại từ thứ Năm 11/2 (mùng 6). Mẹ nào có hẹn khám dịp này, mẹ đặt lịch sớm trước Tết nhé. Chúc gia đình mình năm mới bình an, sum vầy!'}

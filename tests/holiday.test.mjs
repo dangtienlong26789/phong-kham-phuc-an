@@ -22,9 +22,7 @@ const shown=time=>{
  return els.map((x,i)=>x.hidden?null:holidays[i].date).filter(Boolean);
 };
 assert.deepEqual(shown('2027-01-01T23:59:00+07:00'),['2027-01-01']);
-assert.deepEqual(shown('2027-01-02T00:00:00+07:00'),[]);
-assert.deepEqual(shown('2027-01-14T23:59:00+07:00'),[]);
-assert.deepEqual(shown('2027-01-15T00:00:00+07:00'),['2027-02-05']);
+assert.deepEqual(shown('2027-01-02T00:00:00+07:00'),['2027-02-05']);
 assert.deepEqual(shown('2027-02-10T23:59:00+07:00'),['2027-02-05']);
 assert.deepEqual(shown('2027-02-11T00:00:00+07:00'),[]);
 const schema=[...clinic.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map(m=>JSON.parse(m[1])).find(s=>s.openingHoursSpecification);
