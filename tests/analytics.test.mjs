@@ -9,7 +9,7 @@ function run({choice=null,search='',host='dangtienlong.vn',ref='https://www.goog
  const document={title:'Bài thử',referrer:ref,visibilityState:'visible',body:node(),
   querySelector:q=>q.includes('canonical')?{href:'https://dangtienlong.vn/bai-viet/nipt.html'}:null,
   createElement:node,addEventListener:(k,h)=>handlers[k]=h,get cookie(){return '_ga=1; _ga_9JJ1=2; khac=3'},set cookie(v){cookies.push(v)}};
- const click=()=>{for(const href of ['tel:115','tel:0942396669','https://calendar.app.google/example','https://zalo.me/0942396669','https://www.google.com/maps/search/','#dat-lich'])
+ const click=()=>{for(const href of ['tel:115','tel:0942396669','https://cal.com/phongkhamphucan/dat-lich-kham','https://zalo.me/0942396669','https://www.google.com/maps/search/','#dat-lich'])
   handlers.click({target:{closest:()=>({href,classList:{contains:()=>false},closest:()=>null})}})};
  vm.runInNewContext(src,{URL,URLSearchParams,location:new URL('https://'+host+'/bai-viet/nipt.html'+search),document,screen:{width:390},
   navigator:{sendBeacon:u=>sent.push(new URL(u))},localStorage:{getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v),removeItem:k=>store.delete(k)}});

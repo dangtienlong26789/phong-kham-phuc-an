@@ -71,3 +71,9 @@ assert.ok(glucosePage.includes('Có nhân viên từ 6h30')&&!glucosePage.includ
 const glucoseMain=glucosePage.slice(glucosePage.indexOf('<main'));
 assert.ok(glucoseMain.indexOf('Đến trước 9h, có nhân viên từ 6h30')>0&&glucoseMain.indexOf('Đến trước 9h, có nhân viên từ 6h30')<glucoseMain.indexOf('booking-cta'));
 assert.ok(glucoseMain.includes('sớm lấy số chờ'));
+// Đặt lịch qua Cal.com: không còn link Google cũ, lời hướng dẫn khớp trang mới.
+{
+ const {readFileSync:rf}=await import('node:fs'),page=rf(new URL('../dist/phong-kham-phuc-an.html',import.meta.url),'utf8');
+ if(page.split('href="https://cal.com/phongkhamphucan/dat-lich-kham"').length!==3)throw new Error('Trang phòng khám phải có đúng 2 nút Cal.com');
+ if(/calendar\.app\.google|Google Calendar|múi giờ/.test(page))throw new Error('Còn lời hoặc link đặt lịch Google cũ');
+}

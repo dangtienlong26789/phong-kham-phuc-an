@@ -35,7 +35,7 @@ const referrer=()=>{try{const url=new URL(document.referrer);return HOSTS.includ
 const classify=link=>{
  const url=new URL(link.href||location.href,location.href);
  if(url.protocol==='tel:')return /^tel:(0942396669|[+]84942396669)$/.test(url.href)?'phone_click':null;
- if(['calendar.app.google','calendar.google.com'].includes(url.hostname))return 'calendar_click';
+ if(['cal.com','calendar.app.google','calendar.google.com'].includes(url.hostname))return 'calendar_click';
  if(url.hostname==='zalo.me')return 'zalo_click';
  if(url.hostname==='maps.app.goo.gl'||(url.hostname==='www.google.com'&&url.pathname.startsWith('/maps')))return 'directions_click';
  if(url.origin!==location.origin)return null;
